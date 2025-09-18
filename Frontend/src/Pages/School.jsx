@@ -1,0 +1,22 @@
+import React from 'react'
+import Header from '../Components/Header'
+import SchoolSection from '../Components/SchoolSection'
+import AboutSchool from '../Components/AboutSchool'
+import SchoolGallery from '../Components/SchoolGallery'
+import DonateSection from '../Components/DonateSection'
+import Footer from '../Components/Footer'
+
+const School = () => {
+  return (
+    <>
+        <Header/>
+        <SchoolSection/>
+        <AboutSchool/>
+        <SchoolGallery/>
+        <DonateSection/>
+        <Footer/>
+    </>
+  )
+}
+
+export default School

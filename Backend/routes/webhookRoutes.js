@@ -4,6 +4,6 @@ import { handleWebhook } from "../controller/webhookController.js";
 const app = express.Router();
 
 
-app.post('/',handleWebhook);
+app.post('/razorpay',handleWebhook);
 
 export default app;

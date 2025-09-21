@@ -1,7 +1,7 @@
 import crypto from 'crypto';
-import Donation from '../models/donationModel.js';
+import Donation from '../models/Donation.js';
 import WebhookEvent from '../models/Webhook.js';
-import  generateReceiptPdfAndSave from '../utils/receiptGenerator.js';
+// import  generateReceiptPdfAndSave from '../utils/receiptGenerator.js';
 
 export const handleWebhook = async (req, res) => {
     try {

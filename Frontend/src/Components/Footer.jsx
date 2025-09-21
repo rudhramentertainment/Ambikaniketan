@@ -5,7 +5,7 @@ const Footer = () => {
     <footer className="bg-[#8D2032] text-yellow-400">
       <div className="container mx-auto px-6 md:px-12 max-w-7xl py-10">
         {/* Top Grid */}
-        <div className="grid md:grid-cols-3 gap-10 text-center md:text-left">
+        <div className="grid md:grid-cols-3 gap-10 text-left">
           {/* Column 1 */}
           <div>
             <h3 className="font-semibold underline underline-offset-4 mb-4 text-lg">
@@ -52,10 +52,10 @@ const Footer = () => {
       </div>
 
       {/* Divider + Bottom Copyright */}
-      <div className="border-t border-yellow-400 text-center py-4 text-sm md:text-base">
+      <div className="border-t border-yellow-400 text-left py-4 text-sm md:text-base px-6">
         Copyright © Shri Ambika Niketan Trust, Surat. All Rights Reserved. | 
         Designed by : <span className="font-semibold">Aghhori</span> Powered By{" "}
-        <span className="font-semibold">Rudhham</span>
+        <span className="font-semibold">Rudhram</span>
       </div>
     </footer>
   );

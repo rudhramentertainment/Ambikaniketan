@@ -28,6 +28,7 @@ const gallerySectionSchema = new mongoose.Schema(
         "Vriddhashram",
         "School",
         "EyeHospital",
+        "OldAge",
         "Physiotherapy",
         "Nursing Hospital",
       ], // restricts to predefined sections

@@ -1,29 +1,29 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import api from "../api";
 
 const Events = () => {
-  const events = [
-    {
-      title: "Event One",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    },
-    {
-      title: "Event Two",
-      description:
-        "Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.",
-    },
-    {
-      title: "Event Three",
-      description:
-        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    },
-  ];
+  const [events, setEvents] = useState([]);
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const res = await api.get("/event");
+        if (res.data && res.data.success) {
+          setEvents(res.data.data);
+        }
+      } catch (err) {
+        console.error("Error fetching events:", err);
+      }
+    };
+
+    fetchEvents();
+  }, []);
 
   return (
     <section
       className="relative py-16 text-white"
       style={{
-        backgroundColor: "#f97316", // base orange
+        backgroundColor: "#f97316",
         backgroundImage: `url('/orange bg texture.png')`,
         backgroundRepeat: "repeat",
         backgroundSize: "cover",
@@ -37,25 +37,37 @@ const Events = () => {
 
         {/* Events Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-          {events.map((event, idx) => (
-            <div
-              key={idx}
-              className="bg-white text-gray-800 shadow-lg rounded-md p-6 flex flex-col items-center text-center"
-            >
-              {/* Placeholder for image/thumbnail */}
-              <div className="w-full h-40 bg-gray-200 rounded-md mb-4"></div>
+          {events.length > 0 ? (
+            events.map((event, idx) => (
+              <div
+                key={event._id || idx}
+                className="bg-white text-gray-800 shadow-lg rounded-md flex flex-col text-center w-full h-full overflow-hidden"
+              >
+                {/* Event Image with aspect ratio */}
+                <div className="w-full aspect-[16/9]">
+                  <img
+                    src={`http://localhost:8000${event.imageUrl}`}
+                    alt={event.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
 
-              {/* Event Title */}
-              <h3 className="text-lg font-semibold text-[#8D2032] mb-2">
-                {event.title}
-              </h3>
-
-              {/* Event Description */}
-              <p className="text-sm md:text-base leading-relaxed">
-                {event.description}
-              </p>
-            </div>
-          ))}
+                {/* Event Content */}
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <h3 className="text-lg font-semibold text-[#8D2032] mb-2">
+                    {event.title}
+                  </h3>
+                  <p className="text-sm md:text-base leading-relaxed">
+                    {event.description}
+                  </p>
+                </div>
+              </div>
+            ))
+          ) : (
+            <p className="text-center col-span-3 text-white">
+              No upcoming events available
+            </p>
+          )}
         </div>
       </div>
     </section>

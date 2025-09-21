@@ -1,64 +1,89 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
+import api from "../api";
+
 
 const EyeHospitalGalley = () => {
-     const images = [
-    "/yellow texture.png",
-    "/yellow texture.png",
-    "/yellow texture.png",
-    "/yellow texture.png",
-    "/yellow texture.png",
-    "/yellow texture.png",
-  ];
+     const [photos, setPhotos] = useState([]);
+
+  useEffect(() => {
+    const fetchGallery = async () => {
+      try {
+        const res = await api.get("/galleryphoto/EyeHospital");
+        if (res.data && res.data.success && Array.isArray(res.data.data)) {
+          setPhotos(res.data.data);
+        } else {
+          setPhotos([]);
+        }
+      } catch (err) {
+        console.error("Error fetching Gaushala gallery:", err);
+        setPhotos([]);
+      }
+    };
+
+    fetchGallery();
+  }, []);
   return (
-      <section className="bg-[#f9f0dc] py-12 px-4 sm:px-8 lg:px-16">
-        <h2 className="text-center text-xl md:text-2xl lg:text-3xl font-semibold text-red-900 mb-8">
-          Gallery
-        </h2>
-  
-        <div className="max-w-5xl mx-auto">
-          <Swiper
-            modules={[Pagination]}
-            pagination={{ clickable: true, el: ".custom-pagination" }}
-            spaceBetween={20}
-            className="w-full"
-          >
-            {images.map((img, index) => (
-              <SwiperSlide key={index}>
-                <div className="w-full flex flex-col items-center">
-                  {/* Main Image - Square */}
-                  <div className="w-full aspect-square">
-                    <img
-                      src={img}
-                      alt={`Gallery ${index + 1}`}
-                      className="w-full h-full object-cover rounded-lg shadow-lg"
-                    />
-                  </div>
-  
-                  {/* Thumbnails - Square */}
-                  <div className="grid grid-cols-3 gap-4 mt-4 w-full">
-                    {images.slice(index, index + 3).map((thumb, thumbIndex) => (
-                      <div key={thumbIndex} className="aspect-square w-full">
-                        <img
-                          src={thumb}
-                          alt={`Thumbnail ${thumbIndex + 1}`}
-                          className="w-full h-full object-cover rounded-lg shadow"
-                        />
+       <section className="bg-[#f9f0dc] py-12 px-4 sm:px-8 lg:px-16">
+            <h2 className="text-center text-xl md:text-2xl lg:text-3xl font-semibold text-red-900 mb-8">
+              Eye Hospital Gallery
+            </h2>
+      
+            <div className="max-w-5xl mx-auto">
+              {photos.length > 0 ? (
+                <Swiper
+                  modules={[Pagination]}
+                  pagination={{ clickable: true, el: ".custom-pagination" }}
+                  spaceBetween={20}
+                  className="w-full"
+                >
+                  {photos.map((photo, index) => (
+                    <SwiperSlide key={photo._id || index}>
+                      <div className="w-full flex flex-col items-center">
+                        {/* ✅ Main Photo */}
+                        <div className="w-full sm:w-3/4 md:w-2/3 lg:w-1/2 aspect-square mx-auto">
+                          <img
+                            src={`http://localhost:8000${photo.imageUrl}`}
+                            alt={photo.title || `Gaushala ${index + 1}`}
+                            className="w-full h-full object-cover rounded-lg shadow-lg"
+                          />
+                        </div>
+      
+                        {/* ✅ 3 Thumbnails below */}
+                        <div className="grid grid-cols-3 gap-4 mt-4 w-full sm:w-3/4 md:w-2/3 lg:w-1/2">
+                          {photos
+                            .slice(index, index + 3) // pick next 3
+                            .map((thumb, thumbIndex) => (
+                              <div key={thumb._id || thumbIndex} className="aspect-square w-full">
+                                <img
+                                  src={`http://localhost:8000${thumb.imageUrl}`}
+                                  alt={`Thumbnail ${thumbIndex + 1}`}
+                                  className="w-full h-full object-cover rounded-lg shadow"
+                                />
+                              </div>
+                            ))}
+                        </div>
+      
+                        {/* ✅ Caption */}
+                        <p className="mt-4 text-center text-gray-700 text-sm md:text-base">
+                          {photo.title} – {photo.description}
+                        </p>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-  
-          {/* ✅ Custom Pagination placed below */}
-          <div className="custom-pagination flex justify-center mt-6"></div>
-        </div>
-      </section>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              ) : (
+                <p className="text-center text-gray-600">No EyeHospital photos available</p>
+              )}
+      
+              {/* ✅ Custom Pagination */}
+              <div className="custom-pagination flex justify-center mt-6"></div>
+            </div>
+          </section>
   )
 }
 

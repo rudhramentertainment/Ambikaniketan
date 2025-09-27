@@ -1,7 +1,8 @@
-import validationResult  from "express-validator";
+import {validationResult }  from "express-validator";
 import Donation from "../models/Donation.js";
 import createRzpClient from "../utils/razorpayClient.js";
 import crypto from "crypto";
+import fs from "fs";
 
 export const createOrder = async (req, res) => {
     try {
@@ -12,36 +13,44 @@ export const createOrder = async (req, res) => {
         const { amount , donorName, donorEmail, donorPhone, purpose} = req.body;
         const amountPaise = Math.round(Number(amount) * 100);
 
-        const donation = await Donation.create({
-            amount: amountPaise,
-            donorName,
-            donorEmail,
-            donorPhone,
-            purpose,
-            localStatus: "created",
-        });
+        // const donation = await Donation.create({
+        //     amount: amountPaise,
+        //     donorName,
+        //     donorEmail,
+        //     donorPhone,
+        //     purpose,
+        //     localStatus: "created",
+        // });
 
         const razorPay = createRzpClient();
+const order = await razorPay.orders.create({
+  amount: amountPaise,
+  currency: "INR",
+  receipt: `donation_${Date.now()}`,
+  notes: { purpose }
+});
 
-        const order = await razorPay.orders.create({
-            amount: amountPaise,
-            currency: "INR",
-            receipt:  `donation_${donation._id}`,
-            notes: { donationId: String(donation._id), purpose }
-        });
+const donation = await Donation.create({
+  amount: amountPaise,
+  donorName,
+  donorEmail,
+  donorPhone,
+  purpose,
+  localStatus: "created",
+  razorpay: { orderId: order.id }
+});
 
-        donation.razorpay.orderId = order.id;
-        await donation.save();
+res.status(201).json({
+  success: true,
+  orderId: order.id,
+  keyId: process.env.RZP_KEY_ID,
+  donationId: donation._id
+});
 
-        res.status(201).json({  
-            success: true, 
-            orderId: order.id, 
-            keyId: process.env.RZP_KEY_ID,
-            donationId: donation._id 
-        });
     }catch (err) {
     console.error('createOrder', err);
-    res.status(500).json({ error: 'Server error' });
+    console.error("createOrder error:", err);
+res.status(500).json({ error: err.message || "Server error" });
   }
 }
 
@@ -101,7 +110,7 @@ export const getReceiptByToken = async (req, res) => {
     if (!donation) return res.status(404).send('Not found');
     if (donation.receipt.expiresAt && new Date() > new Date(donation.receipt.expiresAt)) return res.status(410).send('Expired');
 
-    const fs = require('fs');
+    
     if (!donation.receipt.filePath || !fs.existsSync(donation.receipt.filePath)) {
       return res.status(404).send('Receipt not available yet');
     }
@@ -116,3 +125,79 @@ export const getReceiptByToken = async (req, res) => {
   }
 }
 
+////  Donation Details        /////
+
+export const getAllDonations = async (req, res) => {
+  try {
+    const donations = await Donation.find().sort({ createdAt: -1 });
+    res.status(200).json({ success: true, count: donations.length, data: donations });
+  } catch (err) {
+    console.error("getAllDonations", err);
+    res.status(500).json({ success: false, message: "Server error" });
+  }
+};
+
+export const getDonationById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const donation = await Donation.findById(id);
+    if (!donation) {
+      return res.status(404).json({ success: false, message: "Donation not found" });
+    }
+    res.status(200).json({ success: true, data: donation });
+  } catch (err) {
+    console.error("getDonationById", err);
+    res.status(500).json({ success: false, message: "Server error" });
+  }
+};
+
+export const getSuccessfulDonations = async (req, res) => {
+  try {
+    const donations = await Donation.find({ localStatus: "authorized" }).sort({ createdAt: -1 });
+    res.status(200).json({ success: true, count: donations.length, data: donations });
+  } catch (err) {
+    console.error("getSuccessfulDonations", err);
+    res.status(500).json({ success: false, message: "Server error" });
+  }
+};
+
+export const updateDonation = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { donorName, donorEmail, donorPhone, purpose, localStatus } = req.body;
+
+    const donation = await Donation.findById(id);
+    if (!donation) {
+      return res.status(404).json({ success: false, message: "Donation not found" });
+    }
+
+    if (donorName) donation.donorName = donorName;
+    if (donorEmail) donation.donorEmail = donorEmail;
+    if (donorPhone) donation.donorPhone = donorPhone;
+    if (purpose) donation.purpose = purpose;
+    if (localStatus) donation.localStatus = localStatus;
+
+    await donation.save();
+    res.status(200).json({ success: true, message: "Donation updated successfully", data: donation });
+  } catch (err) {
+    console.error("updateDonation", err);
+    res.status(500).json({ success: false, message: "Server error" });
+  }
+};
+
+
+export const deleteDonation = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const donation = await Donation.findById(id);
+    if (!donation) {
+      return res.status(404).json({ success: false, message: "Donation not found" });
+    }
+
+    await Donation.findByIdAndDelete(id);
+    res.status(200).json({ success: true, message: "Donation deleted successfully" });
+  } catch (err) {
+    console.error("deleteDonation", err);
+    res.status(500).json({ success: false, message: "Server error" });
+  }
+};

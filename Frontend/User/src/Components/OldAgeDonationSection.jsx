@@ -6,7 +6,7 @@ const OldAgeDonationSection = () => {
     <section
      className="relative w-full h-screen flex items-center justify-center text-white overflow-hidden"
      style={{
-       backgroundImage: "url('/oldage3.png')",
+       backgroundImage: "url('/Vriddhashram/veiddhashram70.jpg')",
        backgroundSize: "cover",  
        backgroundRepeat: "no-repeat",
        backgroundPosition: "center",

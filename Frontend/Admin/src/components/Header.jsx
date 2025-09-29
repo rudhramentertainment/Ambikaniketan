@@ -1,12 +1,19 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Bell, Menu, ChevronDown, User } from "lucide-react";
-import api from "../api"; // axios instance with baseURL and withCredentials set
+import api from "../api"; 
+import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
+import toast from "react-hot-toast";
+import { AuthContext } from "../context/AuthContext";
 
 const Header = ({ setSidebarOpen }) => {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [showNotifications, setShowNotifications] = useState(false);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [admin, setAdmin] = useState(null);
+  const navigate = useNavigate();
+
+  const { setUser, refreshUser } = useContext(AuthContext);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -36,6 +43,35 @@ const Header = ({ setSidebarOpen }) => {
     };
     fetchAdmin();
   }, []);
+
+  // ✅ Fixed logout with confirmation + context clear
+  const handleLogout = async () => {
+    const result = await Swal.fire({
+      title: "Logout?",
+      text: "Are you sure you want to logout?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, logout",
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+      await api.post("/admin/logout", {}, { withCredentials: true });
+      setUser(null); // ✅ Clear auth context
+      await refreshUser(); // ✅ Refresh global user state
+
+      toast.success("Logged out successfully");
+      setShowUserDropdown(false);
+
+      navigate("/login"); // ✅ Redirect to login
+    } catch (err) {
+      console.error("Logout failed", err);
+      toast.error("Failed to logout. Please try again.");
+    }
+  };
 
   return (
     <header className="sticky top-0 z-10 bg-white shadow-sm border-b border-gray-200">
@@ -72,47 +108,6 @@ const Header = ({ setSidebarOpen }) => {
             {formatTime(currentTime)}
           </div>
 
-          {/* Notifications */}
-          <div className="relative">
-            <button
-              onClick={() => setShowNotifications(!showNotifications)}
-              className="relative rounded-lg p-2 text-gray-600 hover:bg-gray-100 transition-colors"
-            >
-              <Bell size={20} />
-              <span className="absolute -top-1 -right-1 h-4 w-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
-                3
-              </span>
-            </button>
-
-            {showNotifications && (
-              <div className="absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
-                <div className="p-4 border-b border-gray-200">
-                  <h3 className="font-semibold text-gray-900">Notifications</h3>
-                </div>
-                <div className="max-h-64 overflow-y-auto">
-                  <div className="p-3 border-b border-gray-100 hover:bg-gray-50">
-                    <p className="text-sm font-medium text-gray-900">
-                      New donation received
-                    </p>
-                    <p className="text-xs text-gray-500">2 minutes ago</p>
-                  </div>
-                  <div className="p-3 border-b border-gray-100 hover:bg-gray-50">
-                    <p className="text-sm font-medium text-gray-900">
-                      New lead registered
-                    </p>
-                    <p className="text-xs text-gray-500">1 hour ago</p>
-                  </div>
-                  <div className="p-3 hover:bg-gray-50">
-                    <p className="text-sm font-medium text-gray-900">
-                      Event reminder
-                    </p>
-                    <p className="text-xs text-gray-500">3 hours ago</p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
           {/* User Profile Dropdown */}
           <div className="relative">
             <button
@@ -137,14 +132,10 @@ const Header = ({ setSidebarOpen }) => {
                   </p>
                 </div>
                 <div className="py-2">
-                  <button className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100">
-                    Profile Settings
-                  </button>
-                  <button className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100">
-                    Account Settings
-                  </button>
-                  <hr className="my-2" />
-                  <button className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50">
+                  <button
+                    onClick={handleLogout}
+                    className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50"
+                  >
                     Logout
                   </button>
                 </div>

@@ -16,16 +16,16 @@ const CowStatsFeedDonate = () => {
   const [loading, setLoading] = useState(false);
 
   const stats = [
-    { img: "/cow1.jpg", text: "We have 140+ Cows" },
-    { img: "/maintenance.jpg", text: "We Spend 8,00,000/Month On Maintenance" },
-    { img: "/medical.jpg", text: "60,000/Month Medical Expenses" },
+    { img: "/Gaushala/Gaushala new54.jpg", text: "We have 140+ Cows" },
+    { img: "/Gaushala/Gaushala new59.jpg", text: "We Spend 8,00,000/Month On Maintenance" },
+    { img: "/Gaushala/medical.png", text: "60,000/Month Medical Expenses" },
   ];
 
   const feeds = [
-    { img: "/silage.jpg", text: "Silage 8/kg" },
-    { img: "/green-grass.jpg", text: "Green Grass 7.5/kg" },
-    { img: "/dry-grass.jpg", text: "Dry Grass 11/kg" },
-    { img: "/concentrate.jpg", text: "Concentrate 40/kg" },
+    { img: "/Gaushala/silage.png", text: "Silage 8/kg" },
+    { img: "/Gaushala/green-grass.png", text: "Green Grass 7.5/kg" },
+    { img: "/Gaushala/dry-grass-feed.png", text: "Dry Grass 11/kg" },
+    { img: "/Gaushala/concentrate-feed.png", text: "Concentrate 40/kg" },
   ];
 
   const monthlyRequirement = [

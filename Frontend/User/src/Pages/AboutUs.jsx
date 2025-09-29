@@ -27,7 +27,7 @@ const Aboutus = () => {
             <div className="w-full aspect-video rounded-lg shadow-lg overflow-hidden">
               <iframe
                 className="w-full h-full"
-                src="https://www.youtube.com/embed/dQw4w9WgXcQ" // replace with your video link
+                src="https://www.youtube.com/embed/ljM08Ljrhhs" // replace with your video link
                 title="YouTube video"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

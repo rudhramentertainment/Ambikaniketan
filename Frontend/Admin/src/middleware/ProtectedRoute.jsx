@@ -1,29 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
-import api from "../api.js"; // axios instance with baseURL and withCredentials
+// src/middleware/ProtectedRoute.jsx
+import React, { useContext } from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
+import { hasAccess, SECTION_CONFIG } from "../utils/acl";
 
 const ProtectedRoute = ({ children }) => {
-  const [loading, setLoading] = useState(true);
-  const [authenticated, setAuthenticated] = useState(false);
-
-  useEffect(() => {
-    const checkAuth = async () => {
-      try {
-        const res = await api.get("/admin/me", { withCredentials: true });
-        if (res.data?.admin) {
-          setAuthenticated(true);
-        } else {
-          setAuthenticated(false);
-        }
-      } catch (err) {
-        setAuthenticated(false);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    checkAuth();
-  }, []);
+  const { user, loading } = useContext(AuthContext);
+  const location = useLocation();
 
   if (loading) {
     return (
@@ -33,7 +16,20 @@ const ProtectedRoute = ({ children }) => {
     );
   }
 
-  return authenticated ? children : <Navigate to="/" replace />;
+  if (!user) {
+    return <Navigate to="/" replace />;
+  }
+
+  // ✅ Find which enum key matches this path
+  const matchedKey = Object.keys(SECTION_CONFIG).find(
+    (key) => SECTION_CONFIG[key].path === location.pathname
+  );
+
+  if (matchedKey && !hasAccess(user, matchedKey)) {
+    return <Navigate to="/403" replace />;
+  }
+
+  return children;
 };
 
 export default ProtectedRoute;

@@ -3,7 +3,7 @@ import Admin from '../models/Admin.js';
 import jwt from 'jsonwebtoken';
 import Donation from '../models/Donation.js';
 import createRzpClient from '../utils/razorpayClient.js';
-import generateReceiptPdfAndSave from '../utils/pdfService.js';
+import generateReceiptPdfAndSave from '../utils/generateReceiptPdfAndSave.js';
 import crypto from 'crypto';
 import Session from '../models/Session.js';
 import {parseUserAgent,ipToLocation} from "../utils/sessionUtils.js";
@@ -164,11 +164,14 @@ export const login = async (req, res) => {
 
     const ua = req.headers['user-agent'] || "";
     const { device, browser, os } = parseUserAgent(ua);
-    // req.ip works when trust proxy set properly; else use req.headers['x-forwarded-for'] ||
-    const ip = req.ip || req.headers['x-forwarded-for']?.split(',')?.[0] || req.connection?.remoteAddress;
+
+    let ip = req.headers['x-forwarded-for']?.split(',')[0] || req.socket?.remoteAddress || req.ip;
+    if (ip?.startsWith('::ffff:')) ip = ip.replace('::ffff:', ''); // normalize IPv4-mapped IPv6
+
+    
     const location = ipToLocation(ip);
 
-    const session = await Session.create({
+   await Session.create({
       adminId: admin._id,
       sessionId,
       userAgent: ua,
@@ -180,24 +183,24 @@ export const login = async (req, res) => {
       isActive: true,
       lastSeenAt: new Date(),
     });
-
-    // set cookies (httpOnly)
+    // Set cookies
     const cookieOptions = {
       httpOnly: true,
       sameSite: 'Strict',
       secure: process.env.NODE_ENV === 'production',
-      maxAge: 1000 * 60 * 60 * 24 * 30, // 30 days or same as JWT expiry
+      maxAge: 30 * 24 * 60 * 60 * 1000,
     };
     res.cookie('admin_token', token, cookieOptions);
     res.cookie('session_id', sessionId, cookieOptions);
 
     res.json({
+      success: true,
       message: 'Login successful',
       user: { username: admin.username, role: admin.role },
     });
-  } catch (error) {
-    console.error('admin login', error);
-    res.status(500).json({ message: 'Server error' });
+  } catch (err) {
+    console.error("admin login", err);
+    res.status(500).json({ message: "Server error" });
   }
 };
 //logout controller

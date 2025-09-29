@@ -9,6 +9,7 @@ import {
   Eye,
   ChevronLeft,
   ChevronRight,
+  Search,
 } from "lucide-react";
 import api from "../api.js";
 import toast from "react-hot-toast";
@@ -81,6 +82,7 @@ const Donations = () => {
   // filters
   const [filterPeriod, setFilterPeriod] = useState("all"); // all,today,week,month,year
   const [filterStatus, setFilterStatus] = useState("all"); // all, authorized, pending, failed
+  const [searchTerm, setSearchTerm] = useState("");
   const [page, setPage] = useState(1);
 
   // UI modal
@@ -108,25 +110,38 @@ const Donations = () => {
 
   // Derived: filter by time and status
   const { start: periodStart, end: periodEnd } = computeDateRange(filterPeriod);
+const filteredDonations = useMemo(() => {
+  let list = donations.slice();
 
-  const filteredDonations = useMemo(() => {
-    let list = donations.slice();
+  // ✅ Filter by status
+  if (filterStatus && filterStatus !== "all") {
+    list = list.filter((d) => (d.localStatus || "").toLowerCase() === filterStatus.toLowerCase());
+  }
 
-    if (filterStatus && filterStatus !== "all") {
-      list = list.filter((d) => (d.localStatus || "").toLowerCase() === filterStatus.toLowerCase());
-    }
+  // ✅ Filter by period
+  if (periodStart && periodEnd) {
+    list = list.filter((d) => {
+      const created = new Date(d.createdAt || d.updatedAt || d._id?.getTimestamp?.());
+      return created >= periodStart && created < periodEnd;
+    });
+  }
 
-    if (periodStart && periodEnd) {
-      list = list.filter((d) => {
-        const created = new Date(d.createdAt || d.updatedAt || d._id?.getTimestamp?.());
-        return created >= periodStart && created < periodEnd;
-      });
-    }
+  // ✅ NEW: Filter by search term
+  if (searchTerm.trim() !== "") {
+    const term = searchTerm.toLowerCase();
+    list = list.filter((d) =>
+      (d.donorName && d.donorName.toLowerCase().includes(term)) ||
+      (d.donorEmail && d.donorEmail.toLowerCase().includes(term)) ||
+      (d.donorPhone && String(d.donorPhone).toLowerCase().includes(term)) ||
+      (d.purpose && d.purpose.toLowerCase().includes(term))
+    );
+  }
 
-    // sort newest first
-    list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-    return list;
-  }, [donations, filterStatus, periodStart, periodEnd]);
+  // sort newest first
+  list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  return list;
+}, [donations, filterStatus, periodStart, periodEnd, searchTerm]); // ✅ include searchTerm dependency
+
 
   // pagination
   const totalRecords = filteredDonations.length;
@@ -254,6 +269,18 @@ const Donations = () => {
             Export
           </button>
         </div>
+      </div>
+      
+      {/* ✅ Search Bar */}
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 flex items-center space-x-2">
+        <Search className="text-gray-400" size={18} />
+        <input
+          type="text"
+          placeholder="Search by donor name, email, phone or purpose..."
+          value={searchTerm}
+          onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }}
+          className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-red-400 focus:outline-none"
+        />
       </div>
 
       {/* Stats */}

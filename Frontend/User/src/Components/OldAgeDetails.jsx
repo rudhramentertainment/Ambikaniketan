@@ -15,16 +15,16 @@ const OldAgeDonate = () => {
 
   // --- Static UI data (old-age content) ---
   const stats = [
-    { img: "/senior1.jpg", text: "We have 50 Senior Citizens" },
-    { img: "/oldage_maintenance.jpg", text: "We Spend 2,50,000/Month On Maintenance" },
-    { img: "/oldage_medical.jpg", text: "30,000/Month Medical Expenses" },
+    { img: "/Vriddhashram/veiddhashram71.jpg", text: "We have 50 Senior Citizens" },
+    { img: "/Vriddhashram/builing-maintenance.png", text: "We Spend 2,50,000/Month On Maintenance" },
+    { img: "/Vriddhashram/medical-expenses.png", text: "30,000/Month Medical Expenses" },
   ];
 
   const otherExpenses = [
-    { img: "/building.jpg", text: "Building Maintenance" },
-    { img: "/housekeeping.jpg", text: "House Keeping" },
-    { img: "/entertainment.jpg", text: "Entertainment" },
-    { img: "/transport.jpg", text: "Transportation" },
+   
+    { img: "/Vriddhashram/house-keeping.png", text: "House Keeping" },
+    { img: "/Vriddhashram/veiddhashram68.jpg", text: "Entertainment" },
+    { img: "/Vriddhashram/transportation.png", text: "Transportation" },
   ];
 
   const monthlyRequirement = [

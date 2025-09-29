@@ -25,7 +25,7 @@ const adminSchema = new mongoose.Schema(
     sections: [
       {
         type: String,
-        enum: ["Vriddhashram", "Gaushala", "EyeHospital", "School", "Events","Donation","Lead" ,"All"],
+        enum: ["Dashboard", "HomeVideo", "Gallery", "Events", "UserInformation","Donation","Admin" ,"Profile","UpdatePassword","LoginSessions","All"],
       },
     ],
   },

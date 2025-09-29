@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { Lock, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import api from "../api"; // axios instance with baseURL
+import { AuthContext } from "../context/AuthContext";
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -16,24 +17,25 @@ const Login = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const { refreshUser } = useContext(AuthContext);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
     try {
-      // ✅ Send credentials, cookie will be auto-set
       const res = await api.post("/admin/login", formData, { withCredentials: true });
-
-      // ✅ Show backend message in toast
       toast.success(res.data.message || "Login successful 🎉");
 
+      // ✅ Force refresh AuthContext after login
+      await refreshUser();
+
       setTimeout(() => {
-        navigate("/dashboard");
-      }, 1500);
+        navigate("/post-login", { replace: true });
+      }, 500); // small delay optional
     } catch (err) {
       console.error("Login error:", err);
-      const msg =
-        err.response?.data?.message || "Login failed. Please try again.";
+      const msg = err.response?.data?.message || "Login failed. Please try again.";
       toast.error(msg);
     } finally {
       setLoading(false);

@@ -27,8 +27,14 @@ const Management = () => {
           The Management
         </h2>
 
-        {/* White Box */}
-        <div className="bg-white w-full max-w-4xl h-56 md:h-72 mx-auto mb-10 shadow-lg"></div>
+        {/* White Box with Proper Image Fit */}
+        <div className="bg-white w-full max-w-4xl h-56 md:h-72 mx-auto mb-10 shadow-lg rounded-lg overflow-hidden">
+          <img
+            src="/trustee1.jpg"
+            alt="Management"
+            className="w-full h-full object-cover"
+          />
+        </div>
 
         {/* Text Content */}
         <div className="max-w-4xl mx-auto text-left text-[#8D2032] space-y-6 text-base md:text-lg leading-relaxed">

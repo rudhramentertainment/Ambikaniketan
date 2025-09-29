@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import axios from "axios";
 import api from "../api";
+import toast, { Toaster } from "react-hot-toast";
 
 const HelpUs = () => {
   const [selectedAmount, setSelectedAmount] = useState("");
@@ -11,26 +11,30 @@ const HelpUs = () => {
     mobile: "",
     purpose: "Temple Donation",
   });
+
   const [showPopup, setShowPopup] = useState(false);
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [pdfBase64, setPdfBase64] = useState("");
+  const [receiptUrl, setReceiptUrl] = useState("");
+  const [donationId, setDonationId] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const amounts = ["1", "200", "500", "1000", "2000", "5000"];
 
   const handleDonate = () => {
     const finalAmount = customAmount || selectedAmount;
     if (!finalAmount) {
-      alert("Please select or enter an amount.");
+      toast.error("Please select or enter an amount.");
       return;
     }
     setShowPopup(true);
   };
 
-  // 🔹 Confirm & Open Razorpay Checkout
   const handleConfirmAndPay = async () => {
     try {
       const finalAmount = customAmount || selectedAmount;
 
-      // 1. Create Order from backend
-      const { data } = await api.post("/donate/create-order", {
+      const orderResponse = await api.post("/donate/create-order", {
         amount: finalAmount,
         donorName: formData.name,
         donorEmail: formData.email,
@@ -38,30 +42,59 @@ const HelpUs = () => {
         purpose: formData.purpose,
       });
 
-      if (!data.success) throw new Error("Order creation failed");
+      if (!orderResponse.data.success) throw new Error("Order creation failed");
 
-      // 2. Open Razorpay Checkout
+      const { keyId, orderId, donationId } = orderResponse.data;
+      setDonationId(donationId); // ✅ store donationId for later
+
+       setShowPopup(false);
+
       const options = {
-        key: data.keyId, // from backend
-        amount: finalAmount * 100, // in paise
+        key: keyId,
+        amount: finalAmount * 100,
         currency: "INR",
         name: "Shri Ambika Niketan Trust",
         description: formData.purpose,
-        order_id: data.orderId,
+        order_id: orderId,
         handler: async function (response) {
-          // 3. Verify Payment with backend
+          setLoading(true);
           try {
-            await api.post("/donate/verify", {
+            const verifyResponse = await api.post("/donate/verify", {
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
               razorpay_signature: response.razorpay_signature,
-              donationId: data.donationId,
+              donationId,
             });
-            alert("✅ Payment Successful! Receipt will be generated.");
+
+            if (!verifyResponse.data.ok) {
+              toast.error("Payment verification failed!");
+              return;
+            }
+
+            // Auto-download receipt immediately
+            const byteArray = new Uint8Array([...atob(verifyResponse.data.pdfBase64)].map(ch => ch.charCodeAt(0)));
+            const blob = new Blob([byteArray], { type: "application/pdf" });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `receipt_${donationId}.pdf`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            setPdfBase64(verifyResponse.data.pdfBase64);
+            setReceiptUrl(verifyResponse.data.receiptDownloadUrl);
+            setPaymentSuccess(true);
+            toast.success("✅ Payment Successful! Receipt has been emailed to you.");
             setShowPopup(false);
+
           } catch (err) {
-            console.error(err);
-            alert("❌ Payment verification failed!");
+            console.error("Verification error:", err?.response?.data || err);
+            toast.error("Payment verification failed!");
+          } finally {
+            setLoading(false);
           }
         },
         prefill: {
@@ -69,19 +102,15 @@ const HelpUs = () => {
           email: formData.email,
           contact: formData.mobile,
         },
-        notes: {
-          purpose: formData.purpose,
-        },
-        theme: {
-          color: "#F37254",
-        },
+        notes: { purpose: formData.purpose },
+        theme: { color: "#F37254" },
       };
 
       const rzp = new window.Razorpay(options);
       rzp.open();
     } catch (err) {
       console.error("Payment Error:", err);
-      alert("Something went wrong!");
+      toast.error("Something went wrong while creating order!");
     }
   };
 
@@ -95,6 +124,19 @@ const HelpUs = () => {
         backgroundSize: "cover",
       }}
     >
+      {/* ✅ Toast Provider */}
+      <Toaster position="top-center" reverseOrder={false} />
+
+      {/* ✅ Full-Screen Loader */}
+      {loading && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center">
+            <div className="animate-spin h-10 w-10 border-4 border-orange-500 border-t-transparent rounded-full"></div>
+            <p className="mt-3 text-orange-600 font-semibold">Verifying payment...</p>
+          </div>
+        </div>
+      )}
+
       <div className="container mx-auto px-6 md:px-12 max-w-7xl">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">
           Help Us To Help Others
@@ -209,6 +251,42 @@ const HelpUs = () => {
                 Confirm & Donate
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {paymentSuccess && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white text-black p-6 rounded-lg shadow-lg max-w-md w-full text-center">
+            <h3 className="text-xl font-bold mb-4">🎉 Thank You for Donating!</h3>
+            <p className="mb-4">
+              Your payment was successful. A receipt has been emailed to you.
+            </p>
+            <button
+              onClick={() => {
+                if (!pdfBase64) return toast.error("Receipt not available.");
+                const byteArray = new Uint8Array([...atob(pdfBase64)].map(ch => ch.charCodeAt(0)));
+                const blob = new Blob([byteArray], { type: "application/pdf" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = `receipt_${donationId}.pdf`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+              }}
+              className="px-4 py-2 bg-orange-600 text-white rounded hover:bg-orange-700"
+            >
+              📥 Download Receipt Again
+            </button>
+
+            <button
+              onClick={() => setPaymentSuccess(false)}
+              className="ml-3 px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+            >
+              Close
+            </button>
           </div>
         </div>
       )}

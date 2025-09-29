@@ -63,7 +63,9 @@ const MissionPhilosophy = () => {
 
           {/* Right Side (Image Box in Middle) */}
           <div className="flex justify-center md:justify-end items-center">
-            <div className="bg-white w-full md:w-[400px] h-[250px] shadow-lg rounded-md"></div>
+            <div className="bg-white w-full md:w-[400px] h-[250px] shadow-lg rounded-md">
+              <img src="/Mandir/mandir19.jpg" alt="" />
+            </div>
           </div>
         </div>
       </div>

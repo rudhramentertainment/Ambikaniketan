@@ -11,3 +11,17 @@
 .slick-dots li.slick-active button:before {
   color: #8D2032 !important;
 }
+
+/* Add this to your main CSS file (index.css or global.css) */
+.custom-swiper-pagination .swiper-pagination-bullet {
+  background-color: #8D2032 !important; /* your brand color */
+  width: 10px;
+  height: 10px;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.custom-swiper-pagination .swiper-pagination-bullet-active {
+  opacity: 1;
+  transform: scale(1.2);
+}

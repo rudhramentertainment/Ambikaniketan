@@ -23,8 +23,14 @@ const Trustees = () => {
 
         {/* Trustee 1 */}
         <div className="flex flex-col md:flex-row items-start gap-6 mb-12">
-          {/* White Box Placeholder */}
-           <div className="bg-white w-full md:w-1/3 aspect-square flex-shrink-0"></div>
+          {/* White Box with Image */}
+          <div className="bg-white w-full md:w-1/3 aspect-square flex-shrink-0 rounded-lg shadow-lg overflow-hidden">
+            <img
+              src="/trustee2.jpg"
+              alt="Trustee 1"
+              className="w-full h-full object-cover"
+            />
+          </div>
 
           {/* Text */}
           <div className="w-full md:w-2/3 text-base md:text-lg leading-relaxed text-[#8D2032]">
@@ -45,8 +51,14 @@ const Trustees = () => {
 
         {/* Trustee 2 */}
         <div className="flex flex-col md:flex-row items-start gap-6">
-          {/* White Box Placeholder */}
-            <div className="bg-white w-full md:w-1/3 aspect-square flex-shrink-0"></div>
+          {/* White Box with Image */}
+          <div className="bg-white w-full md:w-1/3 aspect-square flex-shrink-0 rounded-lg shadow-lg overflow-hidden">
+            <img
+              src="/trustee1.jpg"
+              alt="Trustee 2"
+              className="w-full h-full object-cover"
+            />
+          </div>
 
           {/* Text */}
           <div className="w-full md:w-2/3 text-base md:text-lg leading-relaxed text-[#8D2032]">

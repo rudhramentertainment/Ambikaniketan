@@ -9,16 +9,16 @@ const EyeHospitalDetails = () => {
 
   // Static UI content
   const stats = [
-    { img: "/surgery.jpg", text: "We do 1000+ Free Surgeries every year" },
-    { img: "/checkup.jpg", text: "We Conduct Free Checkup Camps" },
-    { img: "/medicines.jpg", text: "We provide free Medicines and Supplies" },
+    { img: "/Eye/eye hospita88.jpg", text: "We do 1000+ Free Surgeries every year" },
+    { img: "/Eye/eye hospita70.jpg", text: "We Conduct Free Checkup Camps" },
+    { img: "/Eye/eye hospita52.jpg", text: "We provide free Medicines and Supplies" },
   ];
 
   const otherExpenses = [
-    { img: "/building.jpg", text: "Building Maintenance" },
-    { img: "/equipment.jpg", text: "Equipment Maintenance" },
-    { img: "/xyz.jpg", text: "xyz Expenses" },
-    { img: "/other.jpg", text: "Other Expenses" },
+    { img: "/Eye/eye hospita55.jpg", text: "Building Maintenance" },
+    { img: "/Eye/eye hospita38.jpg", text: "Equipment Maintenance" },
+    { img: "/Eye/eye hospita74.jpg", text: "Children Eye Checkup" },
+    { img: "/Eye/eye hospita85.jpg", text: "Other Expenses" },
   ];
 
   const monthlyRequirement = [

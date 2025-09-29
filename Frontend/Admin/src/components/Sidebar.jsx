@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+// src/components/Sidebar.jsx
+import React, { useContext, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Video,
@@ -12,36 +14,80 @@ import {
   ChevronDown,
   ChevronRight,
   X,
-  UserCog
+  UserCog,
+  ListChecks,
 } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import api from "../api.js";
+import Swal from "sweetalert2";
+import toast from "react-hot-toast";
+import { AuthContext } from "../context/AuthContext";
+import { hasAccess } from "../utils/acl";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user } = useContext(AuthContext);
 
+  if (!user) return null;
+
+  // ✅ Use enum keys for permission checks
   const menuItems = [
-    { name: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-    { name: "Home Video", icon: Video, path: "/home-video" },
+    { key: "Dashboard", name: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+    { key: "HomeVideo", name: "Home Video", icon: Video, path: "/home-video" },
     {
+      key: "Gallery",
       name: "Gallery",
       icon: Images,
       hasSubmenu: true,
       submenu: [
-        { name: "Gaushala", path: "/gaushala" },
-        { name: "Vriddhashram", path: "/vriddhashram" },
-        { name: "Eye Hospital", path: "/eye-hospital" },
-        { name: "School", path: "/school" },
+        { key: "Gaushala", name: "Gaushala", path: "/gaushala" },
+        { key: "Vriddhashram", name: "Vriddhashram", path: "/vriddhashram" },
+        { key: "EyeHospital", name: "Eye Hospital", path: "/eye-hospital" },
+        { key: "School", name: "School", path: "/school" },
+        { key: "Physiotherapy", name: "Physiotherapy", path: "/physio" },
+        { key: "Nursing", name: "Nursing Hospital", path: "/Nursing" },
       ],
     },
-    { name: "Events", icon: Calendar, path: "/events" },
-    { name: "User Information", icon: Users, path: "/users" },
-    { name: "Donations", icon: Heart, path: "/donations" },
-    { name: "Admin", icon: UserCog, path: "/admin" },
-    { name: "Profile", icon: User, path: "/profile" },
-    { name: "Update Password", icon: Lock, path: "/update-password" },
-    { name: "Logout", icon: LogOut, path: "/logout" },
+    { key: "Events", name: "Events", icon: Calendar, path: "/events" },
+    { key: "UserInformation", name: "User Information", icon: Users, path: "/users" },
+    { key: "Donation", name: "Donations", icon: Heart, path: "/donations" },
+    { key: "Admin", name: "Admin", icon: UserCog, path: "/admin" },
+    { key: "Profile", name: "Profile", icon: User, path: "/profile" },
+    { key: "UpdatePassword", name: "Update Password", icon: Lock, path: "/update-password" },
+    { key: "LoginSessions", name: "Login Sessions", icon: ListChecks, path: "/login-sessions" },
   ];
+
+  const { setUser, refreshUser } = useContext(AuthContext);
+
+
+  const handleLogout = async () => {
+  const result = await Swal.fire({
+    title: "Logout?",
+    text: "Are you sure you want to logout?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#d33",
+    cancelButtonColor: "#3085d6",
+    confirmButtonText: "Yes, logout",
+  });
+
+  if (!result.isConfirmed) return;
+
+  try {
+    await api.post("/admin/logout", {}, { withCredentials: true });
+    setUser(null);
+
+    toast.success("Logged out successfully");
+
+    // optional: refresh after logout to reset state
+    await refreshUser();
+
+    navigate("/");
+  } catch (err) {
+    toast.error("Failed to logout. Please try again.");
+  }
+};
 
   return (
     <div
@@ -49,7 +95,6 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
         sidebarOpen ? "translate-x-0" : "-translate-x-full"
       }`}
     >
-      {/* Mobile Header */}
       <div className="flex items-center justify-between p-4 lg:hidden">
         <h2 className="text-lg font-bold">Menu</h2>
         <button onClick={() => setSidebarOpen(false)}>
@@ -57,19 +102,24 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
         </button>
       </div>
 
-      <nav className="mt-4 px-4">
+      <nav className="mt-4 px-4 flex flex-col justify-between h-[calc(100%-4rem)]">
         <ul className="space-y-2">
-          {menuItems.map((item, i) => (
-            <li key={i}>
-              {item.hasSubmenu ? (
-                <>
+          {menuItems.map((item, i) => {
+            if (item.hasSubmenu) {
+              // ✅ Only show gallery if "Gallery" is in allowed sections (or "All")
+              if (!hasAccess(user, "Gallery")) return null;
+              const allowedSubmenu = item.submenu.filter((sub) =>
+                hasAccess(user, "Gallery") || hasAccess(user, sub.key)
+              );
+
+              if (allowedSubmenu.length === 0) return null;
+
+              return (
+                <li key={i}>
                   <button
                     onClick={() => setGalleryOpen(!galleryOpen)}
                     className={`flex w-full items-center justify-between px-4 py-2 rounded-lg text-sm font-medium ${
-                      location.pathname.startsWith("/gaushala") ||
-                      location.pathname.startsWith("/vriddhashram") ||
-                      location.pathname.startsWith("/eye-hospital") ||
-                      location.pathname.startsWith("/school")
+                      galleryOpen
                         ? "bg-red-900 text-white"
                         : "hover:bg-red-50 hover:text-red-900 text-gray-700"
                     }`}
@@ -78,16 +128,12 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                       <item.icon size={18} className="mr-2" />
                       {item.name}
                     </div>
-                    {galleryOpen ? (
-                      <ChevronDown size={16} />
-                    ) : (
-                      <ChevronRight size={16} />
-                    )}
+                    {galleryOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                   </button>
 
                   {galleryOpen && (
                     <ul className="ml-6 mt-2 space-y-1">
-                      {item.submenu.map((sub, j) => (
+                      {allowedSubmenu.map((sub, j) => (
                         <li key={j}>
                           <Link
                             to={sub.path}
@@ -104,24 +150,37 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                       ))}
                     </ul>
                   )}
-                </>
-              ) : (
-                <Link
-                  to={item.path}
-                  onClick={() => setSidebarOpen(false)}
-                  className={`flex w-full items-center px-4 py-2 rounded-lg text-sm font-medium ${
-                    location.pathname === item.path
-                      ? "bg-red-900 text-white"
-                      : "hover:bg-red-50 hover:text-red-900 text-gray-700"
-                  }`}
-                >
-                  <item.icon size={18} className="mr-2" />
-                  {item.name}
-                </Link>
-              )}
-            </li>
-          ))}
+                </li>
+              );
+            } else if (hasAccess(user, item.key)) {
+              return (
+                <li key={i}>
+                  <Link
+                    to={item.path}
+                    onClick={() => setSidebarOpen(false)}
+                    className={`flex w-full items-center px-4 py-2 rounded-lg text-sm font-medium ${
+                      location.pathname === item.path
+                        ? "bg-red-900 text-white"
+                        : "hover:bg-red-50 hover:text-red-900 text-gray-700"
+                    }`}
+                  >
+                    <item.icon size={18} className="mr-2" />
+                    {item.name}
+                  </Link>
+                </li>
+              );
+            }
+            return null;
+          })}
         </ul>
+
+        <button
+          onClick={handleLogout}
+          className="flex items-center px-4 py-3 mt-4 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-800"
+        >
+          <LogOut size={18} className="mr-2" />
+          Logout
+        </button>
       </nav>
     </div>
   );

@@ -8,7 +8,7 @@ const VideoCarousel = () => {
   useEffect(() => {
     const fetchVideos = async () => {
       try {
-        const res = await api.get("a/homevideo/getvideo");
+        const res = await api.get("/homevideo/getvideo");
         if (
           res.data &&
           res.data.success &&

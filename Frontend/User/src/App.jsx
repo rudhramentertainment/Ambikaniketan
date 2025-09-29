@@ -13,6 +13,12 @@ import School from './Pages/School';
 import SchoolDonation from './Pages/SchoolDonation';
 import EyeHospital from './Pages/EyeHospital';
 import EyeHospitalDonation from './Pages/EyeHospitalDonation';
+import Physio from './Pages/Physio';
+import PhysioDonation from './Pages/PhysioDonation';
+import Nursing from './Pages/Nursing';
+import NursingDonationSection from './Components/NursingDonationSection';
+import NursingDonation from './Pages/NursingDonation';
+import ContactUs from './Pages/ContactUs';
 
 
 
@@ -32,6 +38,11 @@ function App() {
           <Route path='/schooldonation' element={<SchoolDonation />} />
           <Route path='/eyehospital' element={<EyeHospital />} />
           <Route path='/eyehospitaldonation' element={<EyeHospitalDonation />} /> 
+          <Route path='/physiotherapy' element={<Physio />} />
+          <Route path='/physiotherapydonation' element={<PhysioDonation />} />
+          <Route path='/nursinghospital' element={<Nursing />} />
+          <Route path='/nursinghospitaldonation' element={<NursingDonation />} />
+           <Route path='/contact' element={<ContactUs />} />
         </Routes>
        <Toaster
         position="top-center"

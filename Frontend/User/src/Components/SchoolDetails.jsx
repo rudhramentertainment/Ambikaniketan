@@ -18,16 +18,16 @@ const SchoolDetails = () => {
 
   // --- Static UI data (school context) ---
   const stats = [
-    { img: "/school_kids.jpg", text: "We have 100 Underprivileged Children" },
-    { img: "/school_maintenance.jpg", text: "We Spend x,00,000/Month" },
-    { img: "/school_expenses.jpg", text: "x,000/Month Education Expenses" },
+    { img: "/School/students.png", text: "We have 100 Underprivileged Children" },
+    { img: "/School/school95.jpg", text: "We Spend x,00,000/Month" },
+    { img: "/School/school90.jpg", text: "x,000/Month Education Expenses" },
   ];
 
   const otherExpenses = [
-    { img: "/building.jpg", text: "Building Maintenance" },
-    { img: "/books.jpg", text: "Books and Stationary" },
-    { img: "/hostel.jpg", text: "Hostel Expenses" },
-    { img: "/other.jpg", text: "Other Expenses" },
+    { img: "/School/building-maintenance.png", text: "Building Maintenance" },
+    { img: "/School/lab-equipments.png", text: "Lab equipments" },
+    { img: "/School/hostel.png", text: "Hostel Expenses" },
+    { img: "/School/medical-camp.png", text: "Medical Camp" },
   ];
 
   const monthlyRequirement = [

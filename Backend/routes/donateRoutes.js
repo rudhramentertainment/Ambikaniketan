@@ -6,7 +6,7 @@ const app = express.Router();
 
 app.post("/create-order",donateValidator ,createOrder);
 app.post("/verify",verifyCheckoutSignature);
-app.post("/receipt/:token",getReceiptByToken);
+app.get("/receipt/:token",getReceiptByToken);
 
 
 //Managment

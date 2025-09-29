@@ -10,6 +10,8 @@ const DonateSection = () => {
     "/oldagehome": "/oldagehomedonation",
     "/school": "/schooldonation",
     "/eyehospital": "/eyehospitaldonation",
+    "/physiotherapy": "/physiotherapydonation",
+    "/nursinghospital": "/nursinghospitaldonation",
   };
 
   // ✅ Find the matching donation page

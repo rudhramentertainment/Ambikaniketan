@@ -22,12 +22,16 @@ const HelpUs = () => {
   const amounts = ["1", "200", "500", "1000", "2000", "5000"];
 
   const handleDonate = () => {
-    const finalAmount = customAmount || selectedAmount;
-    if (!finalAmount) {
-      toast.error("Please select or enter an amount.");
-      return;
-    }
-    setShowPopup(true);
+
+     // ❌ Stop donation process
+  toast.error("🚫 Donation will start soon!");
+  return;
+    // const finalAmount = customAmount || selectedAmount;
+    // if (!finalAmount) {
+    //   toast.error("Please select or enter an amount.");
+    //   return;
+    // }
+    // setShowPopup(true);
   };
 
   const handleConfirmAndPay = async () => {

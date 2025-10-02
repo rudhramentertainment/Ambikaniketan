@@ -25,6 +25,7 @@ import Nursing from "./pages/Nursing.jsx";
 import PostLoginRedirect from "./pages/PostLoginRedirect";
 import Forbidden from "./pages/Forbidden.jsx";
 import { AuthProvider } from "./context/AuthContext";
+import Message from "./pages/Message.jsx";
 
 function AppWrapper() {
   return (
@@ -73,6 +74,7 @@ function App() {
             <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
             <Route path="/update-password" element={<ProtectedRoute><UpdatePassword /></ProtectedRoute>} />
             <Route path="/login-sessions" element={<ProtectedRoute><LoginSession /></ProtectedRoute>} />
+            <Route path="/message" element={<ProtectedRoute><Message /></ProtectedRoute>} />
 
             {/* Fallback */}
             <Route path="*" element={<h2>404 - Page Not Found</h2>} />

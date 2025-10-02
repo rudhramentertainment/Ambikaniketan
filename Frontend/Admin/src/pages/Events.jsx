@@ -14,6 +14,7 @@ const Events = () => {
     description: "",
     image: null,
   });
+  const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
   // Fetch all events
   const fetchEvents = async () => {
@@ -202,8 +203,8 @@ const Events = () => {
             className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
           >
             <div className="h-48 bg-gray-100 flex items-center justify-center">
-              <img
-                src={`http://localhost:8000${event.imageUrl}`}
+               <img
+                src={`${BASE_URL}${event.imageUrl}`}
                 alt={event.title}
                 className="h-full w-full object-cover"
               />

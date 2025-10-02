@@ -19,6 +19,7 @@ import Nursing from './Pages/Nursing';
 import NursingDonationSection from './Components/NursingDonationSection';
 import NursingDonation from './Pages/NursingDonation';
 import ContactUs from './Pages/ContactUs';
+import Live from './Pages/Live';
 
 
 
@@ -43,6 +44,7 @@ function App() {
           <Route path='/nursinghospital' element={<Nursing />} />
           <Route path='/nursinghospitaldonation' element={<NursingDonation />} />
            <Route path='/contact' element={<ContactUs />} />
+           <Route path='/live' element={<Live />} />
         </Routes>
        <Toaster
         position="top-center"

@@ -17,6 +17,7 @@ const Gaushala = () => {
         images: null,
     });
 
+    const BASE_URL = import.meta.env.VITE_API_BASE_URL;
     // Fetch photos
     const fetchPhotos = async () => {
         try {
@@ -252,7 +253,7 @@ const Gaushala = () => {
                     >
                         <div className="h-48 bg-gray-100 flex items-center justify-center">
                             <img
-                                src={`http://localhost:8000${photo.imageUrl}`}
+                              src={`${BASE_URL}${photo.imageUrl}`}
                                 alt={photo.title}
                                 className="h-full w-full object-cover"
                             />

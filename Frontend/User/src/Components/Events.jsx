@@ -4,6 +4,7 @@ import api from "../api";
 const Events = () => {
   const [events, setEvents] = useState([]);
 
+  const BASE_URL = import.meta.env.VITE_API_BASE_URL;
   useEffect(() => {
     const fetchEvents = async () => {
       try {
@@ -46,7 +47,7 @@ const Events = () => {
                 {/* Event Image with aspect ratio */}
                 <div className="w-full aspect-[16/9]">
                   <img
-                    src={`http://localhost:8000${event.imageUrl}`}
+                    src={`${BASE_URL}${event.imageUrl}`}
                     alt={event.title}
                     className="w-full h-full object-cover"
                   />

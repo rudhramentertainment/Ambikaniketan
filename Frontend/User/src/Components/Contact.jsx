@@ -1,9 +1,12 @@
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
 import api from "../api";
 import toast from "react-hot-toast";
 
 const Contact = () => {
+  const location = useLocation();
+  const isContactPage = location.pathname === "/contact";
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -13,31 +16,22 @@ const Contact = () => {
 
   const [status, setStatus] = useState(null);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.placeholder.toLowerCase()]: e.target.value });
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       const res = await api.post("/message/addMessage", formData);
       if (res.data.success) {
         toast.success(res.data.message || "Message sent successfully!");
-        setFormData({ name: "", email: "", subject: "", message: "" }); 
+        setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
         toast.error(res.data.message || "Failed to send message");
       }
     } catch (error) {
       console.error("Error:", error);
-      if (error.response && error.response.data) {
+      if (error.response?.data) {
         const { message, errors } = error.response.data;
-        if (errors && errors.length > 0) {
-          toast.error(errors[0]);
-        } else if (message) {
-          toast.error(message);
-        } else {
-          toast.error("Server error. Try again later.");
-        }
+        if (errors?.length > 0) toast.error(errors[0]);
+        else toast.error(message || "Server error. Try again later.");
       } else {
         toast.error("Server error. Try again later.");
       }
@@ -48,20 +42,52 @@ const Contact = () => {
     <section
       className="relative py-12"
       style={{
-        backgroundColor: "#fdf3e3", 
-        backgroundImage: `url('/pattern.png')`, // background decoration image
+        backgroundColor: "#fdf3e3",
+        backgroundImage: `url('/pattern.png')`,
         backgroundRepeat: "no-repeat",
         backgroundPosition: "right center",
         backgroundSize: "contain",
       }}
     >
-      <div className="container mx-auto px-6 md:px-12 max-w-6xl">
+      <div className="container mx-auto px-6 md:px-12 max-w-6xl space-y-8">
         {/* Title */}
-        <h2 className="text-2xl md:text-3xl font-bold text-center text-[#8D2032] mb-10">
+        <h2 className="text-2xl md:text-3xl font-bold text-center text-[#8D2032]">
           Get In Touch
         </h2>
 
-        {/* Content Grid */}
+        {/* ✅ Show Contact Details Only if /contact */}
+        {isContactPage && (
+          <div className="bg-[#fdf3e3] border border-[#8D2032] rounded-lg shadow-md p-6 md:p-10 max-w-2xl mx-auto text-center space-y-4">
+            <h3 className="text-xl md:text-2xl font-semibold text-[#8D2032]">
+              Shri Ambika Niketan Trust
+            </h3>
+            <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+              Parle Point, Athwalines, <br />
+              Dumas Road, Surat-395007, Gujarat, India.
+            </p>
+            <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+              <span className="font-semibold">Phone:</span>{" "}
+              <a href="tel:+912612226600" className="hover:text-[#8D2032]">
+                +91 261 2226600
+              </a>{" "}
+              /{" "}
+              <a href="tel:+916356211188" className="hover:text-[#8D2032]">
+                6356211188
+              </a>
+            </p>
+            <p className="text-gray-700 text-base md:text-lg">
+              <span className="font-semibold">Email:</span>{" "}
+              <a
+                href="mailto:ambikaniketantrust@gmail.com"
+                className="hover:text-[#8D2032]"
+              >
+                ambikaniketantrust@gmail.com
+              </a>
+            </p>
+          </div>
+        )}
+
+        {/* ✅ Always Show Form + Map */}
         <div className="grid md:grid-cols-2 gap-8">
           {/* Left Form */}
           <form
@@ -79,21 +105,27 @@ const Contact = () => {
               type="email"
               placeholder="Email"
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
               className="w-full border border-[#8D2032] p-2 rounded focus:outline-none focus:ring-2 focus:ring-[#8D2032]"
             />
             <input
               type="text"
               placeholder="Subject"
               value={formData.subject}
-              onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, subject: e.target.value })
+              }
               className="w-full border border-[#8D2032] p-2 rounded focus:outline-none focus:ring-2 focus:ring-[#8D2032]"
             />
             <textarea
               placeholder="Message"
               rows="4"
               value={formData.message}
-              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, message: e.target.value })
+              }
               className="w-full border border-[#8D2032] p-2 rounded focus:outline-none focus:ring-2 focus:ring-[#8D2032]"
             ></textarea>
             <button
@@ -102,8 +134,6 @@ const Contact = () => {
             >
               Submit
             </button>
-
-            {/* Status message */}
             {status && (
               <p className="text-sm mt-2 text-center text-gray-700">{status}</p>
             )}

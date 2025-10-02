@@ -41,10 +41,7 @@ const GaushalaSection = () => {
             Gaushala
           </h2>
           <p className="text-sm md:text-base leading-relaxed mb-6 opacity-90">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat.
+            In India, the cow has always been revered as a symbol of purity, nurturing, and selfless giving. To honor this sacred bond and recognize its vital role in human life, the late Pujya Bharatimayya established a cow shelter under the Shri Ambika Niketan Trust. What began humbly with just two cows has now flourished into a shelter of over 160 healthy and well-cared-for cows. Here, love and devotion meet responsibility, ensuring that every cow receives proper food, shelter, and medical care. Through this seva, the Trust continues to uphold India’s timeless tradition of gau seva with compassion and dignity.
           </p>
           <button className="bg-[#5A2D34] hover:bg-[#421f25] transition px-6 py-3 rounded-lg text-white font-semibold shadow-lg">
             Explore Now
@@ -81,9 +78,8 @@ const GaushalaSection = () => {
               <span
                 key={index}
                 onClick={() => setCurrent(index)}
-                className={`w-3 h-3 rounded-full cursor-pointer transition-all ${
-                  current === index ? "bg-white" : "bg-gray-500/70"
-                }`}
+                className={`w-3 h-3 rounded-full cursor-pointer transition-all ${current === index ? "bg-white" : "bg-gray-500/70"
+                  }`}
               ></span>
             ))}
           </div>

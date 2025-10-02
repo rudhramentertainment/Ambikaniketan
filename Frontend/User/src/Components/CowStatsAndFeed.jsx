@@ -138,6 +138,10 @@ const CowStatsFeedDonate = () => {
     }
   };
 
+const handleDonate2 = async () => {
+  toast.error("🚫 Donation will start soon!");
+} 
+
   // Donate handler (create order -> open Razorpay -> verify)
   const handleDonate = async () => {
     const { purpose, amount, hasManual, hasOtherAmount } = computeFinalPurposeAndAmount();
@@ -468,7 +472,7 @@ const CowStatsFeedDonate = () => {
           <div className="text-center">
             <button
               disabled={isDonateDisabled()}
-              onClick={handleDonate}
+              onClick={handleDonate2}
               className={`px-8 py-3 rounded-md shadow transition ${
                 isDonateDisabled()
                   ? "bg-gray-400 text-gray-700 cursor-not-allowed"

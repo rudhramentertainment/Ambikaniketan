@@ -1,8 +1,8 @@
-import React from 'react'
+import React from "react";
 
 const AboutOldAge = () => {
   return (
-     <section
+    <section
       className="relative w-full bg-orange-500 text-white px-4 sm:px-8 md:px-16 py-12 md:py-20"
       style={{
         backgroundImage: "url('/donationtexture.png')",
@@ -17,32 +17,33 @@ const AboutOldAge = () => {
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-6">
           About Old Age Home
         </h2>
+
         <p className="text-sm sm:text-base md:text-lg leading-relaxed text-justify">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum
-          suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan
-          lacus vel facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing
-          elit, sed do eiusmod tempor incididunt ut labore et dolore magna
-          aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra
-          maecenas accumsan lacus vel facilisis.
+          Although <span className="font-semibold">Pujya Bharatimayya</span> firmly believed that no parent should
+          ever be separated from their children, she could not ignore the
+          heartbreaking reality of countless elderly individuals left helpless
+          and lonely in the last stages of their lives. Her compassionate heart
+          was deeply moved by their silent suffering, and she resolved to create
+          a place where they could live with dignity, care, and warmth.
         </p>
+
         <p className="text-sm sm:text-base md:text-lg leading-relaxed text-justify mt-4">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Quis ipsum
-          suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan
-          lacus vel facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing
-          elit, sed do eiusmod tempor incididunt ut labore et dolore magna
-          aliqua.
+          Thus, the <span className="font-semibold">Old Age Home</span> under Shri Ambika Niketan Trust was
+          established—not just as a shelter, but as a true home. Here, the
+          elderly find a safe haven filled with comfort and respect, where they
+          are not just cared for, but also valued and cherished.
         </p>
+
         <p className="text-sm sm:text-base md:text-lg leading-relaxed text-justify mt-4">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Quis ipsum
-          suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan
-          lacus vel facilisis.
+          The Old Age Home provides daily care, nutritious meals, regular medical
+          check-ups, and spiritual guidance to its residents. Most importantly,
+          it offers companionship and a sense of belonging, ensuring that the
+          final chapters of their lives are not spent in isolation, but in peace,
+          dignity, and love.
         </p>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default AboutOldAge
+export default AboutOldAge;

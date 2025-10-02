@@ -5,16 +5,19 @@ import AboutGaushala from '../Components/AboutGaushala'
 import GaushalaGallery from '../Components/GaushalaGallery'
 import DonateSection from '../Components/DonateSection'
 import Footer from '../Components/Footer'
+import LiveDonation from '../Components/LiveDonation'
 
 const Gaushala = () => {
   return (
     <>
-        <Header/>
-        <GaushalaSection/>
-        <AboutGaushala/>
-        <GaushalaGallery/>
-        <DonateSection/>
-        <Footer/>
+      <Header />
+      <LiveDonation route="/gaushaladonation" />
+
+      <GaushalaSection />
+      <AboutGaushala />
+      <GaushalaGallery />
+      <DonateSection />
+      <Footer />
     </>
   )
 }

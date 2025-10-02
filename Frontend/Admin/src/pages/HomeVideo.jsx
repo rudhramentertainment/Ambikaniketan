@@ -19,6 +19,8 @@ const HomeVideo = () => {
     videoFile: null,
   });
 
+  const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
   // Fetch videos
   const fetchVideos = async () => {
     try {
@@ -247,7 +249,7 @@ const HomeVideo = () => {
           >
             <div className="h-48 bg-black flex items-center justify-center">
               <video
-                src={`http://localhost:8000${video.videoUrl}`}
+                src={`${BASE_URL}${video.videoUrl}`}
                 controls
                 className="h-full w-full object-cover"
               />

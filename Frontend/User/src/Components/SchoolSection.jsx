@@ -39,10 +39,9 @@ const SchoolSection = () => {
             School
           </h2>
           <p className="text-sm md:text-base leading-relaxed mb-6 opacity-90">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat.
+
+            Pujya Ma always believed that for the true development of society, it is essential to nurture both religion and culture while seeking the blessings of Goddess Saraswati, the goddess of knowledge. With this vision, she laid the foundation of a school dedicated to providing education to underprivileged children. The institution is not just a school but a temple of learning, where every child is given an equal opportunity to grow and excel. It has been developed as a modern school, equipped with all the necessary facilities, so that children from needy backgrounds can receive the same standard of education that large and reputed schools provide. Along with academics, the school also focuses on discipline, values, and overall personality development. Through this initiative, Pujya Ma fulfilled her belief that Vidyadaan is the greatest donation. We invite you to join hands in this noble service of spreading knowledge and empowering the future.
+
           </p>
           <button className="bg-[#5A2D34] hover:bg-[#421f25] transition px-6 py-3 rounded-lg text-white font-semibold shadow-lg">
             Explore Now
@@ -79,9 +78,8 @@ const SchoolSection = () => {
               <span
                 key={index}
                 onClick={() => setCurrent(index)}
-                className={`w-3 h-3 rounded-full cursor-pointer transition-all ${
-                  current === index ? "bg-white" : "bg-gray-500/70"
-                }`}
+                className={`w-3 h-3 rounded-full cursor-pointer transition-all ${current === index ? "bg-white" : "bg-gray-500/70"
+                  }`}
               ></span>
             ))}
           </div>

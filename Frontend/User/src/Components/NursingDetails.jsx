@@ -110,6 +110,11 @@ const NursingDetails = () => {
     }
   };
 
+  
+const handleDonate2 = async () => {
+  toast.error("🚫 Donation will start soon!");
+} 
+
   const handleDonate = async () => {
     const { purpose, amount, hasManual, hasOtherAmount } = computeFinalPurposeAndAmount();
 
@@ -366,7 +371,7 @@ const NursingDetails = () => {
           <div className="text-center">
             <button
               disabled={isDonateDisabled()}
-              onClick={handleDonate}
+              onClick={handleDonate2}
               className={`px-8 py-3 rounded-md shadow transition ${
                 isDonateDisabled()
                   ? "bg-gray-400 text-gray-700 cursor-not-allowed"

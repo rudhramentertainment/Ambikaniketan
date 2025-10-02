@@ -27,17 +27,12 @@ import fetch from "node-fetch";
 import { URLSearchParams } from 'url';
 
 
-const CAM_HOST = process.env.CAM_HOST;
-const CAM_PORT = process.env.CAM_PORT || 8000;
-const CAM_LOGIN_PATH = process.env.CAM_LOGIN_PATH || "/doc/page/login.asp?_1758719128786";
-const CAM_USER = process.env.CAM_USER;
-const CAM_PASS = process.env.CAM_PASS;
-const CAM_STREAM_PATH = process.env.CAM_STREAM_PATH || "/preview.asp";
 
 
 const app = express();
 
 dotenv.config();
+
 
 app.set('trust proxy', true);
 app.use(express.json());
@@ -68,20 +63,28 @@ app.use(cookieParser());
 // app.use(xss());
 app.use(morgan('combined'));  //logging middleware
 
-const allowedOrigins = process.env.FRONTEND_URL.split(",");
+const allowedOrigins = process.env.FRONTEND_URL.split(",").map(o =>
+  o.trim().replace(/\/+$/, "")
+);
 
 app.use(
   cors({
-    origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS: " + origin));
-      }
-    },
+   origin: function (origin, callback) {
+  const cleanOrigin = origin ? origin.trim().replace(/\/+$/, "") : origin;
+
+  console.log("🌐 Incoming origin:", cleanOrigin);
+  console.log("✅ Allowed origins:", allowedOrigins);
+
+  if (!cleanOrigin || allowedOrigins.includes(cleanOrigin)) {
+    callback(null, true);
+  } else {
+    console.error("❌ Blocked by CORS:", cleanOrigin);
+    callback(new Error("Not allowed by CORS: " + cleanOrigin));
+  }
+},
+
     methods: ["GET", "POST", "DELETE", "PUT"],
     credentials: true,
-    exposedHeaders: ["Content-Range", "X-Content-Range"],
   })
 );
 

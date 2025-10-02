@@ -15,6 +15,7 @@ const SECTIONS = [
   "Profile",
   "UpdatePassword",
   "LoginSessions",
+  "Message",
   "All",
 ];
 

@@ -12,7 +12,7 @@ const UserInfo = () => {
 
   // ✅ Pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const recordsPerPage = 5;
+  const recordsPerPage = 10;
 
   // ✅ Fetch donations (user info)
   const fetchUsers = async () => {
@@ -191,16 +191,7 @@ const UserInfo = () => {
                     </span>
                   </td>
                   <td className="px-4 py-2 flex space-x-2">
-                    <button
-                      onClick={() =>
-                        toast("Edit feature not implemented yet", {
-                          icon: "✏️",
-                        })
-                      }
-                      className="p-2 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-lg"
-                    >
-                      <Edit size={16} />
-                    </button>
+                   
                     <button
                       onClick={() => handleDelete(user._id)}
                       className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg"

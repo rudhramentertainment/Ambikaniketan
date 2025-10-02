@@ -9,6 +9,8 @@ import api from "../api";
 const PhysioGallery = () => {
    const [photos, setPhotos] = useState([]);
 
+   const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
   useEffect(() => {
     const fetchGallery = async () => {
       try {
@@ -47,7 +49,7 @@ const PhysioGallery = () => {
                          {/* ✅ Main Photo */}
                          <div className="w-full sm:w-3/4 md:w-2/3 lg:w-1/2 aspect-square mx-auto">
                            <img
-                             src={`http://localhost:8000${photo.imageUrl}`}
+                             src={`${BASE_URL}${photo.imageUrl}`}
                              alt={photo.title || `Gaushala ${index + 1}`}
                              className="w-full h-full object-cover rounded-lg shadow-lg"
                            />
@@ -60,7 +62,7 @@ const PhysioGallery = () => {
                              .map((thumb, thumbIndex) => (
                                <div key={thumb._id || thumbIndex} className="aspect-square w-full">
                                  <img
-                                   src={`http://localhost:8000${thumb.imageUrl}`}
+                                   src={`${BASE_URL}${thumb.imageUrl}`}
                                    alt={`Thumbnail ${thumbIndex + 1}`}
                                    className="w-full h-full object-cover rounded-lg shadow"
                                  />

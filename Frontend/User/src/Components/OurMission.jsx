@@ -17,20 +17,19 @@ const OurMission = () => {
 
       {/* Main Centered Box */}
       <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="flex flex-col md:flex-row items-center justify-center gap-10 bg-transparent p-6 rounded-lg text-left">
-          
-          {/* Red Dot */}
-          <div className="flex-shrink-0">
+        <div className="flex flex-col md:flex-row items-center md:items-start justify-center gap-8 md:gap-12 p-6 bg-transparent rounded-lg">
+          {/* Red Dot - Top in mobile, Left in desktop */}
+          <div className="flex-shrink-0 order-1 md:order-none md:self-start">
             <img
-              src="/big red dot.jpg"
+              src="/big red dot.png"
               alt="Red Circle"
-              className="w-16 md:w-24"
+              className="w-12 sm:w-16 md:w-20 lg:w-24 mx-auto md:mx-0"
             />
           </div>
 
-          {/* Text */}
-          <div className="max-w-xl">
-            <h3 className="text-2xl md:text-3xl font-bold mb-6 underline underline-offset-4 text-center md:text-left">
+          {/* Text Content */}
+          <div className="max-w-xl order-2 text-center md:text-left">
+            <h3 className="text-2xl md:text-3xl font-bold mb-6 underline underline-offset-4">
               Our Mission
             </h3>
             <p className="text-base md:text-lg leading-relaxed mb-6">
@@ -51,15 +50,18 @@ const OurMission = () => {
             </p>
           </div>
 
-          {/* Ambamata Image */}
-          <div className="flex-shrink-0">
+          {/* Right Image - Hidden on mobile, visible on md+ */}
+          <div className="flex-shrink-0 order-3 md:ml-8 hidden md:block">
             <img
               src="/amba mata hands.png"
               alt="Trishul and Hands"
-              className="w-56 md:w-80 lg:w-[420px] object-contain"
+              className="w-40 sm:w-56 md:w-72 lg:w-[420px] mx-auto md:mx-0 object-contain"
+              style={{marginTop:"-190px"}}
             />
           </div>
         </div>
+
+
       </div>
     </section>
   );

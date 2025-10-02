@@ -10,6 +10,8 @@ const School = () => {
   return (
     <>
         <Header/>
+       <LiveDonation route="/schooldonation" />
+
         <SchoolSection/>
         <AboutSchool/>
         <SchoolGallery/>

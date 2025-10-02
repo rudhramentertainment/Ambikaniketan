@@ -16,6 +16,8 @@ const Vriddhashram = () => {
     images: null,
   });
 
+  const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
   // Fetch photos
   const fetchPhotos = async () => {
     try {
@@ -253,7 +255,7 @@ const Vriddhashram = () => {
           >
             <div className="h-48 bg-gray-100 flex items-center justify-center">
               <img
-                src={`http://localhost:8000${photo.imageUrl}`}
+                src={`${BASE_URL}${photo.imageUrl}`}
                 alt={photo.title}
                 className="h-full w-full object-cover"
               />
@@ -267,7 +269,7 @@ const Vriddhashram = () => {
               <div className="mt-3 flex items-center justify-between">
                 <div className="flex space-x-2">
                   <button
-                    onClick={() => window.open(`http://localhost:8000${photo.imageUrl}`, "_blank")}
+                    onClick={() => window.open(`${BASE_URL}${photo.imageUrl}`, "_blank")}
                     className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
                   >
                     <Eye size={16} />

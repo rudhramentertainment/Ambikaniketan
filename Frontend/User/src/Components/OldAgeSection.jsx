@@ -38,10 +38,7 @@ const OldAgeSection = () => {
             Old Age Home
           </h2>
           <p className="text-sm md:text-base leading-relaxed mb-6 opacity-90">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat.
+            Although Pt. Bharatimayya firmly believed that no parent should ever be separated from their children, life often revealed a harsher reality. With time, Pt. Ma witnessed countless elderly people left helpless and lonely in the last stages of their lives. Her tender heart, filled with compassion, could not ignore their silent suffering. Inspired by her deep empathy, she established an old age home—creating not just a shelter, but a place of dignity, care, and warmth for those who needed it most.
           </p>
           <button className="bg-[#5A2D34] hover:bg-[#421f25] transition px-6 py-3 rounded-lg text-white font-semibold shadow-lg">
             Explore Now

@@ -1,4 +1,5 @@
 import React from "react";
+import Timeline from "./Timeline";
 
 const Info = () => {
   return (
@@ -6,26 +7,17 @@ const Info = () => {
       className="relative bg-cover bg-center py-12"
       style={{
         backgroundImage: `url('/bgyellow.png')`, // yellow background
-        height: '100%',
+        height: "100%",
       }}
     >
       <div className="container mx-auto px-6 md:px-12 max-w-6xl relative">
-        {/* === Decorative Pattern Top Right === */}
-        <div className="absolute top-0 right-0 transform translate-x-8 -translate-y-8">
-          {/* <img
-            src="/decoration 1.png"
-            alt="Pattern Top Right"
-            className="w-28 md:w-40 opacity-80 pointer-events-none select-none"
-          /> */}
-        </div>
-
         {/* Top Section */}
         <div className="grid md:grid-cols-2 gap-8 items-center relative z-10">
           {/* Left Image */}
           <div className="flex justify-center">
             <img
               src="/temple.png"
-              alt="Temple"
+              alt="Shri Ambika Niketan Temple"
               className="rounded-lg shadow-lg w-full md:w-[90%] object-cover"
             />
           </div>
@@ -36,33 +28,24 @@ const Info = () => {
               Welcome to Shri Ambika Niketan Trust
             </h2>
             <p className="text-sm md:text-base text-gray-800 leading-relaxed mb-4">
-              Ambika Niketan Temple is one of the most prominent pilgrimage
-              places of Surat city. It is located on the banks of the River Tapi
-              and was built by the devotee of the Goddess, late Smt Bharati
-              Maiya. The two-storied structure, built in the year 1969, houses
-              the idol of Ashtabhuja Ambika – an avatar of Shakti. Goddess
-              Ambika has ashtabhuja, meaning eight hands, and is seen looking
-              graceful in a beautiful sari, smiling sweetly to bless all her
-              followers.
+              Shri Ambika Niketan is not just a temple—it is a living embodiment of faith,
+              service, and devotion that has deeply woven itself into the cultural and
+              spiritual fabric of Surat. Nestled on the serene banks of the holy Tapti River,
+              the temple is dedicated to Maa Ambika, the divine mother goddess who symbolizes
+              strength, compassion, and protection.
+            </p>
+            <p className="text-sm md:text-base text-gray-800 leading-relaxed mb-4">
+              For devotees across generations, this sacred space has been a source of peace,
+              guidance, and unshakable hope. Here, prayers are not only offered but also
+              fulfilled through service; rituals are performed not just as traditions, but as
+              acts of love that uplift countless lives.
             </p>
             <p className="text-sm md:text-base text-gray-800 leading-relaxed">
-              In this temple you can also find mini shrines that are dedicated
-              to Lord Shiva, Lord Rama, Goddess Sita and Laxmi Narayan. A lot of
-              worshippers visit this place of pilgrim all across the year but it
-              is seen that the temple is mostly crowded during the Hindu
-              festival of Navratri. The celebrations of the Navratri are
-              conducted with great fervor.
+              Today, the Ambika Niketan Trust carries forward this sacred legacy with
+              unwavering commitment—supporting education, healthcare, cultural preservation,
+              and social welfare. Every act of seva reflects the blessings of Maa Ambika.
             </p>
           </div>
-        </div>
-
-        {/* === Decorative Pattern Bottom Left === */}
-        <div className="absolute bottom-0 left-0 transform -translate-x-8 translate-y-8">
-          {/* <img
-            src="/decoration 1.png"
-            alt="Pattern Bottom Left"
-            className="w-28 md:w-40 opacity-80 pointer-events-none select-none"
-          /> */}
         </div>
 
         {/* Bottom Section */}
@@ -73,32 +56,26 @@ const Info = () => {
               How It All Started
             </h2>
             <p className="text-sm md:text-base text-gray-800 leading-relaxed mb-4">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis
-              ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas
-              accumsan lacus vel facilisis.
+              The story of Shri Ambika Niketan began in 1969, when Pujya Bharatimayya, a devout
+              spiritual seeker, received a divine vision of Maa Ambika. Guided by this vision,
+              she laid the foundation of what would become a sanctuary of faith and compassion
+              for millions.
             </p>
             <p className="text-sm md:text-base text-gray-800 leading-relaxed mb-4">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis
-              ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas
-              accumsan lacus vel facilisis.
+              Every brick of the temple reflects her devotion and dream of a place where
+              humanity could connect with divinity in its purest form. Over time, this dream
+              blossomed into a movement of selfless service and community welfare.
             </p>
             <p className="text-sm md:text-base text-gray-800 leading-relaxed">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis
-              ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas
-              accumsan lacus vel facilisis.
+              From the temple’s foundation to the establishment of schools, old-age homes,
+              hospitals, and social welfare programs, Shri Ambika Niketan continues to inspire
+              service and devotion across generations.
             </p>
           </div>
 
-          {/* Right Journey/Timeline */}
+          {/* Right Journey/Timeline Image */}
           <div className="flex justify-center">
-            <img
-              src="/journey.png"
-              alt="Journey Timeline"
-              className="rounded-lg shadow-lg w-full md:w-[90%] object-contain"
-            />
+            <Timeline />
           </div>
         </div>
       </div>

@@ -1,4 +1,7 @@
 // src/utils/acl.js
+
+
+
 // ✅ Map database keys to paths and pretty display names
 export const SECTION_CONFIG = {
   Dashboard: { path: "/dashboard", label: "Dashboard" },
@@ -6,7 +9,8 @@ export const SECTION_CONFIG = {
   Gallery: { path: "/gaushala", label: "Gallery" }, // default first gallery page
   Events: { path: "/events", label: "Events" },
   UserInformation: { path: "/users", label: "User Information" },
-  Donation: { path: "/donations", label: "Donations" },
+  Donations: { path: "/donations", label: "Donations" },
+  Message: { path: "/message", label: "Message" },
   Admin: { path: "/admin", label: "Admin" },
   Profile: { path: "/profile", label: "Profile" },
   UpdatePassword: { path: "/update-password", label: "Update Password" },

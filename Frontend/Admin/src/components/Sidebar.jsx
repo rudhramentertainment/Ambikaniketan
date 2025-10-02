@@ -16,6 +16,7 @@ import {
   X,
   UserCog,
   ListChecks,
+   Mail,
 } from "lucide-react";
 import api from "../api.js";
 import Swal from "sweetalert2";
@@ -51,11 +52,13 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
     },
     { key: "Events", name: "Events", icon: Calendar, path: "/events" },
     { key: "UserInformation", name: "User Information", icon: Users, path: "/users" },
-    { key: "Donation", name: "Donations", icon: Heart, path: "/donations" },
+    { key: "Donations", name: "Donations", icon: Heart, path: "/donations" },
+    { key: "Message", name: "User Messages", icon: Mail, path: "/message" },
     { key: "Admin", name: "Admin", icon: UserCog, path: "/admin" },
     { key: "Profile", name: "Profile", icon: User, path: "/profile" },
     { key: "UpdatePassword", name: "Update Password", icon: Lock, path: "/update-password" },
     { key: "LoginSessions", name: "Login Sessions", icon: ListChecks, path: "/login-sessions" },
+    
   ];
 
   const { setUser, refreshUser } = useContext(AuthContext);

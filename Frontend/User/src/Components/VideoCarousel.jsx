@@ -5,6 +5,8 @@ import api from "../api";
 const VideoCarousel = () => {
   const [video, setVideo] = useState(null);
 
+  const API_BASE_URL = import.meta.env.VITE_API_URL;
+
   useEffect(() => {
     const fetchVideos = async () => {
       try {
@@ -40,7 +42,7 @@ const VideoCarousel = () => {
           "
         >
           <source
-            src={`http://localhost:8000/api/homevideo/stream/${video.videoUrl
+            src={`${API_BASE_URL}/api/homevideo/stream/${video.videoUrl
               .split("/")
               .pop()}`}
             type="video/mp4"
@@ -69,15 +71,18 @@ const VideoCarousel = () => {
             Bharti Maiya
           </p>
 
-          <p className="mt-2 text-xs sm:text-sm md:text-base leading-relaxed">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
-            
+          {/* ✅ Updated meaningful short text */}
+          <p className="mt-3 text-xs sm:text-sm md:text-base leading-relaxed">
+            Shri Ambika Niketan is a sacred space on the banks of the Tapti River,
+            where devotion and service come together to guide lives.
           </p>
           <p className="mt-2 text-xs sm:text-sm md:text-base leading-relaxed">
-            Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus.
+            Founded by Pujya Bharatimayya in 1969, it has grown into a center of faith
+            and compassion for generations of devotees.
           </p>
           <p className="mt-2 text-xs sm:text-sm md:text-base leading-relaxed">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+            Here, prayers turn into action — from worship to community welfare,
+            carrying forward Maa Ambika’s blessings.
           </p>
         </div>
       </div>

@@ -15,7 +15,7 @@ const Header = () => {
     { name: "About Us", path: "/about" },
     { name: "Gallery", path: "/gallery" },
     { name: "Seva", isDropdown: true },
-    { name: "About Bhartimayya", path: "/about-bhartimayya" }, // ✅ Added
+    // { name: "About Bhartimayya", path: "/about-bhartimayya" }, // ✅ Added
     { name: "Contact Us", path: "/contact" }, // ✅ Added
     
   ];
@@ -111,11 +111,11 @@ const Header = () => {
           {/* Right Section */}
           <div className="flex items-center space-x-3">
             <span className="hidden md:block font-semibold text-sm">
-              Registration Number
+              Registration Number  : <span>   A/2013/Surat</span>
             </span>
-            <button className="flex items-center space-x-1 bg-red-600 px-3 py-1 rounded-md font-semibold text-sm hover:bg-red-700">
+          <Link to='/live'>  <button className="flex items-center space-x-1 bg-red-600 px-3 py-1 rounded-md font-semibold text-sm hover:bg-red-700">
               <BsBroadcastPin /> <span>LIVE</span>
-            </button>
+            </button></Link>
             <FaInstagram className="text-xl cursor-pointer hover:text-pink-300" />
             <FaFacebook className="text-xl cursor-pointer hover:text-blue-300" />
             <FaYoutube className="text-xl cursor-pointer hover:text-red-400" />

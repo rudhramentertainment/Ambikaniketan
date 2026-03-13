@@ -43,3 +43,38 @@
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */
 }
+
+
+/* Add this anywhere in your main CSS file */
+.header-bg {
+  background-image: url('/bgheader.png');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Change background for small screens */
+@media (max-width: 768px) {
+  .header-bg {
+    background-image: url('/navbackmobile.png');
+  }
+  #tagline{
+    font-size: small;
+  }
+}
+
+@media (max-width: 768px) {
+  .timeline div.mb-12 {
+    margin-bottom: 2rem !important;
+  }
+}
+
+@keyframes growLine {
+  from { height: 0; }
+  to { height: var(--final-height); }
+}
+
+.timeline-line {
+  animation: growLine 1.5s ease-out forwards;
+}
+
+

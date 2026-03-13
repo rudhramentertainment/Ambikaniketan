@@ -1,70 +1,65 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const OurPhilosophy = () => {
+  const { t } = useTranslation();
   return (
-  <section
-  className="relative text-white py-20 overflow-hidden"
-  style={{
-    backgroundColor: "#8D2032",
-  }}
->
-  {/* Top Right Mandala Decoration (desktop only) */}
-  <img
-    src="/mission and philosophy2.png"
-    alt="Mandala Decoration"
-    className="absolute top-0 right-0 w-40 md:w-60 opacity-60 hidden md:block pointer-events-none select-none"
-  />
+    <section
+      className="relative text-white py-20 overflow-hidden"
+      style={{
+        backgroundColor: "#8D2032",
+      }}
+    >
+      {/* Top Right Mandala Decoration (desktop only) */}
+      <img
+        src="/mission and philosophy2.png"
+        alt="Mandala Decoration"
+        className="absolute top-0 right-0 w-40 md:w-60 opacity-60 hidden md:block pointer-events-none select-none"
+      />
 
-  {/* Main Container */}
-  <div className="container mx-auto px-6 md:px-12 relative z-10">
-    <div className="flex flex-col md:flex-row items-center justify-between gap-10">
-      
-      {/* Left Side: Face Image */}
-   <div className="flex justify-center md:justify-start w-full md:w-1/2">
-  <img
-    src="/amba mata face.png"
-    alt="Face Illustration"
-    className="
+      {/* Main Container */}
+      <div className="container mx-auto px-6 md:px-12 relative z-10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-10">
+
+          {/* Left Side: Face Image */}
+          <div className="flex justify-center md:justify-start w-full md:w-1/2">
+            <img
+              src="/amba mata face.png"
+              alt="Face Illustration"
+              className="
       w-40 sm:w-48 md:w-64 lg:w-72 xl:w-40 
       object-contain 
       mx-auto 
       md:mx-0 
       md:ml-[500px] md:mr-[100px] md:-mt-[120px]
     "
-  />
-</div>
+            />
+          </div>
 
 
-      {/* Right Side: Text Content */}
-      <div className="w-full md:w-1/2 text-center md:text-left">
-        {/* Red Dot + Heading */}
-        <div className="flex items-center justify-center md:justify-start gap-3 mb-6">
-          <h3 className="text-xl md:text-3xl font-semibold underline underline-offset-4">
-            Our Philosophy
-          </h3>
+          {/* Right Side: Text Content */}
+          <div className="w-full md:w-1/2 text-center md:text-left">
+            {/* Heading */}
+            <div className="flex items-center justify-center md:justify-start gap-3 mb-6">
+              <h3 className="text-2xl md:text-3xl font-bold mb-6">
+                {t("ourVision.title")}
+              </h3>
+            </div>
+
+            {/* Text */}
+            <p className="text-base md:text-lg leading-relaxed mb-6">
+              {t("ourVision.p1")}
+            </p>
+            <p className="text-base md:text-lg leading-relaxed mb-6">
+              {t("ourVision.p2")}
+            </p>
+            <p className="text-base md:text-lg leading-relaxed">
+              {t("ourVision.p3")}
+            </p>
+          </div>
         </div>
-
-        {/* Text */}
-        <p className="text-base md:text-lg leading-relaxed mb-6">
-          <span className="font-bold">Baa</span> Lorem ipsum dolor sit amet,
-          consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-          labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.
-          Risus commodo viverra maecenas accumsan lacus vel facilisis.
-        </p>
-        <p className="text-base md:text-lg leading-relaxed mb-6">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse
-          ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.
-        </p>
-        <p className="text-base md:text-lg leading-relaxed">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse
-          ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.
-        </p>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
   );
 };

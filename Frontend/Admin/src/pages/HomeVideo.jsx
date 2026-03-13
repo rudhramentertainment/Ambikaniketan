@@ -68,11 +68,13 @@ const HomeVideo = () => {
         formData.append("_id", editingVideo._id);
         await api.put("/homevideo/updatevideo", formData, {
           headers: { "Content-Type": "multipart/form-data" },
+          withCredentials: true,
         });
         toast.success("Video updated successfully");
       } else {
         await api.post("/homevideo/addvideo", formData, {
           headers: { "Content-Type": "multipart/form-data" },
+          withCredentials: true,
         });
         toast.success("Video added successfully");
       }
@@ -102,7 +104,7 @@ const HomeVideo = () => {
 
     if (result.isConfirmed) {
       try {
-        await axios.delete("/homevideo/deletevideo/${id}");
+        await api.delete(`/homevideo/deletevideo/${id}`, { withCredentials: true });
         setVideos(videos.filter((v) => v._id !== id));
         Swal.fire("Deleted!", "Your video has been deleted.", "success");
       } catch (err) {

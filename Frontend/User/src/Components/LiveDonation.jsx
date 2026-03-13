@@ -1,7 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const LiveDonation = ({ route = "/gaushaladonation" }) => {
+  const { t } = useTranslation();
   return (
     <>
       {/* Floating Live Donate Button with Delayed Pulse */}
@@ -17,8 +19,8 @@ const LiveDonation = ({ route = "/gaushaladonation" }) => {
           ></span>
 
           {/* Inner Circle with Text */}
-          <span className="relative z-10 font-bold text-xs text-center leading-tight">
-            LIVE <br /> DONATE
+          <span className="relative z-10 font-bold text-xs text-center leading-tight whitespace-pre-line px-1">
+            {t("liveDonationBtn")}
           </span>
         </Link>
       </div>

@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const NursingSection = () => {
+  const { t } = useTranslation();
   const slides = [
     "/Nursing/nursing99.jpg",
     "/Nursing/nursing09.jpg",
@@ -36,16 +38,13 @@ const NursingSection = () => {
         {/* Left Content */}
         <div className="max-w-lg text-left">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">
-            Nursing College
+            {t("nursingSection.title")}
           </h2>
           <p className="text-sm md:text-base leading-relaxed mb-6 opacity-90">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat.
+            {t("nursingSection.desc")}
           </p>
           <button className="bg-[#5A2D34] hover:bg-[#421f25] transition px-6 py-3 rounded-lg text-white font-semibold shadow-lg">
-            Explore Now
+            {t("nursingSection.exploreBtn")}
           </button>
         </div>
 
@@ -79,9 +78,8 @@ const NursingSection = () => {
               <span
                 key={index}
                 onClick={() => setCurrent(index)}
-                className={`w-3 h-3 rounded-full cursor-pointer transition-all ${
-                  current === index ? "bg-white" : "bg-gray-500/70"
-                }`}
+                className={`w-3 h-3 rounded-full cursor-pointer transition-all ${current === index ? "bg-white" : "bg-gray-500/70"
+                  }`}
               ></span>
             ))}
           </div>

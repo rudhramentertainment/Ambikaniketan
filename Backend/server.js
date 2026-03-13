@@ -16,6 +16,7 @@ import gallery from './routes/galleryRoutes.js';
 import event from './routes/eventRoutes.js';
 import path from "path";
 import webhooksroutes from "./routes/webhookRoutes.js";
+import ccavenueRoutes from "./routes/ccavenueRoutes.js";
 
 //cameraRoute
 
@@ -27,16 +28,16 @@ import fetch from "node-fetch";
 import { URLSearchParams } from 'url';
 
 
-
+dotenv.config();
 
 const app = express();
 
-dotenv.config();
+
 
 
 app.set('trust proxy', true);
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "500mb" }));
+app.use(express.urlencoded({ limit: "200mb", extended: true }));
 app.use(cookieParser());
 
 //security middlewares
@@ -86,15 +87,9 @@ app.use(
     methods: ["GET", "POST", "DELETE", "PUT"],
     credentials: true,
   })
-);
+);  
 
 // We need rawBody for webhook signature verification. Save rawBody on request.
-app.use(express.json({
-  verify: (req, res, buf) => {
-    req.rawBody = buf.toString('utf8');
-  },
-  limit: '1mb'
-}));
 
 //admin routes
 app.use('/api/admin',adminRoutes);
@@ -104,6 +99,7 @@ app.use('/api/homevideo',homeVideo);
 app.use("/api/galleryphoto",gallery);
 app.use("/api/event",event);
 app.use("/api/webhook", webhooksroutes);
+app.use("/api/donate", ccavenueRoutes);
 
 app.options("/api/homevideo/stream/:filename", cors());
 
@@ -125,7 +121,7 @@ app.get("/", (req, res) => res.send("Camera proxy server running"));
 
 app.listen(process.env.PORT, () => {
   console.log(`Server is running on port ${process.env.PORT}`);
-   console.log(`MJPEG endpoint: http://localhost:${process.env.PORT}/api/camera/mjpeg`);
+ 
 });
 
 connectDB();

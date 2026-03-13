@@ -1,10 +1,11 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const Management = () => {
+  const { t } = useTranslation();
   return (
     <section
       className="relative py-20 overflow-hidden"
-      style={{ backgroundColor: "#F4E1C1" }}
     >
       {/* Top Right Mandala */}
       <img
@@ -24,7 +25,7 @@ const Management = () => {
       <div className="container mx-auto px-6 md:px-12 relative z-10 text-center">
         {/* Heading */}
         <h2 className="text-2xl md:text-4xl font-bold text-[#8D2032] mb-10">
-          The Management
+          {t("management.title")}
         </h2>
 
         {/* White Box with Proper Image Fit */}
@@ -39,28 +40,16 @@ const Management = () => {
         {/* Text Content */}
         <div className="max-w-4xl mx-auto text-left text-[#8D2032] space-y-6 text-base md:text-lg leading-relaxed">
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis
-            ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas
-            accumsan lacus vel facilisis.
+            {t("management.p1")}
           </p>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis
-            ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas
-            accumsan lacus vel facilisis.
+            {t("management.p2")}
           </p>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis
-            ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas
-            accumsan lacus vel facilisis.
+            {t("management.p3")}
           </p>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis
-            ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas
-            accumsan lacus vel facilisis.
+            {t("management.p4")}
           </p>
         </div>
       </div>

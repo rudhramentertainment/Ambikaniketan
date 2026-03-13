@@ -1,46 +1,74 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const AboutOldAge = () => {
+  const { t } = useTranslation();
+  const stats = [
+    { label: t("aboutOldAge.stat1"), value: "75+" },
+    { label: t("aboutOldAge.stat2"), value: "Yes" },
+    { label: t("aboutOldAge.stat3"), value: "2,50,000+/Month" },
+  ];
+
+  const scrollToDonation = () => {
+    const donationSection = document.getElementById("old-age-donation-form");
+    if (donationSection) {
+      donationSection.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <section
-      className="relative w-full bg-orange-500 text-white px-4 sm:px-8 md:px-16 py-12 md:py-20"
-      style={{
-        backgroundImage: "url('/donationtexture.png')",
-        backgroundRepeat: "repeat",
-        backgroundSize: "contain",
-      }}
-    >
-      {/* Overlay for better text visibility */}
-      <div className="absolute inset-0 bg-orange-500/90"></div>
+    <section className="w-full bg-white pb-16 px-4">
+      <div className="max-w-4xl mx-auto flex flex-col items-center">
+        {/* Donate Button */}
+        <button
+          onClick={scrollToDonation}
+          className="bg-[#FF9100] hover:bg-[#E68200] text-white font-bold py-4 px-16 rounded-2xl text-xl shadow-md transition-all mb-12 uppercase tracking-wide"
+        >
+          {t("aboutOldAge.donateBtn")}
+        </button>
 
-      <div className="relative max-w-5xl mx-auto text-center">
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-6">
-          About Old Age Home
-        </h2>
+        {/* Content Section */}
+        <div className="w-full text-[#5A2D34] text-left">
+          <h2 className="text-3xl text-[#8D2032] font-bold mb-2 uppercase tracking-tight">
+            {t("aboutOldAge.title")}
+          </h2>
+          <p className="text-lg text-[#8D2032] font-medium mb-6 italic opacity-90">
+            {t("aboutOldAge.subtitle")}
+          </p>
 
-        <p className="text-sm sm:text-base md:text-lg leading-relaxed text-justify">
-          Although <span className="font-semibold">Pujya Bharatimayya</span> firmly believed that no parent should
-          ever be separated from their children, she could not ignore the
-          heartbreaking reality of countless elderly individuals left helpless
-          and lonely in the last stages of their lives. Her compassionate heart
-          was deeply moved by their silent suffering, and she resolved to create
-          a place where they could live with dignity, care, and warmth.
-        </p>
+          <div className="space-y-5 text-base leading-relaxed opacity-95 mb-8">
+            <p dangerouslySetInnerHTML={{ __html: t("aboutOldAge.p1") }} />
+            <p dangerouslySetInnerHTML={{ __html: t("aboutOldAge.p2") }} />
+            <p dangerouslySetInnerHTML={{ __html: t("aboutOldAge.p3") }} />
 
-        <p className="text-sm sm:text-base md:text-lg leading-relaxed text-justify mt-4">
-          Thus, the <span className="font-semibold">Old Age Home</span> under Shri Ambika Niketan Trust was
-          established—not just as a shelter, but as a true home. Here, the
-          elderly find a safe haven filled with comfort and respect, where they
-          are not just cared for, but also valued and cherished.
-        </p>
+            <h3 className="text-xl text-[#8D2032] font-bold pt-4">{t("aboutOldAge.commitTitle")}</h3>
+            <p dangerouslySetInnerHTML={{ __html: t("aboutOldAge.commit1") }} />
+            <p dangerouslySetInnerHTML={{ __html: t("aboutOldAge.commit2") }} />
+            <p dangerouslySetInnerHTML={{ __html: t("aboutOldAge.commit3") }} />
 
-        <p className="text-sm sm:text-base md:text-lg leading-relaxed text-justify mt-4">
-          The Old Age Home provides daily care, nutritious meals, regular medical
-          check-ups, and spiritual guidance to its residents. Most importantly,
-          it offers companionship and a sense of belonging, ensuring that the
-          final chapters of their lives are not spent in isolation, but in peace,
-          dignity, and love.
-        </p>
+            <h3 className="text-xl text-[#8D2032] font-bold pt-4">{t("aboutOldAge.socialTitle")}</h3>
+            <p dangerouslySetInnerHTML={{ __html: t("aboutOldAge.social1") }} />
+            <p dangerouslySetInnerHTML={{ __html: t("aboutOldAge.social2") }} />
+          </div>
+
+          {/* Stats Table */}
+          <div className="w-full border border-[#D9A7A7] rounded-sm overflow-hidden">
+            <table className="w-full border-collapse">
+              <tbody>
+                {stats.map((stat, index) => (
+                  <tr key={index} className="border-b border-[#D9A7A7] last:border-b-0">
+                    <td className="py-2 px-4 text-[#5A2D34] font-medium border-r border-[#D9A7A7] w-[65%] sm:w-[70%]">
+                      {stat.label}
+                    </td>
+                    <td className="py-2 px-4 text-[#5A2D34] text-center w-[35%] sm:w-[30%]">
+                      {stat.value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
   );

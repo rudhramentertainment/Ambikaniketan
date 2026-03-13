@@ -1,7 +1,9 @@
-import React from "react";
-import { useLocation, Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const Seva = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const isGalleryPage = location.pathname === "/gallery";
 
@@ -25,51 +27,58 @@ const Seva = () => {
     "/Gallery/Ranitalav Opening - Diagnostic Hospital08.jpg",
   ];
 
-  // ✅ Seva items (for home page)
+  // ✅ Seva items (Carousel data)
   const sevaItems = [
     {
-      title: "Gaushala",
-      image: "/Gaushala/Gaushala new51.jpg",
-      description:
-        "Providing shelter, food, and care for over 160 cows as part of our sacred Gau Seva tradition.",
+      title: t("sevaCards.gaushala"),
+      image: "/Gaushala/Gaushala new43.jpg",
+      description: t("sevaCards.gaushalaDesc"),
       link: "/gaushala",
     },
     {
-      title: "Vriddhashram",
+      title: t("sevaCards.oldAgeHome"),
       image: "/Vriddhashram/veiddhashram70.jpg",
-      description:
-        "A home of dignity and care for the elderly, offering companionship, medical support, and peace.",
+      description: t("sevaCards.oldAgeDesc"),
       link: "/oldagehome",
     },
     {
-      title: "School",
+      title: t("sevaCards.school"),
       image: "/School/school00.jpg",
-      description:
-        "Offering quality education to underprivileged children and shaping their future with values and discipline.",
+      description: t("sevaCards.schoolDesc"),
       link: "/school",
     },
     {
-      title: "Eye Hospital",
+      title: t("sevaCards.eyeHospital"),
       image: "/Eye/eye hospita89.jpg",
-      description:
-        "Providing affordable eye care services and bringing the gift of vision to those in need.",
+      description: t("sevaCards.eyeDesc"),
       link: "/eyehospital",
     },
     {
-      title: "Physiotherapy Center",
+      title: t("sevaCards.physiotherapy"),
       image: "/Physio/physiotherapy46.jpg",
-      description:
-        "Helping patients recover mobility and improve their quality of life through expert physiotherapy services.",
+      description: t("sevaCards.physioDesc"),
       link: "/physiotherapy",
     },
     {
-      title: "Nursing College",
+      title: t("sevaCards.nursing"),
       image: "/Nursing/nursing08.jpg",
-      description:
-        "Training compassionate nurses to serve society with skill, empathy, and dedication.",
+      description: t("sevaCards.nursingDesc"),
       link: "/nursinghospital",
     },
   ];
+
+  // ✅ Carousel state
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev === 0 ? sevaItems.length - 1 : prev - 1));
+  };
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev === sevaItems.length - 1 ? 0 : prev + 1));
+  };
+
+  const activeItem = sevaItems[currentIndex];
 
   return (
     <section
@@ -80,15 +89,14 @@ const Seva = () => {
         backgroundSize: "contain",
       }}
     >
-      <div className="container mx-auto px-6 md:px-12 max-w-7xl">
-        {/* Title */}
-        <h2 className="text-2xl md:text-3xl font-bold text-center mb-12 underline underline-offset-4 text-[#8D2032]">
+      <div className="container mx-auto px-4 sm:px-6 md:px-10 max-w-6xl">
+        {/* ✅ Title */}
+        {/* <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 underline underline-offset-4 text-[#8D2032]">
           {getTitle()}
-        </h2>
+        </h2> */}
 
-        {/* Conditional Rendering */}
         {isGalleryPage ? (
-          // ✅ Show Gallery Images Grid
+          // ✅ Gallery Grid
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {images.map((src, idx) => (
               <div
@@ -97,48 +105,132 @@ const Seva = () => {
               >
                 <img
                   src={src}
-                  alt={`Gallery Image ${idx + 1}`}
+                  alt={`Gallery ${idx + 1}`}
                   className="w-full h-48 sm:h-56 md:h-64 object-cover"
                 />
               </div>
             ))}
           </div>
         ) : (
-          // ✅ Show Seva Cards Grid
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {sevaItems.map((item, idx) => (
-              <div
-                key={idx}
-                className="bg-white shadow-md rounded-md overflow-hidden hover:shadow-lg transition"
-              >
-                {/* Image Section */}
-                <div className="w-full h-32 md:h-40 lg:h-44 overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="p-4">
-                  <h3 className="text-lg font-semibold text-[#8D2032] mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-gray-700 leading-relaxed">
-                    {item.description}
-                  </p>
-                  <div className="mt-3">
-                    <Link
-                      to={item.link}
-                      className="text-blue-600 hover:underline font-medium"
-                    >
-                      Read More →
-                    </Link>
-                  </div>
-                </div>
+          // ✅ Seva Carousel
+          <div className="relative w-full max-w-[95%] md:max-w-[70%] mx-auto">
+            {/* ✅ CARD CONTAINER */}
+            <div
+              className="
+                relative w-full
+                bg-white rounded-3xl shadow-xl overflow-hidden
+                border border-gray-100
+              "
+            >
+              {/* Image */}
+              <div className="w-full h-[220px] sm:h-[320px] md:h-[450px] overflow-hidden">
+                <img
+                  src={activeItem.image}
+                  alt={activeItem.title}
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                />
               </div>
-            ))}
+
+              {/* Content */}
+              <div className="p-6 sm:p-8 md:p-10 text-center">
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#8D2032] uppercase tracking-wide">
+                  {activeItem.title}
+                </h3>
+
+                <p className="text-sm sm:text-base md:text-lg text-gray-600 mt-3 leading-relaxed max-w-2xl mx-auto">
+                  {activeItem.description}
+                </p>
+
+                <Link
+                  to={activeItem.link}
+                  className="inline-block mt-6 px-6 py-2.5 bg-[#8D2032] text-white rounded-full text-sm font-semibold hover:bg-[#a32b3d] transition-colors shadow-md uppercase tracking-wider"
+                >
+                  {t("sevaCards.readMore")}
+                </Link>
+              </div>
+
+              {/* ✅ LEFT ARROW (Inside Section) */}
+              <button
+                onClick={prevSlide}
+                className="
+                  absolute left-2 sm:left-4
+                  top-1/2 -translate-y-1/2
+                  z-20
+                  w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14
+                  flex items-center justify-center
+                  bg-black/20 backdrop-blur-md
+                  text-white
+                  rounded-full
+                  hover:bg-[#8D2032]
+                  hover:scale-110
+                  transition-all duration-300
+                  group
+                "
+                aria-label="Previous"
+              >
+                <svg
+                  className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2.5}
+                    d="M15 19l-7-7 7-7"
+                  />
+                </svg>
+              </button>
+
+              {/* ✅ RIGHT ARROW (Inside Section) */}
+              <button
+                onClick={nextSlide}
+                className="
+                  absolute right-2 sm:right-4
+                  top-1/2 -translate-y-1/2
+                  z-20
+                  w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14
+                  flex items-center justify-center
+                  bg-black/20 backdrop-blur-md
+                  text-white
+                  rounded-full
+                  hover:bg-[#8D2032]
+                  hover:scale-110
+                  transition-all duration-300
+                  group
+                "
+                aria-label="Next"
+              >
+                <svg
+                  className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2.5}
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            {/* ✅ Carousel Pagination Dots */}
+            <div className="flex justify-center mt-6 space-x-2">
+              {sevaItems.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentIndex(idx)}
+                  className={`h-2 rounded-full transition-all duration-300 ${currentIndex === idx
+                    ? "bg-[#8D2032] w-6"
+                    : "bg-[#8D2032]/30 w-2 hover:bg-[#8D2032]/50"
+                    }`}
+                />
+              ))}
+            </div>
           </div>
         )}
       </div>

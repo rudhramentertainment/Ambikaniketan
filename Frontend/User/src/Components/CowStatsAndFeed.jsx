@@ -1,7 +1,8 @@
-// CowStatsFeedDonate.jsx
 import React, { useState } from "react";
 import api from "../api.js";
 import toast from "react-hot-toast";
+import { useLoader } from "../context/LoaderContext.jsx";
+import { useTranslation } from "react-i18next";
 
 /**
  * CowStatsFeedDonate (updated)
@@ -12,27 +13,30 @@ import toast from "react-hot-toast";
  */
 
 const CowStatsFeedDonate = () => {
+  const { t } = useTranslation();
   const [showTerms, setShowTerms] = useState(false);
-  const [loading, setLoading] = useState(false);
+
+  const { showLoader, hideLoader } = useLoader();
+
 
   const stats = [
-    { img: "/Gaushala/Gaushala new54.jpg", text: "We have 140+ Cows" },
-    { img: "/Gaushala/Gaushala new59.jpg", text: "We Spend 8,00,000/Month On Maintenance" },
-    { img: "/Gaushala/medical.png", text: "60,000/Month Medical Expenses" },
+    { img: "/Gaushala/Gaushala new54.jpg", text: t("cowStatsFeed.stat1") },
+    { img: "/Gaushala/Gaushala new59.jpg", text: t("cowStatsFeed.stat2") },
+    { img: "/Gaushala/medical.png", text: t("cowStatsFeed.stat3") },
   ];
 
   const feeds = [
-    { img: "/Gaushala/silage.png", text: "Silage 8/kg" },
-    { img: "/Gaushala/green-grass.png", text: "Green Grass 7.5/kg" },
-    { img: "/Gaushala/dry-grass-feed.png", text: "Dry Grass 11/kg" },
-    { img: "/Gaushala/concentrate-feed.png", text: "Concentrate 40/kg" },
+    { img: "/Gaushala/silage.png", text: t("cowStatsFeed.feed1") },
+    { img: "/Gaushala/green-grass.png", text: t("cowStatsFeed.feed2") },
+    { img: "/Gaushala/dry-grass-feed.png", text: t("cowStatsFeed.feed3") },
+    { img: "/Gaushala/concentrate-feed.png", text: t("cowStatsFeed.feed4") },
   ];
 
   const monthlyRequirement = [
-    { name: "Silage", amount: "95,320 kg" },
-    { name: "Green Grass", amount: "55,470 kg" },
-    { name: "Dry Grass", amount: "20,700 kg" },
-    { name: "Concentrate", amount: "12,080 kg" },
+    { name: t("cowStatsFeed.reqItem1"), amount: "95,320 kg" },
+    { name: t("cowStatsFeed.reqItem2"), amount: "55,470 kg" },
+    { name: t("cowStatsFeed.reqItem3"), amount: "20,700 kg" },
+    { name: t("cowStatsFeed.reqItem4"), amount: "12,080 kg" },
   ];
 
   // --- Form state ---
@@ -53,7 +57,6 @@ const CowStatsFeedDonate = () => {
   const [wantVisit, setWantVisit] = useState(false);
   const [wantUpdates, setWantUpdates] = useState(false);
 
-  // Map dropdown options -> default amounts (rupees)
   const dropdownAmountMap = {
     "Feed a cow for a week": 2000,
     "Feed a cow for a month": 8000,
@@ -61,6 +64,14 @@ const CowStatsFeedDonate = () => {
     "Support medical expenses": 5000,
     "General Gaushala Support": 1000,
   };
+
+  const dropdownOptions = [
+    { key: "Feed a cow for a week", label: t("gaushalaDonation.purpose1") },
+    { key: "Feed a cow for a month", label: t("gaushalaDonation.purpose2") },
+    { key: "Feed all cows for one day", label: t("gaushalaDonation.purpose3") },
+    { key: "Support medical expenses", label: t("gaushalaDonation.purpose4") },
+    { key: "General Gaushala Support", label: t("gaushalaDonation.purpose5") }
+  ];
 
   // Load Razorpay script helper
   const loadRazorpayScript = () =>
@@ -138,9 +149,9 @@ const CowStatsFeedDonate = () => {
     }
   };
 
-const handleDonate2 = async () => {
-  toast.error("🚫 Donation will start soon!");
-} 
+  const handleDonate2 = async () => {
+    toast.error("🚫 Donation will start soon!");
+  }
 
   // Donate handler (create order -> open Razorpay -> verify)
   const handleDonate = async () => {
@@ -175,7 +186,7 @@ const handleDonate2 = async () => {
     }
 
     try {
-      setLoading(true);
+      showLoader();
 
       const payload = {
         amount,
@@ -199,6 +210,7 @@ const handleDonate2 = async () => {
       const ok = await loadRazorpayScript();
       if (!ok) throw new Error("Failed to load Razorpay SDK. Check network.");
 
+      hideLoader();
       const options = {
         key: keyId,
         amount: Math.round(amount * 100), // paise
@@ -219,6 +231,7 @@ const handleDonate2 = async () => {
         },
         handler: async function (response) {
           try {
+            showLoader();
             await api.post("/donate/verify", {
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
@@ -241,6 +254,8 @@ const handleDonate2 = async () => {
           } catch (err) {
             console.error("Verification error:", err);
             toast.error("Payment succeeded but verification failed on server. Contact support.");
+          } finally {
+            hideLoader(); // ✅ always hide loader after verification
           }
         },
         theme: { color: "#8D2032" },
@@ -258,12 +273,12 @@ const handleDonate2 = async () => {
       console.error("Donation flow error:", err);
       toast.error(err.response?.data?.error || err.message || "Something went wrong. Try again.");
     } finally {
-      setLoading(false);
+      hideLoader();
     }
   };
 
   const isDonateDisabled = () => {
-    if (loading) return true;
+
     if (!want80G || !wantVisit || !wantUpdates) return true;
     return false;
   };
@@ -297,9 +312,10 @@ const handleDonate2 = async () => {
         </div>
 
         {/* ✅ Feed Section */}
-        <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-8 text-white">
-          What We Feed Our Cows <br /> and How Much It Costs
-        </h2>
+        <h2
+          className="text-lg sm:text-xl md:text-2xl font-semibold mb-8 text-white"
+          dangerouslySetInnerHTML={{ __html: t("cowStatsFeed.feedTitle") }}
+        />
 
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-12">
           {feeds.map((feed, index) => (
@@ -319,7 +335,7 @@ const handleDonate2 = async () => {
 
         {/* ✅ Monthly Requirement Table */}
         <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-6 text-white">
-          Monthly Requirement
+          {t("cowStatsFeed.reqTitle")}
         </h2>
         <div className="overflow-x-auto mb-12">
           <table className="w-full max-w-md mx-auto bg-white border border-gray-300">
@@ -343,7 +359,7 @@ const handleDonate2 = async () => {
               step="any"
               value={amountTop}
               onChange={(e) => onAmountTopChange(e.target.value)}
-              placeholder="2000/-"
+              placeholder={t("donationForm.amountPlaceholder")}
               className="p-2 border border-gray-300 w-full"
             />
 
@@ -354,12 +370,8 @@ const handleDonate2 = async () => {
                 value={dropdownPurpose}
                 onChange={(e) => onDropdownChange(e.target.value)}
               >
-                <option value="">Select Purpose</option>
-                <option>Feed a cow for a week</option>
-                <option>Feed a cow for a month</option>
-                <option>Feed all cows for one day</option>
-                <option>Support medical expenses</option>
-                <option>General Gaushala Support</option>
+                <option value="">{t("donationForm.selectPurpose")}</option>
+                {dropdownOptions.map(p => <option key={p.key} value={p.key}>{p.label}</option>)}
               </select>
               <span className="px-3 text-gray-600">▼</span>
             </div>
@@ -388,32 +400,32 @@ const handleDonate2 = async () => {
               step="any"
               value={manualAnyAmount}
               onChange={(e) => onManualAmountChange(e.target.value)}
-              placeholder="Any amount of your choice"
+              placeholder={t("donationForm.anyAmountPlaceholder")}
               className="p-2 border border-gray-300 w-full"
             />
             <input
               type="text"
               value={manualPurposeAny}
               onChange={(e) => setManualPurposeAny(e.target.value)}
-              placeholder="Purpose / Note (Optional)"
+              placeholder={t("donationForm.purposePlaceholder")}
               className="p-2 border border-gray-300 w-full"
             />
           </div>
 
-          <h3 className="font-medium mb-2">Personal Details</h3>
+          <h3 className="font-medium mb-2">{t("donationForm.donorDetails")}</h3>
 
           <input
             type="text"
             value={donorName}
             onChange={(e) => setDonorName(e.target.value)}
-            placeholder="Donor Name"
+            placeholder={t("donationForm.donorName")}
             className="p-2 border border-gray-300 w-full mb-3"
           />
           <input
             type="email"
             value={donorEmail}
             onChange={(e) => setDonorEmail(e.target.value)}
-            placeholder="Email ID"
+            placeholder={t("donationForm.emailId")}
             className="p-2 border border-gray-300 w-full mb-3"
           />
 
@@ -421,7 +433,7 @@ const handleDonate2 = async () => {
             type="text"
             value={donorPhone}
             onChange={(e) => setDonorPhone(e.target.value)}
-            placeholder="Mob."
+            placeholder={t("donationForm.mobileNumber")}
             className="p-2 border border-gray-300 w-full"
           />
         </div>
@@ -429,13 +441,13 @@ const handleDonate2 = async () => {
         {/* Consent + Checkboxes + Donate Button */}
         <div className="bg-transparent text-left max-w-3xl mx-auto mb-8">
           <p className="text-white mb-4">
-            By continuing, you are agreeing to{" "}
+            {t("donationForm.termsConsentText")}{" "}
             <button
               type="button"
               onClick={() => setShowTerms(true)}
               className="underline text-blue-200"
             >
-              Terms of Use and Privacy Policy
+              {t("donationForm.termsLink")}
             </button>
           </p>
 
@@ -447,7 +459,7 @@ const handleDonate2 = async () => {
                 checked={want80G}
                 onChange={(e) => setWant80G(e.target.checked)}
               />
-              <span>I would like to receive 80(G) Certificate</span>
+              <span>{t("donationForm.receive80G")}</span>
             </label>
             <label className="flex items-center space-x-2">
               <input
@@ -456,7 +468,7 @@ const handleDonate2 = async () => {
                 checked={wantVisit}
                 onChange={(e) => setWantVisit(e.target.checked)}
               />
-              <span>I would like to visit the Gaushala Facility</span>
+              <span>{t("donationForm.visitFacility")}</span>
             </label>
             <label className="flex items-center space-x-2">
               <input
@@ -465,7 +477,7 @@ const handleDonate2 = async () => {
                 checked={wantUpdates}
                 onChange={(e) => setWantUpdates(e.target.checked)}
               />
-              <span>I wish to receive updates from Shri Ambika Niketan Trust</span>
+              <span>{t("donationForm.receiveUpdates")}</span>
             </label>
           </div>
 
@@ -473,13 +485,12 @@ const handleDonate2 = async () => {
             <button
               disabled={isDonateDisabled()}
               onClick={handleDonate2}
-              className={`px-8 py-3 rounded-md shadow transition ${
-                isDonateDisabled()
-                  ? "bg-gray-400 text-gray-700 cursor-not-allowed"
-                  : "bg-[#8D2032] text-white"
-              }`}
+              className={`px-8 py-3 rounded-md shadow transition ${isDonateDisabled()
+                ? "bg-gray-400 text-gray-700 cursor-not-allowed"
+                : "bg-[#8D2032] text-white"
+                }`}
             >
-              {loading ? "Processing..." : "Donate Now"}
+              {t("donationForm.donateNow")}
             </button>
           </div>
         </div>
@@ -489,33 +500,22 @@ const handleDonate2 = async () => {
       {showTerms && (
         <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
           <div className="bg-white rounded-md max-w-2xl p-6 text-left overflow-y-auto max-h-[80vh] shadow-lg">
-            <h2 className="text-xl font-semibold mb-4">Terms & Conditions</h2>
-            <p className="mb-3">
-              1. All donations made to Shri Ambika Niketan Trust are non-refundable.
-            </p>
-            <p className="mb-3">
-              2. Donations are used for the welfare and maintenance of cows,
-              including food, shelter, and medical expenses.
-            </p>
+            <h2 className="text-xl font-semibold mb-4">{t("donationForm.termsTitle")}</h2>
+            <p className="mb-3">{t("donationForm.term1")}</p>
+            <p className="mb-3">{t("donationForm.term2")}</p>
             <p className="mb-3">
               3. Donors are requested to provide correct details (name, email,
               mobile number) for communication and receipt generation.
             </p>
-            <p className="mb-3">
-              4. Tax exemption under section 80(G) is subject to government
-              approval and valid PAN details provided by the donor.
-            </p>
-            <p className="mb-3">
-              5. Shri Ambika Niketan Trust reserves the right to update or
-              change these terms without prior notice.
-            </p>
+            <p className="mb-3">{t("donationForm.term3")}</p>
+            <p className="mb-3">{t("donationForm.term4")}</p>
 
             <div className="flex justify-end mt-4">
               <button
                 onClick={() => setShowTerms(false)}
                 className="bg-red-600 text-white px-4 py-2 rounded-md"
               >
-                Close
+                {t("donationForm.closeBtn")}
               </button>
             </div>
           </div>

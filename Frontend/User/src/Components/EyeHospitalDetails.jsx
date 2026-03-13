@@ -2,30 +2,34 @@
 import React, { useState } from "react";
 import api from "../api.js";
 import toast from "react-hot-toast";
+import { useLoader } from "../context/LoaderContext.jsx";
+import { useTranslation } from "react-i18next";
 
 const EyeHospitalDetails = () => {
+  const { t } = useTranslation();
   const [showTerms, setShowTerms] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const { showLoader, hideLoader } = useLoader();
+
 
   // Static UI content
   const stats = [
-    { img: "/Eye/eye hospita88.jpg", text: "We do 1000+ Free Surgeries every year" },
-    { img: "/Eye/eye hospita70.jpg", text: "We Conduct Free Checkup Camps" },
-    { img: "/Eye/eye hospita52.jpg", text: "We provide free Medicines and Supplies" },
+    { img: "/Eye/eye hospita88.jpg", text: t("eyeStats.stat1") },
+    { img: "/Eye/eye hospita70.jpg", text: t("eyeStats.stat2") },
+    { img: "/Eye/eye hospita52.jpg", text: t("eyeStats.stat3") },
   ];
 
   const otherExpenses = [
-    { img: "/Eye/eye hospita55.jpg", text: "Building Maintenance" },
-    { img: "/Eye/eye hospita38.jpg", text: "Equipment Maintenance" },
-    { img: "/Eye/eye hospita74.jpg", text: "Children Eye Checkup" },
-    { img: "/Eye/eye hospita85.jpg", text: "Other Expenses" },
+    { img: "/Eye/eye hospita55.jpg", text: t("eyeStats.exp1") },
+    { img: "/Eye/eye hospita38.jpg", text: t("eyeStats.exp2") },
+    { img: "/Eye/eye hospita74.jpg", text: t("eyeStats.exp3") },
+    { img: "/Eye/eye hospita85.jpg", text: t("eyeStats.exp4") },
   ];
 
   const monthlyRequirement = [
-    { name: "Surgeries (kits)", amount: "1,200 kits" },
-    { name: "Medicines", amount: "Monthly supply" },
-    { name: "Camps", amount: "10+ camps/month" },
-    { name: "Equipment Spares", amount: "As required" },
+    { name: t("eyeStats.req1Name"), amount: t("eyeStats.req1Amt") },
+    { name: t("eyeStats.req2Name"), amount: t("eyeStats.req2Amt") },
+    { name: t("eyeStats.req3Name"), amount: t("eyeStats.req3Amt") },
+    { name: t("eyeStats.req4Name"), amount: t("eyeStats.req4Amt") },
   ];
 
   // Form state
@@ -55,6 +59,12 @@ const EyeHospitalDetails = () => {
     "Eye Checkup": 500,
     "Free Medicine Support": 1000,
   };
+
+  const dropdownOptions = [
+    { key: "Sponsor a treatment", label: t("eyeDonation.purpose1") },
+    { key: "Eye Checkup", label: t("eyeDonation.purpose2") },
+    { key: "Free Medicine Support", label: t("eyeDonation.purpose3") },
+  ];
 
   // Helpers
   const loadRazorpayScript = () =>
@@ -125,10 +135,10 @@ const EyeHospitalDetails = () => {
     }
   };
 
-  
-const handleDonate2 = async () => {
-  toast.error("🚫 Donation will start soon!");
-} 
+
+  const handleDonate2 = async () => {
+    toast.error("🚫 Donation will start soon!");
+  }
 
   // Main donation flow
   const handleDonate = async () => {
@@ -161,7 +171,7 @@ const handleDonate2 = async () => {
     }
 
     try {
-      setLoading(true);
+      showLoader();
 
       const payload = {
         amount,
@@ -184,6 +194,7 @@ const handleDonate2 = async () => {
 
       const ok = await loadRazorpayScript();
       if (!ok) throw new Error("Failed to load Razorpay SDK. Check network.");
+      hideLoader();
 
       const options = {
         key: keyId,
@@ -207,6 +218,7 @@ const handleDonate2 = async () => {
         },
         handler: async function (response) {
           try {
+            showLoader();
             await api.post("/donate/verify", {
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
@@ -231,6 +243,8 @@ const handleDonate2 = async () => {
           } catch (err) {
             console.error("Verification error:", err);
             toast.error("Payment succeeded but verification failed on server. Contact support.");
+          } finally {
+            hideLoader(); // ✅ always hide loader after verification
           }
         },
         theme: { color: "#8D2032" },
@@ -239,7 +253,7 @@ const handleDonate2 = async () => {
       const rzp = new window.Razorpay(options);
 
       rzp.on("payment.failed", function (response) {
-        console.error("Razorpay payment failed", response);
+
         toast.error("Payment failed. Please try again or contact support.");
       });
 
@@ -248,12 +262,12 @@ const handleDonate2 = async () => {
       console.error("Donation flow error:", err);
       toast.error(err.response?.data?.error || err.message || "Something went wrong. Try again.");
     } finally {
-      setLoading(false);
+      hideLoader();
     }
   };
 
   const isDonateDisabled = () => {
-    if (loading) return true;
+
     if (!want80G || !wantVisit || !wantUpdates) return true;
     return false;
   };
@@ -285,7 +299,7 @@ const handleDonate2 = async () => {
 
         {/* Other Expenses */}
         <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-8 text-white">
-          We have other expenses also
+          {t("eyeStats.otherExpensesTitle")}
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-12">
           {otherExpenses.map((item, i) => (
@@ -301,7 +315,7 @@ const handleDonate2 = async () => {
         </div>
 
         {/* Monthly Requirement */}
-        <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-6 text-white">Monthly Requirement</h2>
+        <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-6 text-white">{t("eyeStats.reqTitle")}</h2>
         <div className="overflow-x-auto mb-12">
           <table className="w-full max-w-md mx-auto bg-white border border-gray-300">
             <tbody>
@@ -324,7 +338,7 @@ const handleDonate2 = async () => {
               step="any"
               value={amountTop}
               onChange={(e) => onAmountTopChange(e.target.value) || onAmountTopChange(e.target.value)}
-              placeholder="5000"
+              placeholder={t("donationForm.amountPlaceholder")}
               className="p-2 border border-gray-300 w-full"
             />
 
@@ -335,10 +349,8 @@ const handleDonate2 = async () => {
                 value={dropdownPurpose}
                 onChange={(e) => onDropdownChange(e.target.value)}
               >
-                <option value="">Select Purpose</option>
-                <option>Sponsor a treatment</option>
-                <option>Eye Checkup</option>
-                <option>Free Medicine Support</option>
+                <option value="">{t("donationForm.selectPurpose")}</option>
+                {dropdownOptions.map(p => <option key={p.key} value={p.key}>{p.label}</option>)}
               </select>
               <span className="px-3 text-gray-600">▼</span>
             </div>
@@ -348,7 +360,7 @@ const handleDonate2 = async () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             <input
               type="text"
-              value={specialOccasionText}
+              value={t("eyeDonation.purpose4")}
               readOnly
               className="p-2 border border-gray-300 w-full bg-gray-100"
             />
@@ -367,32 +379,32 @@ const handleDonate2 = async () => {
               step="any"
               value={manualAnyAmount}
               onChange={(e) => onManualAmountChange(e.target.value)}
-              placeholder="Any amount of your choice"
+              placeholder={t("donationForm.anyAmountPlaceholder")}
               className="p-2 border border-gray-300 w-full"
             />
             <input
               type="text"
               value={manualPurposeAny}
               onChange={(e) => setManualPurposeAny(e.target.value)}
-              placeholder="Purpose / Note (Optional)"
+              placeholder={t("donationForm.purposePlaceholder")}
               className="p-2 border border-gray-300 w-full"
             />
           </div>
 
-          <h3 className="font-medium mb-2">Personal Details</h3>
+          <h3 className="font-medium mb-2">{t("donationForm.donorDetails")}</h3>
 
           <input
             type="text"
             value={donorName}
             onChange={(e) => setDonorName(e.target.value)}
-            placeholder="Doner Name"
+            placeholder={t("donationForm.donorName")}
             className="p-2 border border-gray-300 w-full mb-3"
           />
           <input
             type="email"
             value={donorEmail}
             onChange={(e) => setDonorEmail(e.target.value)}
-            placeholder="Email ID"
+            placeholder={t("donationForm.emailId")}
             className="p-2 border border-gray-300 w-full mb-3"
           />
 
@@ -401,7 +413,7 @@ const handleDonate2 = async () => {
               type="text"
               value={donorPhone}
               onChange={(e) => setDonorPhone(e.target.value)}
-              placeholder="Mob."
+              placeholder={t("donationForm.mobileNumber")}
               className="p-2 border border-gray-300 w-full"
             />
             <div className="flex items-center border border-gray-300">
@@ -433,13 +445,13 @@ const handleDonate2 = async () => {
         {/* Consent + Checkboxes + Donate Button */}
         <div className="bg-transparent text-left max-w-3xl mx-auto mb-8">
           <p className="text-white mb-4">
-            By continuing, you are agreeing to{" "}
+            {t("donationForm.termsConsentText")}{" "}
             <button
               type="button"
               onClick={() => setShowTerms(true)}
               className="underline text-blue-200"
             >
-              Terms of Use and Privacy Policy
+              {t("donationForm.termsLink")}
             </button>
           </p>
 
@@ -451,7 +463,7 @@ const handleDonate2 = async () => {
                 checked={want80G}
                 onChange={(e) => setWant80G(e.target.checked)}
               />
-              <span>I would like to receive 80(G) Certificate</span>
+              <span>{t("donationForm.receive80G")}</span>
             </label>
 
             <label className="flex items-center space-x-2">
@@ -461,7 +473,7 @@ const handleDonate2 = async () => {
                 checked={wantVisit}
                 onChange={(e) => setWantVisit(e.target.checked)}
               />
-              <span>I would like to visit the Facility</span>
+              <span>{t("eyeDonation.visitFacility")}</span>
             </label>
 
             <label className="flex items-center space-x-2">
@@ -471,21 +483,20 @@ const handleDonate2 = async () => {
                 checked={wantUpdates}
                 onChange={(e) => setWantUpdates(e.target.checked)}
               />
-              <span>I wish to receive updates from the Trust</span>
+              <span>{t("donationForm.receiveUpdates")}</span>
             </label>
           </div>
 
           <div className="text-center">
             <button
               disabled={isDonateDisabled()}
-              onClick={handleDonate2}
-              className={`px-8 py-3 rounded-md shadow transition ${
-                isDonateDisabled()
-                  ? "bg-gray-400 text-gray-700 cursor-not-allowed"
-                  : "bg-[#8D2032] text-white"
-              }`}
+              onClick={handleDonate}
+              className={`px-8 py-3 rounded-md shadow transition ${isDonateDisabled()
+                ? "bg-gray-400 text-gray-700 cursor-not-allowed"
+                : "bg-[#8D2032] text-white"
+                }`}
             >
-              {loading ? "Processing..." : "Donate Now"}
+              {t("donationForm.donateNow")}
             </button>
           </div>
         </div>
@@ -495,15 +506,14 @@ const handleDonate2 = async () => {
       {showTerms && (
         <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
           <div className="bg-white rounded-md max-w-2xl p-6 text-left overflow-y-auto max-h-[80vh] shadow-lg">
-            <h2 className="text-xl font-semibold mb-4">Terms & Conditions</h2>
-            <p className="mb-3">1. All donations are non-refundable.</p>
-            <p className="mb-3">2. Donations are used for free surgeries, checkups and medicines.</p>
-            <p className="mb-3">3. Donors must provide correct details for receipt and communication.</p>
-            <p className="mb-3">4. Tax exemption under 80(G) is subject to government approval.</p>
-            <p className="mb-3">5. Trust reserves the right to update terms at any time.</p>
+            <h2 className="text-xl font-semibold mb-4">{t("donationForm.termsTitle")}</h2>
+            <p className="mb-3">{t("donationForm.term1")}</p>
+            <p className="mb-3">{t("eyeDonation.term2")}</p>
+            <p className="mb-3">{t("donationForm.term3")}</p>
+            <p className="mb-3">{t("donationForm.term4")}</p>
             <div className="flex justify-end mt-4">
               <button onClick={() => setShowTerms(false)} className="bg-red-600 text-white px-4 py-2 rounded-md">
-                Close
+                {t("donationForm.closeBtn")}
               </button>
             </div>
           </div>

@@ -79,6 +79,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
 
   try {
     await api.post("/admin/logout", {}, { withCredentials: true });
+    localStorage.removeItem("admin_token");
     setUser(null);
 
     toast.success("Logged out successfully");

@@ -60,6 +60,7 @@ const Header = ({ setSidebarOpen }) => {
 
     try {
       await api.post("/admin/logout", {}, { withCredentials: true });
+      localStorage.removeItem("admin_token");
       setUser(null); // ✅ Clear auth context
       await refreshUser(); // ✅ Refresh global user state
 

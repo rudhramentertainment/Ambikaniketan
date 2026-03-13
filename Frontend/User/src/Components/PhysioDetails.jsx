@@ -1,35 +1,39 @@
 import React, { useState } from "react";
 import api from "../api.js";
 import toast from "react-hot-toast";
+import { useLoader } from "../context/LoaderContext.jsx";
+import { useTranslation } from "react-i18next";
 
 const PhysioDetails = () => {
+  const { t } = useTranslation();
   const [showTerms, setShowTerms] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const { showLoader, hideLoader } = useLoader();
+
 
   // Static UI content
   const stats = [
-    { img: "/Physio/therapy-session.jpg", text: "We Help 500+ Patients Every Month" },
-    { img: "/Physio/exercise.jpg", text: "Special Exercise & Rehab Programs" },
-    { img: "/Physio/therapy-equipment.jpg", text: "Latest Physiotherapy Equipment" },
+    { img: "/Physio/therapy-session.jpg", text: t("physioStats.stat1") },
+    { img: "/Physio/exercise.jpg", text: t("physioStats.stat2") },
+    { img: "/Physio/therapy-equipment.jpg", text: t("physioStats.stat3") },
   ];
 
   const otherExpenses = [
-    { img: "/Physio/maintenance.jpg", text: "Equipment Maintenance" },
-    { img: "/Physio/electricity.jpg", text: "Electricity & Facility Costs" },
-    { img: "/Physio/salaries.jpg", text: "Staff Salaries & Training" },
-    { img: "/Physio/other-expenses.jpg", text: "Other Operating Costs" },
+    { img: "/Physio/maintenance.jpg", text: t("physioStats.exp1") },
+    { img: "/Physio/electricity.jpg", text: t("physioStats.exp2") },
+    { img: "/Physio/salaries.jpg", text: t("physioStats.exp3") },
+    { img: "/Physio/other-expenses.jpg", text: t("physioStats.exp4") },
   ];
 
   const monthlyRequirement = [
-    { name: "Physiotherapy Sessions", amount: "1200+/month" },
-    { name: "Exercise Kits", amount: "As required" },
-    { name: "Maintenance", amount: "Monthly basis" },
-    { name: "Medical Supplies", amount: "Regular replenishment" },
+    { name: t("physioStats.req1Name"), amount: t("physioStats.req1Amt") },
+    { name: t("physioStats.req2Name"), amount: t("physioStats.req2Amt") },
+    { name: t("physioStats.req3Name"), amount: t("physioStats.req3Amt") },
+    { name: t("physioStats.req4Name"), amount: t("physioStats.req4Amt") },
   ];
 
   // Form state
-  const [amountTop, setAmountTop] = useState(""); 
-  const [dropdownPurpose, setDropdownPurpose] = useState(""); 
+  const [amountTop, setAmountTop] = useState("");
+  const [dropdownPurpose, setDropdownPurpose] = useState("");
   const [specialOccasionText] = useState("Sponsor 10 Therapy Sessions");
   const [specialOccasionAmount] = useState("5000");
   const [manualAnyAmount, setManualAnyAmount] = useState("");
@@ -51,6 +55,12 @@ const PhysioDetails = () => {
     "Sponsor 10 Sessions": 5000,
     "Support Equipment Maintenance": 3000,
   };
+
+  const dropdownOptions = [
+    { key: "Sponsor 5 Sessions", label: t("physioDonation.purpose1") },
+    { key: "Sponsor 10 Sessions", label: t("physioDonation.purpose2") },
+    { key: "Support Equipment Maintenance", label: t("physioDonation.purpose3") },
+  ];
 
   const loadRazorpayScript = () =>
     new Promise((resolve) => {
@@ -112,10 +122,10 @@ const PhysioDetails = () => {
     if (val && manualAnyAmount) toast("Manual amount present. Clear it if you want dropdown amount used.");
   };
 
-  
-const handleDonate2 = async () => {
-  toast.error("🚫 Donation will start soon!");
-} 
+
+  const handleDonate2 = async () => {
+    toast.error("🚫 Donation will start soon!");
+  }
   const handleDonate = async () => {
     const { purpose, amount, hasManual, hasOtherAmount } = computeFinalPurposeAndAmount();
 
@@ -132,7 +142,7 @@ const handleDonate2 = async () => {
       return toast.error("Please check all consent boxes to proceed.");
 
     try {
-      setLoading(true);
+      showLoader(); // ✅ show loader at start
 
       const payload = {
         amount,
@@ -153,6 +163,7 @@ const handleDonate2 = async () => {
       const ok = await loadRazorpayScript();
       if (!ok) throw new Error("Failed to load Razorpay SDK.");
 
+      hideLoader();
       const options = {
         key: keyId,
         amount: Math.round(amount * 100),
@@ -164,6 +175,7 @@ const handleDonate2 = async () => {
         prefill: { name: donorName, email: donorEmail, contact: donorPhone },
         handler: async (response) => {
           try {
+            showLoader(); // ✅ show loader during verification
             await api.post("/donate/verify", {
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
@@ -186,6 +198,8 @@ const handleDonate2 = async () => {
             setWantUpdates(false);
           } catch (err) {
             toast.error("Payment verified but server confirmation failed.");
+          } finally {
+            hideLoader(); // ✅ always hide loader after verification
           }
         },
         theme: { color: "#5A2D34" },
@@ -198,11 +212,11 @@ const handleDonate2 = async () => {
       console.error("Donation error:", err);
       toast.error(err.message || "Something went wrong.");
     } finally {
-      setLoading(false);
+      hideLoader(); // ✅ always hide loader at the end
     }
   };
 
-  const isDonateDisabled = () => loading || !want80G || !wantVisit || !wantUpdates;
+  const isDonateDisabled = () => !want80G || !wantVisit || !wantUpdates;
 
   return (
     <section
@@ -231,7 +245,7 @@ const handleDonate2 = async () => {
 
         {/* Other Expenses */}
         <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-8 text-white">
-          Our Monthly Expenses
+          {t("physioStats.expTitle")}
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-12">
           {otherExpenses.map((item, i) => (
@@ -248,7 +262,7 @@ const handleDonate2 = async () => {
 
         {/* Monthly Requirement */}
         <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-6 text-white">
-          Monthly Requirement
+          {t("eyeStats.reqTitle")}
         </h2>
         <div className="overflow-x-auto mb-12">
           <table className="w-full max-w-md mx-auto bg-white border border-gray-300">
@@ -271,7 +285,7 @@ const handleDonate2 = async () => {
               step="any"
               value={amountTop}
               onChange={(e) => onAmountTopChange(e.target.value)}
-              placeholder="5000"
+              placeholder={t("donationForm.amountPlaceholder")}
               className="p-2 border border-gray-300 w-full"
             />
             <div className="flex items-center border border-gray-300">
@@ -280,10 +294,8 @@ const handleDonate2 = async () => {
                 value={dropdownPurpose}
                 onChange={(e) => onDropdownChange(e.target.value)}
               >
-                <option value="">Select Purpose</option>
-                <option>Sponsor 5 Sessions</option>
-                <option>Sponsor 10 Sessions</option>
-                <option>Support Equipment Maintenance</option>
+                <option value="">{t("donationForm.selectPurpose")}</option>
+                {dropdownOptions.map(p => <option key={p.key} value={p.key}>{p.label}</option>)}
               </select>
               <span className="px-3 text-gray-600">▼</span>
             </div>
@@ -311,44 +323,44 @@ const handleDonate2 = async () => {
               type="number"
               value={manualAnyAmount}
               onChange={(e) => onManualAmountChange(e.target.value)}
-              placeholder="Any amount"
+              placeholder={t("donationForm.anyAmountPlaceholder")}
               className="p-2 border border-gray-300 w-full"
             />
             <input
               type="text"
               value={manualPurposeAny}
               onChange={(e) => setManualPurposeAny(e.target.value)}
-              placeholder="Purpose / Note (Optional)"
+              placeholder={t("donationForm.purposePlaceholder")}
               className="p-2 border border-gray-300 w-full"
             />
           </div>
 
-          <h3 className="font-medium mb-2">Personal Details</h3>
+          <h3 className="font-medium mb-2">{t("donationForm.donorDetails")}</h3>
           <input
             type="text"
             value={donorName}
             onChange={(e) => setDonorName(e.target.value)}
-            placeholder="Donor Name"
+            placeholder={t("donationForm.donorName")}
             className="p-2 border border-gray-300 w-full mb-3"
           />
           <input
             type="email"
             value={donorEmail}
             onChange={(e) => setDonorEmail(e.target.value)}
-            placeholder="Email ID"
+            placeholder={t("donationForm.emailId")}
             className="p-2 border border-gray-300 w-full mb-3"
           />
 
-         
-            <input
-              type="text"
-              value={donorPhone}
-              onChange={(e) => setDonorPhone(e.target.value)}
-              placeholder="Mobile"
-              className="p-2 border border-gray-300 w-full"
-            />
-            
-        
+
+          <input
+            type="text"
+            value={donorPhone}
+            onChange={(e) => setDonorPhone(e.target.value)}
+            placeholder={t("donationForm.mobileNumber")}
+            className="p-2 border border-gray-300 w-full"
+          />
+
+
 
           {/*  */}
         </div>
@@ -356,30 +368,30 @@ const handleDonate2 = async () => {
         {/* Checkboxes & Donate Button */}
         <div className="bg-transparent text-left max-w-3xl mx-auto mb-8">
           <p className="text-white mb-4">
-            By continuing, you agree to{" "}
+            {t("donationForm.termsConsentText")}{" "}
             <button
               type="button"
               onClick={() => setShowTerms(true)}
               className="underline text-blue-200"
             >
-              Terms of Use and Privacy Policy
+              {t("donationForm.termsLink")}
             </button>
           </p>
 
           <div className="space-y-3 mb-6 text-white">
             <label className="flex items-center space-x-2">
               <input type="checkbox" className="w-4 h-4" checked={want80G} onChange={(e) => setWant80G(e.target.checked)} />
-              <span>I would like to receive 80(G) Certificate</span>
+              <span>{t("donationForm.receive80G")}</span>
             </label>
 
             <label className="flex items-center space-x-2">
               <input type="checkbox" className="w-4 h-4" checked={wantVisit} onChange={(e) => setWantVisit(e.target.checked)} />
-              <span>I would like to visit the Facility</span>
+              <span>{t("oldAgeDonation.visitFacility") || "I would like to visit the Facility"}</span>
             </label>
 
             <label className="flex items-center space-x-2">
               <input type="checkbox" className="w-4 h-4" checked={wantUpdates} onChange={(e) => setWantUpdates(e.target.checked)} />
-              <span>I wish to receive updates from the Trust</span>
+              <span>{t("donationForm.receiveUpdates")}</span>
             </label>
           </div>
 
@@ -387,13 +399,12 @@ const handleDonate2 = async () => {
             <button
               disabled={isDonateDisabled()}
               onClick={handleDonate2}
-              className={`px-8 py-3 rounded-md shadow transition ${
-                isDonateDisabled()
+              className={`px-8 py-3 rounded-md shadow transition ${isDonateDisabled()
                   ? "bg-gray-400 text-gray-700 cursor-not-allowed"
                   : "bg-[#5A2D34] text-white"
-              }`}
+                }`}
             >
-              {loading ? "Processing..." : "Donate Now"}
+              {t("donationForm.donateNow")}
             </button>
           </div>
         </div>
@@ -403,15 +414,14 @@ const handleDonate2 = async () => {
       {showTerms && (
         <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
           <div className="bg-white rounded-md max-w-2xl p-6 text-left overflow-y-auto max-h-[80vh] shadow-lg">
-            <h2 className="text-xl font-semibold mb-4">Terms & Conditions</h2>
-            <p className="mb-3">1. All donations are non-refundable.</p>
-            <p className="mb-3">2. Donations are used for patient treatments, therapy equipment, and staff salaries.</p>
-            <p className="mb-3">3. Donors must provide correct details for receipt and communication.</p>
-            <p className="mb-3">4. Tax exemption under 80(G) is subject to government approval.</p>
-            <p className="mb-3">5. Trust reserves the right to update terms at any time.</p>
+            <h2 className="text-xl font-semibold mb-4">{t("donationForm.termsTitle")}</h2>
+            <p className="mb-3">{t("donationForm.term1")}</p>
+            <p className="mb-3">{t("physioDonation.term2")}</p>
+            <p className="mb-3">{t("donationForm.term3")}</p>
+            <p className="mb-3">{t("donationForm.term4")}</p>
             <div className="flex justify-end mt-4">
               <button onClick={() => setShowTerms(false)} className="bg-red-600 text-white px-4 py-2 rounded-md">
-                Close
+                {t("donationForm.closeBtn")}
               </button>
             </div>
           </div>

@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import api from "../api"; // axios instance with baseURL
 import { AuthContext } from "../context/AuthContext";
+import { shouldUseLocalStorageForAuth } from "../utils/detectBrowser";
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -19,28 +20,48 @@ const Login = () => {
 
   const { refreshUser } = useContext(AuthContext);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setLoading(true);
 
-    try {
-      const res = await api.post("/admin/login", formData, { withCredentials: true });
-      toast.success(res.data.message || "Login successful 🎉");
+  // Compute once and log (helps debug)
+  const useLocal = shouldUseLocalStorageForAuth();
+  console.debug("Auth storage decision — useLocal:", useLocal, "UA:", navigator.userAgent);
 
-      // ✅ Force refresh AuthContext after login
-      await refreshUser();
-
-      setTimeout(() => {
-        navigate("/post-login", { replace: true });
-      }, 500); // small delay optional
-    } catch (err) {
-      console.error("Login error:", err);
-      const msg = err.response?.data?.message || "Login failed. Please try again.";
-      toast.error(msg);
-    } finally {
-      setLoading(false);
+  try {
+    // If current browser should NOT use localStorage, *ensure* any stale value is removed BEFORE login
+    if (!useLocal) {
+      try { localStorage.removeItem("admin_token"); } catch (er) { /* ignore */ }
     }
-  };
+
+    const res = await api.post("/admin/login", formData, { withCredentials: true });
+
+    // Only store token in localStorage for strict Safari/iOS case
+    if (useLocal) {
+      if (res.data?.token) {
+        localStorage.setItem("admin_token", res.data.token);
+        console.debug("Saved admin_token to localStorage (Safari/iOS fallback).");
+      } else {
+        console.debug("No token received from backend to save in localStorage.");
+      }
+    } else {
+      // Guarantee we DON'T keep any token locally on non-Safari browsers
+      try { localStorage.removeItem("admin_token"); } catch (er) {}
+      console.debug("Ensured admin_token removed from localStorage (non-Safari).");
+    }
+
+    toast.success(res.data?.message || "Login successful 🎉");
+    await refreshUser();
+    navigate("/post-login", { replace: true });
+  } catch (err) {
+    console.error("Login error:", err);
+    const msg = err.response?.data?.message || "Login failed. Please try again.";
+    toast.error(msg);
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">

@@ -13,7 +13,6 @@ const adminAuth = async (req, res, next) => {
       clearAuthCookies(res);
       return res.status(401).json({ message: "Not authenticated" });
     }
-
     // 2. Verify JWT
     let payload;
     try {

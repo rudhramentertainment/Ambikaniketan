@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import Header from "../Components/Header";
 import ImageCarousel from "../Components/ImageCarousel";
 import Info from "../Components/Info";
@@ -11,18 +11,40 @@ import Footer from "../Components/Footer";
 import VideoCarousel from "../Components/VideoCarousel";
 
 const Home = () => {
+    const eventsRef = useRef(null);
+    const visitorsGuideRef = useRef(null);
+
+    const scrollToEvents = () => {
+        if (eventsRef.current) {
+            eventsRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+    };
+
+    const scrollToVisitorsGuide = () => {
+        if (visitorsGuideRef.current) {
+            visitorsGuideRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+    };
+
     return (
         <>
             <Header />
-            <VideoCarousel/>
-            <ImageCarousel/>
-            <Info/>
-            <VisitorsGuide/>
-            <Events/>
-            <Seva/>
-            <HelpUs/>
-            <Contact/>
-            <Footer/>
+            <VideoCarousel
+                scrollToEvents={scrollToEvents}
+                scrollToVisitorsGuide={scrollToVisitorsGuide}
+            />
+            <Seva />
+            <ImageCarousel />
+            <div ref={eventsRef}>
+                <Events />
+            </div>
+            <Info />
+            <div ref={visitorsGuideRef}>
+                <VisitorsGuide />
+            </div> <br /><br /><br />
+            <HelpUs />
+            <Contact />
+            <Footer />
         </>
     );
 };

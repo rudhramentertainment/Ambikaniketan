@@ -11,6 +11,7 @@ const EyeHospitalSection = () => {
     "/Eye/eye hospita57.jpg",
     "/Eye/eye hospita74.jpg",
   ];
+
   const [current, setCurrent] = useState(0);
 
   const prevSlide = () => {
@@ -22,75 +23,53 @@ const EyeHospitalSection = () => {
   };
 
   return (
-    <section
-      className="relative w-full min-h-screen flex items-center justify-center text-white overflow-hidden"
-      style={{
-        backgroundImage: "url('/Eye/eye hospita89.jpg')",
-        backgroundSize: "cover", // ✅ Full coverage
-        backgroundRepeat: "no-repeat",
-        backgroundPosition: "center",
-      }}
-    >
-      {/* 🔥 Dark Overlay for contrast */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70"></div>
-
-      <div className="relative container mx-auto px-6 md:px-12 z-10 flex flex-col md:flex-row items-center justify-between gap-10">
-        {/* Left Content */}
-        <div className="max-w-lg text-left">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">
-            Eye Hospital
-          </h2>
-          <p className="text-sm md:text-base leading-relaxed mb-6 opacity-90">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat.
-          </p>
-          <button className="bg-[#5A2D34] hover:bg-[#421f25] transition px-6 py-3 rounded-lg text-white font-semibold shadow-lg">
-            Explore Now
-          </button>
+    <section className="w-full bg-white">
+      {/* Full-width Carousel Image */}
+      <div className="relative w-full overflow-hidden">
+        <div
+          className="flex transition-transform duration-500 ease-in-out"
+          style={{ transform: `translateX(-${current * 100}%)` }}
+        >
+          {slides.map((slide, index) => (
+            <div key={index} className="w-full flex-shrink-0">
+              <img
+                src={slide}
+                alt={`Eye Hospital Slide ${index + 1}`}
+                className="w-full h-[300px] sm:h-[450px] md:h-[600px] lg:h-[750px] object-cover"
+              />
+            </div>
+          ))}
         </div>
 
-        {/* Right Carousel - Transparent */}
-        <div className="relative w-full md:w-1/2 max-w-lg rounded-2xl overflow-hidden shadow-lg">
-          <img
-            src={slides[current]}
-            alt="Eye Hospital"
-            className="w-full h-72 md:h-96 object-cover rounded-2xl"
+        {/* Navigation Arrows */}
+        <button
+          onClick={prevSlide}
+          className="absolute top-1/2 left-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-2 rounded-full transition-colors"
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <button
+          onClick={nextSlide}
+          className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-2 rounded-full transition-colors"
+        >
+          <ChevronRight size={24} />
+        </button>
+      </div>
+
+      {/* Dots Indicator - Below the image */}
+      <div className="flex justify-center items-center gap-2 py-6">
+        {slides.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrent(index)}
+            className={`transition-all duration-300 rounded-full ${current === index ? "w-4 h-4 bg-[#8D2032]" : "w-3 h-3 bg-[#D9D9D9]"
+              }`}
           />
-
-          {/* Left Arrow */}
-          <button
-            onClick={prevSlide}
-            className="absolute top-1/2 -translate-y-1/2 left-3 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full shadow-md"
-          >
-            <ChevronLeft size={24} />
-          </button>
-
-          {/* Right Arrow */}
-          <button
-            onClick={nextSlide}
-            className="absolute top-1/2 -translate-y-1/2 right-3 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full shadow-md"
-          >
-            <ChevronRight size={24} />
-          </button>
-
-          {/* Dots */}
-          <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2">
-            {slides.map((_, index) => (
-              <span
-                key={index}
-                onClick={() => setCurrent(index)}
-                className={`w-3 h-3 rounded-full cursor-pointer transition-all ${
-                  current === index ? "bg-white" : "bg-gray-500/70"
-                }`}
-              ></span>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );
 };
 
 export default EyeHospitalSection;
+

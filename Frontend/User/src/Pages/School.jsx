@@ -5,6 +5,7 @@ import AboutSchool from '../Components/AboutSchool'
 import SchoolGallery from '../Components/SchoolGallery'
 import DonateSection from '../Components/DonateSection'
 import Footer from '../Components/Footer'
+import LiveDonation from '../Components/LiveDonation'
 
 const School = () => {
   return (

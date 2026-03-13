@@ -1,62 +1,149 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+  FaHeart,
+} from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 
 const Footer = () => {
+  const { t } = useTranslation();
   return (
-    <footer className="bg-[#8D2032] text-yellow-400">
-      <div className="container mx-auto px-6 md:px-12 max-w-7xl py-10">
-        {/* Top Grid */}
-        <div className="grid md:grid-cols-3 gap-10 text-left">
-          {/* Column 1 - Policies */}
+    <footer className="relative overflow-hidden text-white">
+      {/* Background Image with Overlay - Responsive */}
+      {/* Mobile Background */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat md:hidden"
+        style={{
+          backgroundImage: `url('/temple.png')`,
+        }}
+      ></div>
+
+      {/* Desktop Background */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat hidden md:block"
+        style={{
+          backgroundImage: `url('/bgtemple.png')`,
+        }}
+      ></div>
+
+      {/* Lighter Gradient Overlay for better background visibility */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#8D2032]/80 via-[#8D2032]/80 to-[#8D2032]/80"></div>
+
+      {/* Main Content */}
+      <div className="relative container mx-auto px-6 md:px-12 max-w-7xl py-12">
+        {/* Top Section - Mobile: Single Column, Desktop: 4 Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-10 text-left">
+
+          {/* Column 1: Logo and About */}
           <div>
-            <h3 className="font-semibold underline underline-offset-4 mb-4 text-lg">
-              Policies
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-3 uppercase tracking-wide">
+              {t("footer.trustName")}
+            </h2>
+            <p className="text-white/90 text-sm leading-relaxed mb-6">
+              {t("footer.tagline")}
+            </p>
+
+            {/* Social Media Icons - Colorful with Brand Colors */}
+            <div className="flex space-x-3">
+              {/* Facebook - Blue */}
+              <a
+                href="https://www.facebook.com/shriambikaniketansurat"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#1877F2] hover:bg-[#0d5dbf] text-white transition-all duration-300 p-3 rounded-full shadow-lg hover:scale-110"
+                aria-label="Facebook"
+              >
+                <FaFacebookF size={20} />
+              </a>
+
+              {/* Instagram - Gradient Pink/Purple */}
+              <a
+                href="https://www.instagram.com/shriambikaniketantrust"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#FD1D1D] hover:opacity-90 text-white transition-all duration-300 p-3 rounded-full shadow-lg hover:scale-110"
+                aria-label="Instagram"
+              >
+                <FaInstagram size={20} />
+              </a>
+
+              {/* YouTube - Red */}
+              <a
+                href="https://www.youtube.com/@ambikaniketansurat"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#FF0000] hover:bg-[#cc0000] text-white transition-all duration-300 p-3 rounded-full shadow-lg hover:scale-110"
+                aria-label="YouTube"
+              >
+                <FaYoutube size={20} />
+              </a>
+            </div>
+          </div>
+
+          {/* Column 2: Policies */}
+          <div>
+            <h3 className="font-bold text-white mb-4 text-base md:text-lg uppercase tracking-wide">
+              {t("footer.policies")}
             </h3>
-            <ul className="space-y-2 text-base">
-              <li><Link to="#" className="hover:text-white">Terms & Conditions</Link></li>
-              <li><Link to="#" className="hover:text-white">Privacy Policy</Link></li>
-              <li><Link to="#" className="hover:text-white">Donation Policy</Link></li>
-              <li><Link to="#" className="hover:text-white">Site Map</Link></li>
+            <ul className="space-y-2 text-sm md:text-base text-white/90">
+              <li><Link to="#" className="hover:text-white hover:underline transition">{t("footer.terms")}</Link></li>
+              <li><Link to="#" className="hover:text-white hover:underline transition">{t("footer.privacy")}</Link></li>
+              <li><Link to="#" className="hover:text-white hover:underline transition">{t("footer.donationPolicy")}</Link></li>
+              <li><Link to="#" className="hover:text-white hover:underline transition">{t("footer.siteMap")}</Link></li>
             </ul>
           </div>
 
-          {/* Column 2 - Our Subsidiaries */}
+          {/* Column 3: Our Subsidiaries */}
           <div>
-            <h3 className="font-semibold underline underline-offset-4 mb-4 text-lg">
-              Our Subsidiaries
+            <h3 className="font-bold text-white mb-4 text-base md:text-lg uppercase tracking-wide">
+              {t("footer.subsidiaries")}
             </h3>
-            <ul className="space-y-2 text-base">
-              <li><Link to="/gaushala" className="hover:text-white">Gaushala</Link></li>
-              <li><Link to="/oldagehome" className="hover:text-white">Old Age Home</Link></li>
-              <li><Link to="/school" className="hover:text-white">School</Link></li>
-              <li><Link to="/eyehospital" className="hover:text-white">Eye Hospital</Link></li>
-              <li><Link to="/physiotherapy" className="hover:text-white">Physiotherapy Center</Link></li>
-              <li><Link to="/nursinghospital" className="hover:text-white">Nursing</Link></li>
+            <ul className="space-y-2 text-sm md:text-base text-white/90">
+              <li><Link to="/gaushala" className="hover:text-white hover:underline transition">{t("footer.gaushala")}</Link></li>
+              <li><Link to="/oldagehome" className="hover:text-white hover:underline transition">{t("footer.oldAgeHome")}</Link></li>
+              <li><Link to="/school" className="hover:text-white hover:underline transition">{t("footer.school")}</Link></li>
+              <li><Link to="/eyehospital" className="hover:text-white hover:underline transition">{t("footer.eyeHospital")}</Link></li>
+              <li><Link to="/physiotherapy" className="hover:text-white hover:underline transition">{t("footer.physioCenter")}</Link></li>
+              <li><Link to="/nursinghospital" className="hover:text-white hover:underline transition">{t("footer.nursing")}</Link></li>
             </ul>
           </div>
 
-          {/* Column 3 - Donation Section */}
+          {/* Column 4: Important Links (Donations) */}
           <div>
-            <h3 className="font-semibold underline underline-offset-4 mb-4 text-lg">
-              Donations
+            <h3 className="font-bold text-white mb-4 text-base md:text-lg uppercase tracking-wide">
+              {t("footer.importantLinks")}
             </h3>
-            <ul className="space-y-2 text-base">
-              <li><Link to="/gaushaladonation" className="hover:text-white">Donate for Gaushala</Link></li>
-              <li><Link to="/oldagehomedonation" className="hover:text-white">Donate for Old Age Home</Link></li>
-              <li><Link to="/schooldonation" className="hover:text-white">Donate for School</Link></li>
-              <li><Link to="/eyehospitaldonation" className="hover:text-white">Donate for Eye Hospital</Link></li>
-              <li><Link to="/physiotherapydonation" className="hover:text-white">Donate for Physiotherapy</Link></li>
-              <li><Link to="/nursinghospitaldonation" className="hover:text-white">Donate for Nursing</Link></li>
+            <ul className="space-y-2 text-sm md:text-base text-white/90">
+              <li><Link to="/donate" className="hover:text-white hover:underline transition">{t("footer.donations")}</Link></li>
+              <li><Link to="/gaushaladonation" className="hover:text-white hover:underline transition">{t("footer.donateGaushala")}</Link></li>
+              <li><Link to="/oldagehomedonation" className="hover:text-white hover:underline transition">{t("footer.donateOldAge")}</Link></li>
+              <li><Link to="/schooldonation" className="hover:text-white hover:underline transition">{t("footer.donateSchool")}</Link></li>
+              <li><Link to="/eyehospitaldonation" className="hover:text-white hover:underline transition">{t("footer.donateEye")}</Link></li>
+              <li><Link to="/physiotherapydonation" className="hover:text-white hover:underline transition">{t("footer.donatePhysio")}</Link></li>
+              <li><Link to="/nursinghospitaldonation" className="hover:text-white hover:underline transition">{t("footer.donateNursing")}</Link></li>
             </ul>
           </div>
         </div>
       </div>
 
-      {/* Divider + Bottom Copyright */}
-      <div className="border-t border-yellow-400 text-left py-4 text-sm md:text-base px-6">
-       <center> Copyright © Shri Ambika Niketan Trust, Surat. All Rights Reserved. |
-        Designed by : <span className="font-semibold">Aghhori</span> Powered By{" "}
-        <span className="font-semibold">Rudhram</span></center>
+      {/* Divider Line */}
+      <div className="relative border-t border-white/30"></div>
+
+      {/* Bottom Copyright Section */}
+      <div className="relative py-6 px-6 text-center text-xs md:text-sm text-white/90">
+        <p className="mb-1">
+          {t("footer.copyright")}
+        </p>
+        <p className="mb-1">{t("footer.allRightsReserved")}</p>
+        <p className="mt-2">
+          {t("footer.designedBy")} <span className="font-semibold text-white">AGHHORI</span>
+        </p>
+        <p>
+          {t("footer.poweredBy")} <span className="font-semibold text-white">RUDHRAM</span>
+        </p>
       </div>
     </footer>
   );

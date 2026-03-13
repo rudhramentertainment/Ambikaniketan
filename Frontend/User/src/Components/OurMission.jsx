@@ -1,6 +1,8 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const OurMission = () => {
+  const { t } = useTranslation();
   return (
     <section
       className="relative text-white py-20 overflow-hidden"
@@ -29,24 +31,17 @@ const OurMission = () => {
 
           {/* Text Content */}
           <div className="max-w-xl order-2 text-center md:text-left">
-            <h3 className="text-2xl md:text-3xl font-bold mb-6 underline underline-offset-4">
-              Our Mission
+            <h3 className="text-2xl md:text-3xl font-bold mb-6">
+              {t("ourMission.title")}
             </h3>
             <p className="text-base md:text-lg leading-relaxed mb-6">
-              <span className="font-bold">SANT</span> Lorem ipsum dolor sit amet,
-              consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-              labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.
-              Risus commodo viverra maecenas accumsan lacus vel facilisis.
+              {t("ourMission.p1")}
             </p>
             <p className="text-base md:text-lg leading-relaxed mb-6">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-              tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse
-              ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.
+              {t("ourMission.p2")}
             </p>
             <p className="text-base md:text-lg leading-relaxed">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-              tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse
-              ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.
+              {t("ourMission.p3")}
             </p>
           </div>
 
@@ -56,7 +51,7 @@ const OurMission = () => {
               src="/amba mata hands.png"
               alt="Trishul and Hands"
               className="w-40 sm:w-56 md:w-72 lg:w-[420px] mx-auto md:mx-0 object-contain"
-              style={{marginTop:"-190px"}}
+              style={{ marginTop: "-190px" }}
             />
           </div>
         </div>

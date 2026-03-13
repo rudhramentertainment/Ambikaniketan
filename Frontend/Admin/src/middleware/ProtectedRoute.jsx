@@ -3,6 +3,7 @@ import React, { useContext } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { hasAccess, SECTION_CONFIG } from "../utils/acl";
+import { shouldUseLocalStorageForAuth } from "../utils/detectBrowser";
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
@@ -16,11 +17,13 @@ const ProtectedRoute = ({ children }) => {
     );
   }
 
-  if (!user) {
+  const useLocal = shouldUseLocalStorageForAuth();
+  const hasLocalToken = useLocal && !!localStorage.getItem("admin_token");
+
+  if (!user && !hasLocalToken) {
     return <Navigate to="/" replace />;
   }
 
-  // ✅ Find which enum key matches this path
   const matchedKey = Object.keys(SECTION_CONFIG).find(
     (key) => SECTION_CONFIG[key].path === location.pathname
   );

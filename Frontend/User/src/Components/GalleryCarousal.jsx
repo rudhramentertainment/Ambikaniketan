@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const GalleryCarousal = () => {
+  const { t } = useTranslation();
   // ✅ List of images from /public/Old (must match filenames)
   const images = [
     "/Old/1969 Temple Construction 05.jpg",
@@ -34,32 +36,25 @@ const GalleryCarousal = () => {
   };
 
   return (
-    <section className="relative py-16 overflow-hidden bg-[#E6A318]">
-      {/* Background texture */}
-      <img
-        src="/bg texture.png"
-        alt="Texture Background"
-        className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none select-none"
-      />
-
+    <section className="relative py-16 overflow-hidden bg-white">
       {/* Title */}
-      <h2 className="text-2xl md:text-4xl font-bold text-center mb-8 text-[#8D2032] relative z-10">
-        Bharti Maiya Memories
+      <h2 className="text-2xl md:text-4xl font-bold text-center mb-12 text-[#8D2032] relative z-10 uppercase tracking-tight">
+        {t("gallery.memoriesTitle")}
       </h2>
 
-      {/* Carousel */}
-      <div className="relative max-w-5xl mx-auto bg-black rounded-lg overflow-hidden">
+      {/* Carousel Container - 80% Width */}
+      <div className="relative w-[95%] md:w-[80%] mx-auto bg-black rounded-3xl overflow-hidden shadow-2xl border border-gray-100">
         {/* Image */}
         <img
           src={images[current]}
           alt={`Bharti Maiya Slide ${current + 1}`}
-          className="w-full h-[400px] md:h-[550px] object-cover transition-all duration-500 ease-in-out"
+          className="w-full h-[350px] sm:h-[500px] md:h-[650px] object-cover transition-all duration-500 ease-in-out"
         />
 
         {/* Left Arrow */}
         <button
           onClick={prevSlide}
-          className="absolute top-1/2 -translate-y-1/2 left-3 bg-[#8D2032] text-white p-3 rounded-full hover:bg-[#6a1827] transition"
+          className="absolute top-1/2 -translate-y-1/2 left-4 bg-black/30 hover:bg-black/50 text-white p-3 rounded-full backdrop-blur-sm transition-all"
         >
           <ChevronLeft size={28} />
         </button>
@@ -67,25 +62,25 @@ const GalleryCarousal = () => {
         {/* Right Arrow */}
         <button
           onClick={nextSlide}
-          className="absolute top-1/2 -translate-y-1/2 right-3 bg-[#8D2032] text-white p-3 rounded-full hover:bg-[#6a1827] transition"
+          className="absolute top-1/2 -translate-y-1/2 right-4 bg-black/30 hover:bg-black/50 text-white p-3 rounded-full backdrop-blur-sm transition-all"
         >
           <ChevronRight size={28} />
         </button>
 
         {/* Slide indicator dots */}
-        <div className="absolute bottom-4 w-full flex justify-center space-x-2">
+        <div className="absolute bottom-6 w-full flex justify-center space-x-3">
           {images.map((_, idx) => (
             <button
               key={idx}
               onClick={() => setCurrent(idx)}
-              className={`h-3 w-3 rounded-full transition ${
-                current === idx ? "bg-[#8D2032]" : "bg-white opacity-70"
-              }`}
+              className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${current === idx ? "bg-white w-6" : "bg-white/50"
+                }`}
             />
           ))}
         </div>
       </div>
     </section>
+
   );
 };
 

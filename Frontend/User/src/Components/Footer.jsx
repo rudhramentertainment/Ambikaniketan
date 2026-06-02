@@ -89,10 +89,10 @@ const Footer = () => {
               {t("footer.policies")}
             </h3>
             <ul className="space-y-2 text-sm md:text-base text-white/90">
-              <li><Link to="#" className="hover:text-white hover:underline transition">{t("footer.terms")}</Link></li>
-              <li><Link to="#" className="hover:text-white hover:underline transition">{t("footer.privacy")}</Link></li>
-              <li><Link to="#" className="hover:text-white hover:underline transition">{t("footer.donationPolicy")}</Link></li>
-              <li><Link to="#" className="hover:text-white hover:underline transition">{t("footer.siteMap")}</Link></li>
+              <li><Link to="/terms" className="hover:text-white hover:underline transition">{t("footer.terms")}</Link></li>
+              <li><Link to="/privacy" className="hover:text-white hover:underline transition">{t("footer.privacy")}</Link></li>
+              <li><Link to="/donation-policy" className="hover:text-white hover:underline transition">{t("footer.donationPolicy")}</Link></li>
+              <li><Link to="/sitemap" className="hover:text-white hover:underline transition">{t("footer.siteMap")}</Link></li>
             </ul>
           </div>
 

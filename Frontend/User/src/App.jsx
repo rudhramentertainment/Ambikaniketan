@@ -20,6 +20,10 @@ import ContactUs from './Pages/ContactUs';
 import Live from './Pages/Live';
 import NotFound from './Pages/NotFound';
 import Donation from './Pages/Donation';
+import TermsAndConditions from './Pages/TermsAndConditions';
+import PrivacyPolicy from './Pages/PrivacyPolicy';
+import DonationPolicy from './Pages/DonationPolicy';
+import SiteMap from './Pages/SiteMap';
 
 function App() {
   return (
@@ -46,6 +50,10 @@ function App() {
           <Route path='/live' element={<Live />} />
           <Route path='/donation' element={<Donation />} />
           {/* Catch-all route for 404 Not Found Page */}
+          <Route path='/terms' element={<TermsAndConditions />} />
+          <Route path='/privacy' element={<PrivacyPolicy />} />
+          <Route path='/donation-policy' element={<DonationPolicy />} />
+          <Route path='/sitemap' element={<SiteMap />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Toaster

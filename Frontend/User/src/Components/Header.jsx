@@ -11,6 +11,7 @@ import { HiMenu } from "react-icons/hi";
 import { MdClose } from "react-icons/md";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { TRUST_INFO } from "../config/trustInfo";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -49,6 +50,37 @@ const Header = () => {
 
   return (
     <header className="w-full">
+      {/* Top Official Trust Info Bar for Google & Compliance */}
+      <div className="w-full bg-[#6d1725] text-white/95 text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 border-b border-white/10">
+        <div className="container mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="flex items-center gap-1.5">
+              <span className="font-semibold text-yellow-300">{t("footer.regNumber") || "Reg No:"}</span>
+              <span className="font-mono bg-black/25 px-1.5 py-0.5 rounded font-medium">{TRUST_INFO.regNumber}</span>
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="font-semibold text-yellow-300">{t("header.panNumber") || "PAN:"}</span>
+              <span className="font-mono bg-black/25 px-1.5 py-0.5 rounded font-medium tracking-wide">{TRUST_INFO.panNumber}</span>
+            </span>
+            <a
+              href={`mailto:${TRUST_INFO.officialEmail}`}
+              className="flex items-center gap-1 hover:text-yellow-200 transition-colors"
+            >
+              <span className="font-semibold text-yellow-300">{t("header.officialEmail") || "Email:"}</span>
+              <span className="underline decoration-dotted">{TRUST_INFO.officialEmail}</span>
+            </a>
+          </div>
+          <div className="flex items-center gap-3 ml-auto text-[11px]">
+            <Link
+              to="/non-discrimination-policy"
+              className="hidden sm:inline-flex items-center text-yellow-200 hover:text-white underline font-medium"
+            >
+              {t("footer.nonDiscrimination") || "Non-Discrimination Policy"}
+            </Link>
+          </div>
+        </div>
+      </div>
+
       {/* Top strip */}
       <div className="w-full relative flex flex-col items-center justify-center header-bg">
         <Link to="/">
@@ -141,8 +173,8 @@ const Header = () => {
               <option value="gu" className="text-black">ગુજરાતી</option>
             </select>
 
-            <span className="hidden md:block font-semibold text-sm">
-              {t("header.regNumber")} <span>A/2013/Surat</span>
+            <span className="hidden lg:block font-semibold text-xs xl:text-sm bg-white/10 px-2.5 py-1 rounded">
+              {t("header.regNumber")} <span className="font-mono">{TRUST_INFO.regNumber}</span>
             </span>
             <Link to="/live">
               <button className="flex items-center space-x-1 bg-red-600 px-3 py-1 rounded-md font-semibold text-sm hover:bg-red-700">

@@ -24,6 +24,7 @@ import TermsAndConditions from './Pages/TermsAndConditions';
 import PrivacyPolicy from './Pages/PrivacyPolicy';
 import DonationPolicy from './Pages/DonationPolicy';
 import SiteMap from './Pages/SiteMap';
+import NonDiscriminationPolicy from './Pages/NonDiscriminationPolicy';
 
 function App() {
   return (
@@ -38,22 +39,24 @@ function App() {
           <Route path='/gaushaladonation' element={<Gaushala />} />
           <Route path='/oldagehome' element={<OldAgeHome />} />
           <Route path='/oldagehomedonation' element={<OldAgeHome />} />
-          {/* <Route path='/school' element={<School />} />
-          <Route path='/schooldonation' element={<SchoolDonation />} /> */}
+          <Route path='/school' element={<School />} />
+          <Route path='/schooldonation' element={<SchoolDonation />} />
           <Route path='/eyehospital' element={<EyeHospital />} />
           <Route path='/eyehospitaldonation' element={<EyeHospital />} />
           <Route path='/physiotherapy' element={<Physio />} />
           <Route path='/physiotherapydonation' element={<Physio />} />
-          {/* <Route path='/nursinghospital' element={<Nursing />} />
-          <Route path='/nursinghospitaldonation' element={<NursingDonation />} /> */}
+          <Route path='/nursinghospital' element={<Nursing />} />
+          <Route path='/nursinghospitaldonation' element={<NursingDonation />} />
           <Route path='/contact' element={<ContactUs />} />
           <Route path='/live' element={<Live />} />
           <Route path='/donation' element={<Donation />} />
-          {/* Catch-all route for 404 Not Found Page */}
+          {/* Legal & Policy Routes */}
           <Route path='/terms' element={<TermsAndConditions />} />
           <Route path='/privacy' element={<PrivacyPolicy />} />
           <Route path='/donation-policy' element={<DonationPolicy />} />
+          <Route path='/non-discrimination-policy' element={<NonDiscriminationPolicy />} />
           <Route path='/sitemap' element={<SiteMap />} />
+          {/* Catch-all route for 404 Not Found Page */}
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Toaster

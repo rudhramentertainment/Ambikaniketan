@@ -1,5 +1,6 @@
 import React from 'react'
 import Header from '../Components/Header'
+import CharitableMediaGallery from '../Components/CharitableMediaGallery'
 import GalleryCarousal from '../Components/GalleryCarousal'
 import Seva from '../Components/Seva'
 import HelpUs from '../Components/HelpUs'
@@ -9,8 +10,8 @@ const Gallery = () => {
   return (
     <>
         <Header/>
+        <CharitableMediaGallery/>
         <GalleryCarousal/>
-        <Seva/>
         <HelpUs/>
         <Footer/>
     </>

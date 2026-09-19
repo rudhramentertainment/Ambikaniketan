@@ -4,6 +4,7 @@ import api from "../api";
 import toast from "react-hot-toast";
 import { useLoader } from "../context/LoaderContext";
 import { useTranslation } from "react-i18next";
+import { TRUST_INFO } from "../config/trustInfo";
 
 const Contact = () => {
   const { t } = useTranslation();
@@ -77,9 +78,6 @@ const Contact = () => {
   return (
     <section className="relative bg-white py-16 md:py-24 overflow-hidden">
 
-      {/* Decorative top gradient line */}
-      {/* <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-1 bg-gradient-to-r from-transparent via-[#8D2032]/30 to-transparent" /> */}
-
       {/* Subtle dot-pattern overlay */}
       <div
         className="absolute inset-0 opacity-[0.04] pointer-events-none"
@@ -103,7 +101,22 @@ const Contact = () => {
 
         {/* ── Contact Info Cards (contact page only) ──────────────── */}
         {isContactPage && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
+            {/* Legal Identification Card */}
+            <div className="contact-info-card group bg-gradient-to-br from-amber-50/50 to-rose-50/30 rounded-3xl border border-amber-200/60 shadow-md p-6 flex items-start gap-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+              <div className="flex-shrink-0 w-11 h-11 rounded-2xl bg-[#8D2032]/10 flex items-center justify-center group-hover:bg-[#8D2032] transition-colors duration-300">
+                <svg className="w-5 h-5 text-[#8D2032] group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <div>
+                <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">{t("contactPage.trustRegAndPan") || "Trust Reg & PAN"}</p>
+                <p className="text-sm text-gray-900 font-bold font-mono">{TRUST_INFO.regNumber}</p>
+                <p className="text-xs text-gray-700 font-semibold font-mono mt-0.5">{t("header.panNumber") || "PAN:"} {TRUST_INFO.panNumber}</p>
+                <p className="text-[11px] text-gray-500 mt-1">{t("contactPage.bombayTrustsAct") || "Bombay Public Trusts Act, 1950"}</p>
+              </div>
+            </div>
+
             {/* Address */}
             <div className="contact-info-card group bg-white rounded-3xl border border-gray-100 shadow-md p-6 flex items-start gap-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
               <div className="flex-shrink-0 w-11 h-11 rounded-2xl bg-[#8D2032]/10 flex items-center justify-center group-hover:bg-[#8D2032] transition-colors duration-300">
@@ -114,7 +127,7 @@ const Contact = () => {
               </div>
               <div>
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">{t("contactPage.trustName") || "Address"}</p>
-                <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-line">{t("contactPage.address")}</p>
+                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed whitespace-pre-line">{t("contactPage.address")}</p>
               </div>
             </div>
 
@@ -127,8 +140,8 @@ const Contact = () => {
               </div>
               <div>
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">{t("contactPage.phoneLabel") || "Phone"}</p>
-                <a href="tel:+912612226600" className="block text-sm text-gray-700 hover:text-[#8D2032] transition-colors font-medium">+91 261 2226600</a>
-                <a href="tel:+916356211188" className="block text-sm text-gray-700 hover:text-[#8D2032] transition-colors font-medium">+91 6356211188</a>
+                <a href={`tel:${TRUST_INFO.phonePrimary}`} className="block text-sm text-gray-700 hover:text-[#8D2032] transition-colors font-medium">{TRUST_INFO.phonePrimary}</a>
+                <a href={`tel:${TRUST_INFO.phoneSecondary}`} className="block text-sm text-gray-700 hover:text-[#8D2032] transition-colors font-medium">{TRUST_INFO.phoneSecondary}</a>
               </div>
             </div>
 
@@ -140,8 +153,8 @@ const Contact = () => {
                 </svg>
               </div>
               <div>
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">{t("contactPage.emailLabelContact") || "Email"}</p>
-                <a href="mailto:ambikaniketantrust@gmail.com" className="text-sm text-gray-700 hover:text-[#8D2032] transition-colors font-medium break-all">ambikaniketantrust@gmail.com</a>
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">{t("contactPage.emailLabelContact") || "Official Email"}</p>
+                <a href={`mailto:${TRUST_INFO.officialEmail}`} className="text-xs sm:text-sm text-gray-700 hover:text-[#8D2032] transition-colors font-medium break-all">{TRUST_INFO.officialEmail}</a>
               </div>
             </div>
           </div>
@@ -250,7 +263,7 @@ const Contact = () => {
                   <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <circle cx="10" cy="10" r="4" />
                   </svg>
-                  <span className="text-xs font-bold uppercase tracking-wider">Start From:</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">{t("contactPage.startFrom") || "Start From:"}</span>
                 </div>
 
                 {/* Preset Dropdown */}
@@ -261,7 +274,7 @@ const Contact = () => {
                   {presets.map((p, idx) => (
                     <option key={idx} value={p.value} className="text-gray-900">{p.label}</option>
                   ))}
-                  <option value="custom" className="text-gray-900">Custom Location...</option>
+                  <option value="custom" className="text-gray-900">{t("contactPage.customLocation") || "Custom Location..."}</option>
                 </select>
 
                 {/* Arrow */}
@@ -285,14 +298,14 @@ const Contact = () => {
                     type="text"
                     value={customLocation}
                     onChange={(e) => setCustomLocation(e.target.value)}
-                    placeholder="Enter starting location..."
+                    placeholder={t("contactPage.enterStartLocation") || "Enter starting location..."}
                     className="flex-1 bg-white text-gray-900 text-xs px-3 py-1.5 rounded-lg border-none focus:ring-2 focus:ring-white/40 outline-none"
                   />
                   <button
                     type="submit"
                     className="bg-white/20 hover:bg-white/30 text-white text-[10px] uppercase font-bold px-3 py-1.5 rounded-lg transition-all"
                   >
-                    Set Route
+                    {t("contactPage.setRoute") || "Set Route"}
                   </button>
                 </form>
               )}

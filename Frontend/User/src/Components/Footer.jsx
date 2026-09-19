@@ -7,6 +7,7 @@ import {
   FaHeart,
 } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
+import { TRUST_INFO } from "../config/trustInfo";
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -92,6 +93,7 @@ const Footer = () => {
               <li><Link to="/terms" className="hover:text-white hover:underline transition">{t("footer.terms")}</Link></li>
               <li><Link to="/privacy" className="hover:text-white hover:underline transition">{t("footer.privacy")}</Link></li>
               <li><Link to="/donation-policy" className="hover:text-white hover:underline transition">{t("footer.donationPolicy")}</Link></li>
+              <li><Link to="/non-discrimination-policy" className="hover:text-white hover:underline transition text-yellow-300 font-medium">{t("footer.nonDiscrimination") || "Non-Discrimination Policy"}</Link></li>
               <li><Link to="/sitemap" className="hover:text-white hover:underline transition">{t("footer.siteMap")}</Link></li>
             </ul>
           </div>
@@ -125,6 +127,46 @@ const Footer = () => {
               <li><Link to="/physiotherapydonation" className="hover:text-white hover:underline transition">{t("footer.donatePhysio")}</Link></li>
               <li><Link to="/nursinghospitaldonation" className="hover:text-white hover:underline transition">{t("footer.donateNursing")}</Link></li>
             </ul>
+          </div>
+        </div>
+
+        {/* Legal & Trust Transparency Box for Google & Verification */}
+        <div className="mt-10 bg-black/30 backdrop-blur-md rounded-2xl p-6 border border-white/20 text-left shadow-lg">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+            <div>
+              <span className="text-yellow-300 font-bold uppercase tracking-wider block mb-1 text-[11px]">
+                {t("footer.regNumber") || "Trust Registration"}
+              </span>
+              <span className="font-mono text-sm text-white font-bold">{TRUST_INFO.regNumber}</span>
+              <p className="text-[11px] text-white/80 mt-1 leading-snug">{TRUST_INFO.regAct}</p>
+            </div>
+            <div>
+              <span className="text-yellow-300 font-bold uppercase tracking-wider block mb-1 text-[11px]">
+                {t("footer.panNumber") || "Trust PAN Number"}
+              </span>
+              <span className="font-mono text-sm text-white font-bold tracking-wider">{TRUST_INFO.panNumber}</span>
+              <p className="text-[11px] text-white/80 mt-1 leading-snug">{t("footer.charitableStatus") || "Registered Public Charitable Trust"}</p>
+            </div>
+            <div>
+              <span className="text-yellow-300 font-bold uppercase tracking-wider block mb-1 text-[11px]">
+                {t("footer.officialEmail") || "Official Email"}
+              </span>
+              <a href={`mailto:${TRUST_INFO.officialEmail}`} className="text-sm text-white font-bold hover:underline hover:text-yellow-200 block break-all">
+                {TRUST_INFO.officialEmail}
+              </a>
+              <p className="text-[11px] text-white/80 mt-1 leading-snug">{t("footer.adminContact") || "Official Administrative Contact"}</p>
+            </div>
+            <div>
+              <span className="text-yellow-300 font-bold uppercase tracking-wider block mb-1 text-[11px]">
+                {t("footer.equalOpportunityTitle") || "Equal Opportunity & Inclusion"}
+              </span>
+              <p className="text-[11px] text-white/90 leading-relaxed">
+                {t("footer.equalOpportunityDesc") || "Charitable healthcare, elderly care, and education serving all people without discrimination."}
+              </p>
+              <Link to="/non-discrimination-policy" className="inline-block text-[11px] text-yellow-300 hover:text-white underline mt-1 font-semibold">
+                {t("footer.readPolicyLink") || "Read Non-Discrimination Policy →"}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

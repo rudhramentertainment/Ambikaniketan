@@ -65,7 +65,7 @@ const VisitorsGuide = () => {
           <div className="mt-6 p-4 bg-gray-50 rounded-xl border-t border-gray-100 italic text-sm">
             <p>{t("visitorsGuide.sponsor")}</p>
             <p className="font-bold text-[#8D2032] mt-1">+91 261 2000900</p>
-            <p>info@santsurat.org</p>
+            <p>admin@santsurat.org</p>
           </div>
         </div>
       )

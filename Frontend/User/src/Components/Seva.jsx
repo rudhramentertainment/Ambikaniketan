@@ -351,6 +351,7 @@ const Seva = () => {
           <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0 w-full md:w-auto">
             <Link
               to="/non-discrimination-policy"
+              onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })}
               className="inline-flex items-center justify-center gap-2 bg-white text-[#8D2032] font-bold px-5 py-3 rounded-2xl hover:bg-yellow-50 transition text-xs sm:text-sm shadow-md"
             >
               <span>{t("charitableSection.readPolicy") || "Read Trust Policy"}</span>
@@ -358,6 +359,7 @@ const Seva = () => {
             </Link>
             <Link
               to="/gallery"
+              onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })}
               className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/30 text-white font-bold px-5 py-3 rounded-2xl hover:bg-white/20 transition text-xs sm:text-sm"
             >
               <span>{t("charitableSection.viewAllMedia") || "Photos & Videos"}</span>

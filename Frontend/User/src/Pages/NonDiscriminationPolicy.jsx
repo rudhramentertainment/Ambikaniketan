@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import Header from "../Components/Header";
 import Footer from "../Components/Footer";
@@ -7,6 +7,10 @@ import { ShieldCheck, HeartHandshake, Building2, Mail, Phone, MapPin } from "luc
 
 const NonDiscriminationPolicy = () => {
   const { t } = useTranslation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const institutions = [
     {

@@ -25,11 +25,13 @@ import PrivacyPolicy from './Pages/PrivacyPolicy';
 import DonationPolicy from './Pages/DonationPolicy';
 import SiteMap from './Pages/SiteMap';
 import NonDiscriminationPolicy from './Pages/NonDiscriminationPolicy';
+import ScrollToTop from './Components/ScrollToTop';
 
 function App() {
   return (
     <>
       <BrowserRouter>
+        <ScrollToTop />
         <LanguageSelectorModal />
         <Routes>
           <Route path='/' element={<Home />} />

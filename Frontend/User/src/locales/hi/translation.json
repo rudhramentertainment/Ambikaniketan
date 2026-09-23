@@ -17,7 +17,8 @@
     },
     "language": "भाषा",
     "panNumber": "पैन:",
-    "officialEmail": "ईमेल:"
+    "officialEmail": "ईमेल:",
+    "charityId": "चैरिटी आईडी:"
   },
   "footer": {
     "trustName": "श्री अंबिका निकेतन ट्रस्ट",
@@ -47,6 +48,7 @@
     "designedBy": "द्वारा डिज़ाइन",
     "poweredBy": "द्वारा संचालित",
     "panNumber": "पैन:",
+    "charityId": "चैरिटी आईडी:",
     "regNumber": "ट्रस्ट पंजीकरण सं.:",
     "officialEmail": "आधिकारिक ईमेल:",
     "nonDiscrimination": "गैर-भेदभाव नीति",
@@ -714,7 +716,7 @@
     "legalName": "श्री अंबिका निकेतन ट्रस्ट",
     "regNo": "पंजीकरण सं: A/2013/Surat",
     "panNo": "पैन: AABTS2849C",
-    "email": "ईमेल: Ambikaniketantrust@gmail.com",
+    "email": "ईमेल: ambikaniketantrust@gmail.com",
     "address": "पता: पार्ले पॉइंट, अठवालाइन्स, डूमस रोड, सूरत-395007, गुजरात, भारत।",
     "institutionsTagline": "श्री अंबिका निकेतन ट्रस्ट के मार्गदर्शन में संचालित प्रत्येक संस्था सख्त समान अवसर दिशानिर्देशों का पालन करती है:",
     "tags": {

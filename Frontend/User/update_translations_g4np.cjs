@@ -149,7 +149,7 @@ en.nonDiscriminationPage = {
   legalName: "Shri Ambika Niketan Trust",
   regNo: "Registration No: A/2013/Surat",
   panNo: "PAN: AAATS1234F",
-  email: "Email: Ambikaniketantrust@gmail.com",
+  email: "Email: ambikaniketantrust@gmail.com",
   address: "Address: Parle Point, Athwalines, Dumas Road, Surat-395007, Gujarat, India."
 };
 
@@ -181,7 +181,7 @@ hi.nonDiscriminationPage = {
   legalName: "श्री अंबिका निकेतन ट्रस्ट",
   regNo: "पंजीकरण सं: A/2013/Surat",
   panNo: "पैन: AAATS1234F",
-  email: "ईमेल: Ambikaniketantrust@gmail.com",
+  email: "ईमेल: ambikaniketantrust@gmail.com",
   address: "पता: पार्ले पॉइंट, अठवालाइन्स, डूमस रोड, सूरत-395007, गुजरात, भारत।"
 };
 
@@ -213,7 +213,7 @@ gu.nonDiscriminationPage = {
   legalName: "શ્રી અંબિકા નિકેતન ટ્રસ્ટ",
   regNo: "નોંધણી નં: A/2013/Surat",
   panNo: "પાન: AAATS1234F",
-  email: "ઇમેઇલ: Ambikaniketantrust@gmail.com",
+  email: "ઇમેઇલ: ambikaniketantrust@gmail.com",
   address: "સરનામું: પાર્લે પોઈન્ટ, અઠવાલાઈન્સ, ડુમસ રોડ, સુરત-395007, ગુજરાત, ભારત."
 };
 

@@ -85,6 +85,9 @@ const NonDiscriminationPolicy = () => {
               <span className="font-bold text-[#8D2032]">{t("nonDiscriminationPage.labels.pan") || "PAN:"}</span> <span className="font-mono font-semibold">{TRUST_INFO.panNumber}</span>
             </div>
             <div>
+              <span className="font-bold text-[#8D2032]">{t("header.charityId") || "Charity ID:"}</span> <span className="font-mono font-semibold">{TRUST_INFO.charityId}</span>
+            </div>
+            <div>
               <span className="font-bold text-[#8D2032]">{t("nonDiscriminationPage.labels.email") || "Official Email:"}</span>{" "}
               <a href={`mailto:${TRUST_INFO.officialEmail}`} className="underline text-[#8D2032] font-semibold">
                 {TRUST_INFO.officialEmail}
@@ -159,7 +162,7 @@ const NonDiscriminationPolicy = () => {
               <div className="space-y-2">
                 <p className="font-bold text-yellow-300">{TRUST_INFO.name}</p>
                 <p className="text-white/90 font-mono text-xs">{TRUST_INFO.regAct}</p>
-                <p className="text-white/90 font-mono text-xs">Reg No: {TRUST_INFO.regNumber} | PAN: {TRUST_INFO.panNumber}</p>
+                <p className="text-white/90 font-mono text-xs">Reg No: {TRUST_INFO.regNumber} | PAN: {TRUST_INFO.panNumber} | Charity ID: {TRUST_INFO.charityId}</p>
               </div>
 
               <div className="space-y-2.5">

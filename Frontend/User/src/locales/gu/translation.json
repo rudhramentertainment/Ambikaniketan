@@ -17,7 +17,8 @@
     },
     "language": "ભાષા",
     "panNumber": "પાન:",
-    "officialEmail": "ઇમેઇલ:"
+    "officialEmail": "ઇમેઇલ:",
+    "charityId": "ચેરિટી આઈડી:"
   },
   "footer": {
     "trustName": "શ્રી અંબિકા નિકેતન ટ્રસ્ટ",
@@ -47,6 +48,7 @@
     "designedBy": "દ્વારા રચાયેલ છે",
     "poweredBy": "દ્વારા સંચાલિત",
     "panNumber": "પાન:",
+    "charityId": "ચેરિટી આઈડી:",
     "regNumber": "ટ્રસ્ટ નોંધણી નં.:",
     "officialEmail": "સત્તાવાર ઇમેઇલ:",
     "nonDiscrimination": "બિન-ભેદભાવ નીતિ",
@@ -714,7 +716,7 @@
     "legalName": "શ્રી અંબિકા નિકેતન ટ્રસ્ટ",
     "regNo": "નોંધણી નં: A/2013/Surat",
     "panNo": "પાન: AABTS2849C",
-    "email": "ઇમેઇલ: Ambikaniketantrust@gmail.com",
+    "email": "ઇમેઇલ: ambikaniketantrust@gmail.com",
     "address": "સરનામું: પાર્લે પોઈન્ટ, અઠવાલાઈન્સ, ડુમસ રોડ, સુરત-395007, ગુજરાત, ભારત.",
     "institutionsTagline": "શ્રી અંબિકા નિકેતન ટ્રસ્ટના માર્ગદર્શન હેઠળ સંચાલિત દરેક સંસ્થા સમાન તકના કડક માર્ગદર્શિકાનું પાલન કરે છે:",
     "tags": {

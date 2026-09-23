@@ -62,6 +62,10 @@ const Header = () => {
               <span className="font-semibold text-yellow-300">{t("header.panNumber") || "PAN:"}</span>
               <span className="font-mono bg-black/25 px-1.5 py-0.5 rounded font-medium tracking-wide">{TRUST_INFO.panNumber}</span>
             </span>
+            <span className="flex items-center gap-1.5">
+              <span className="font-semibold text-yellow-300">{t("header.charityId") || "Charity ID:"}</span>
+              <span className="font-mono bg-black/25 px-1.5 py-0.5 rounded font-medium tracking-wide">{TRUST_INFO.charityId}</span>
+            </span>
             <a
               href={`mailto:${TRUST_INFO.officialEmail}`}
               className="flex items-center gap-1 hover:text-yellow-200 transition-colors"

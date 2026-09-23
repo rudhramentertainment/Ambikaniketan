@@ -146,6 +146,7 @@ const Footer = () => {
               </span>
               <span className="font-mono text-sm text-white font-bold tracking-wider">{TRUST_INFO.panNumber}</span>
               <p className="text-[11px] text-white/80 mt-1 leading-snug">{t("footer.charitableStatus") || "Registered Public Charitable Trust"}</p>
+              <p className="text-[11px] text-yellow-300/90 font-semibold mt-1">{t("footer.charityId") || "Charity ID:"} <span className="font-mono text-white">{TRUST_INFO.charityId}</span></p>
             </div>
             <div>
               <span className="text-yellow-300 font-bold uppercase tracking-wider block mb-1 text-[11px]">

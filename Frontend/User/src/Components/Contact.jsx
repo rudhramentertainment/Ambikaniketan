@@ -113,6 +113,7 @@ const Contact = () => {
                 <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">{t("contactPage.trustRegAndPan") || "Trust Reg & PAN"}</p>
                 <p className="text-sm text-gray-900 font-bold font-mono">{TRUST_INFO.regNumber}</p>
                 <p className="text-xs text-gray-700 font-semibold font-mono mt-0.5">{t("header.panNumber") || "PAN:"} {TRUST_INFO.panNumber}</p>
+                <p className="text-xs text-gray-700 font-semibold font-mono mt-0.5">{t("header.charityId") || "Charity ID:"} {TRUST_INFO.charityId}</p>
                 <p className="text-[11px] text-gray-500 mt-1">{t("contactPage.bombayTrustsAct") || "Bombay Public Trusts Act, 1950"}</p>
               </div>
             </div>

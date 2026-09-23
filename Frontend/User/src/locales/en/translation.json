@@ -17,7 +17,8 @@
     },
     "language": "Language",
     "panNumber": "PAN:",
-    "officialEmail": "Email:"
+    "officialEmail": "Email:",
+    "charityId": "Charity ID:"
   },
   "footer": {
     "trustName": "SHRI AMBIKA NIKETAN TRUST",
@@ -47,6 +48,7 @@
     "designedBy": "Designed by",
     "poweredBy": "Powered By",
     "panNumber": "PAN:",
+    "charityId": "Charity ID:",
     "regNumber": "Trust Reg. No:",
     "officialEmail": "Official Email:",
     "nonDiscrimination": "Non-Discrimination Policy",
@@ -714,7 +716,7 @@
     "legalName": "Shri Ambika Niketan Trust",
     "regNo": "Registration No: A/2013/Surat",
     "panNo": "PAN: AABTS2849C",
-    "email": "Email: Ambikaniketantrust@gmail.com",
+    "email": "Email: ambikaniketantrust@gmail.com",
     "address": "Address: Parle Point, Athwalines, Dumas Road, Surat-395007, Gujarat, India.",
     "institutionsTagline": "Every institution operated under the stewardship of Shri Ambika Niketan Trust upholds strict equal-opportunity guidelines:",
     "tags": {

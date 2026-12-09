@@ -3,6 +3,8 @@ import api from "../api.js";
 import toast from "react-hot-toast";
 import { useLoader } from "../context/LoaderContext.jsx";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { goToDonationSuccess, goToDonationFailed } from "../utils/donationResult.js";
 
 /**
  * CowStatsFeedDonate (updated)
@@ -17,6 +19,7 @@ const CowStatsFeedDonate = () => {
   const [showTerms, setShowTerms] = useState(false);
 
   const { showLoader, hideLoader } = useLoader();
+  const navigate = useNavigate();
 
 
   const stats = [
@@ -232,28 +235,17 @@ const CowStatsFeedDonate = () => {
         handler: async function (response) {
           try {
             showLoader();
-            await api.post("/donate/verify", {
+            const { data } = await api.post("/donate/verify", {
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
               razorpay_signature: response.razorpay_signature,
               donationId,
             });
 
-            toast.success("🎉 Donation successful");
-            // reset form
-            setManualAnyAmount("");
-            setManualPurposeAny("");
-            setAmountTop("");
-            setDropdownPurpose("");
-            setDonorName("");
-            setDonorEmail("");
-            setDonorPhone("");
-            setWant80G(false);
-            setWantVisit(false);
-            setWantUpdates(false);
+            goToDonationSuccess(navigate, data);
           } catch (err) {
             console.error("Verification error:", err);
-            toast.error("Payment succeeded but verification failed on server. Contact support.");
+            goToDonationFailed(navigate, { reason: err.response?.data?.error, paymentId: response.razorpay_payment_id });
           } finally {
             hideLoader(); // ✅ always hide loader after verification
           }
@@ -263,9 +255,9 @@ const CowStatsFeedDonate = () => {
 
       const rzp = new window.Razorpay(options);
 
-      rzp.on("payment.failed", function (response) {
-        console.error("Razorpay payment failed", response);
-        toast.error("Payment failed. Please try again or contact support.");
+      rzp.on("payment.failed", (res) => {
+        rzp.close();
+        goToDonationFailed(navigate, { reason: res.error?.description });
       });
 
       rzp.open();

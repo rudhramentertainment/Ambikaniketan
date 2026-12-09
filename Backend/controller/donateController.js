@@ -2,7 +2,7 @@ import { validationResult } from "express-validator";
 import Donation from "../models/Donation.js";
 import createRzpClient from "../utils/razorpayClient.js";
 import crypto from "crypto";
-import fs from "fs/promises";
+import fs from "fs"; // getReceiptByToken needs existsSync/statSync/createReadStream, which fs/promises lacks
 import { sendReceiptEmail } from "../utils/mailer.js";
 import generateReceiptPdfAndSave from "../utils/generateReceiptPdfAndSave.js";
 import path from "path";
@@ -114,7 +114,7 @@ export const verifyCheckoutSignature = async (req, res) => {
       process.env.UPLOADS_DIR || "./uploads",
       filePath,
     );
-    const pdfBuffer = await fs.readFile(absolutePath);
+    const pdfBuffer = await fs.promises.readFile(absolutePath);
 
     const base = process.env.BASE_URL?.replace(/\/$/, "") || "";
     const receiptDownloadUrl = `${base}/api/donate/receipt/${token}`;

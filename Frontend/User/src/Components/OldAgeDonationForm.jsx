@@ -3,11 +3,14 @@ import api from "../api.js";
 import toast from "react-hot-toast";
 import { useLoader } from "../context/LoaderContext.jsx";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { goToDonationSuccess, goToDonationFailed } from "../utils/donationResult.js";
 
 const OldAgeDonationForm = () => {
     const { t } = useTranslation();
     const [showTerms, setShowTerms] = useState(false);
     const { showLoader, hideLoader } = useLoader();
+    const navigate = useNavigate();
 
     // --- Form state ---
     const [amountTop, setAmountTop] = useState("");
@@ -18,7 +21,7 @@ const OldAgeDonationForm = () => {
     const [donorEmail, setDonorEmail] = useState("");
     const [donorPhone, setDonorPhone] = useState("");
     const [sevaDate, setSevaDate] = useState("");
-    const [dob, setDob] = useState("");
+    const [dob] = useState("");
 
     const [want80G, setWant80G] = useState(false);
     const [wantVisit, setWantVisit] = useState(false);
@@ -122,18 +125,22 @@ const OldAgeDonationForm = () => {
                 handler: async (response) => {
                     try {
                         showLoader();
-                        await api.post("/donate/verify", { ...response, donationId });
-                        toast.success("🎉 Donation successful");
-                        resetForm();
+                        const { data } = await api.post("/donate/verify", { ...response, donationId });
+                        goToDonationSuccess(navigate, data);
                     } catch (err) {
-                        toast.error("Verification failed. Contact support.");
+                        goToDonationFailed(navigate, { reason: err.response?.data?.error, paymentId: response.razorpay_payment_id });
                     } finally {
                         hideLoader();
                     }
                 },
                 theme: { color: "#8D2032" },
             };
-            new window.Razorpay(options).open();
+            const rzp = new window.Razorpay(options);
+            rzp.on("payment.failed", (res) => {
+                rzp.close();
+                goToDonationFailed(navigate, { reason: res.error?.description });
+            });
+            rzp.open();
         } catch (err) {
             toast.error(err.response?.data?.error || "Something went wrong.");
         } finally {
@@ -141,20 +148,6 @@ const OldAgeDonationForm = () => {
         }
     };
 
-    const resetForm = () => {
-        setManualAnyAmount("");
-        setManualPurposeAny("");
-        setAmountTop("");
-        setDropdownPurpose("");
-        setDonorName("");
-        setDonorEmail("");
-        setDonorPhone("");
-        setSevaDate("");
-        setDob("");
-        setWant80G(false);
-        setWantVisit(false);
-        setWantUpdates(false);
-    };
 
     return (
         <section id="old-age-donation-form" className="w-full bg-white py-12 px-4 shadow-inner">

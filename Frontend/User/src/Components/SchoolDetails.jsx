@@ -4,6 +4,8 @@ import api from "../api.js";
 import toast from "react-hot-toast";
 import { useLoader } from "../context/LoaderContext.jsx";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { goToDonationSuccess, goToDonationFailed } from "../utils/donationResult.js";
 
 /**
  * SchoolDetails
@@ -18,6 +20,7 @@ const SchoolDetails = () => {
   const { t } = useTranslation();
   const [showTerms, setShowTerms] = useState(false);
   const { showLoader, hideLoader } = useLoader();
+  const navigate = useNavigate();
 
 
   // --- Static UI data (school context) ---
@@ -52,8 +55,8 @@ const SchoolDetails = () => {
   const [manualAnyAmount, setManualAnyAmount] = useState(""); // bottom "Any amount of your choice"
   const [manualPurposeAny, setManualPurposeAny] = useState(""); // bottom "Purpose / Note (Optional)"
 
-  const [sevaDate, setSevaDate] = useState(""); // optional date
-  const [dob, setDob] = useState(""); // optional dob
+  const [sevaDate] = useState(""); // optional date
+  const [dob] = useState(""); // optional dob
 
   const [donorName, setDonorName] = useState("");
   const [donorEmail, setDonorEmail] = useState("");
@@ -233,30 +236,17 @@ const SchoolDetails = () => {
         handler: async function (response) {
           try {
             showLoader();
-            await api.post("/donate/verify", {
+            const { data } = await api.post("/donate/verify", {
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
               razorpay_signature: response.razorpay_signature,
               donationId,
             });
 
-            toast.success("🎉 Donation successful. Receipt will be sent to your email.");
-            // reset form
-            setManualAnyAmount("");
-            setManualPurposeAny("");
-            setAmountTop("");
-            setDropdownPurpose("");
-            setSevaDate("");
-            setDob("");
-            setDonorName("");
-            setDonorEmail("");
-            setDonorPhone("");
-            setWant80G(false);
-            setWantVisit(false);
-            setWantUpdates(false);
+            goToDonationSuccess(navigate, data);
           } catch (err) {
             console.error("Verification error:", err);
-            toast.error("Payment succeeded but verification failed on server. Contact support.");
+            goToDonationFailed(navigate, { reason: err.response?.data?.error, paymentId: response.razorpay_payment_id });
           } finally {
             hideLoader();
           }
@@ -266,9 +256,9 @@ const SchoolDetails = () => {
 
       const rzp = new window.Razorpay(options);
 
-      rzp.on("payment.failed", function (response) {
-        console.error("Razorpay payment failed", response);
-        toast.error("Payment failed. Please try again or contact support.");
+      rzp.on("payment.failed", (res) => {
+        rzp.close();
+        goToDonationFailed(navigate, { reason: res.error?.description });
       });
 
       rzp.open();

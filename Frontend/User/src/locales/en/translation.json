@@ -539,6 +539,25 @@
     "desc": "The page you are looking for might have been moved, removed, or had its name changed.",
     "backBtn": "Back to Home"
   },
+  "donationResult": {
+    "successTitle": "Thank You for Your Donation!",
+    "successDesc": "Your payment was successful. A receipt has been emailed to you.",
+    "failedTitle": "Donation Not Completed",
+    "failedDesc": "Your payment could not be completed. No amount has been charged. Please try again.",
+    "verifyFailedDesc": "We could not confirm your payment. If the amount was debited from your account, please contact us with the Payment ID below and we will sort it out.",
+    "name": "Name",
+    "amount": "Amount",
+    "purpose": "Purpose",
+    "paymentId": "Payment ID",
+    "downloadReceipt": "Download Receipt",
+    "downloading": "Downloading…",
+    "receiptNoToken": "Your receipt has been emailed to you. Please check your inbox.",
+    "receiptExpired": "This receipt link has expired. Please check your email or contact us.",
+    "receiptError": "Could not download the receipt. Please try again or check your email.",
+    "home": "Back to Home",
+    "tryAgain": "Try Again",
+    "contact": "Need help? Contact us:"
+  },
   "langModal": {
     "title": "Select Language",
     "subtitle": "Choose your preferred language to continue",

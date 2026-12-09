@@ -9,7 +9,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://api.shriambikaniketantrust.org',
+        target: 'http://localhost:8000', // local backend (Backend/.env PORT)
         changeOrigin: true,
         secure: false,
       },

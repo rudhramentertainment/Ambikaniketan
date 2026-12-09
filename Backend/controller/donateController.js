@@ -1,4 +1,4 @@
-import {validationResult }  from "express-validator";
+import { validationResult } from "express-validator";
 import Donation from "../models/Donation.js";
 import createRzpClient from "../utils/razorpayClient.js";
 import crypto from "crypto";
@@ -7,68 +7,81 @@ import { sendReceiptEmail } from "../utils/mailer.js";
 import generateReceiptPdfAndSave from "../utils/generateReceiptPdfAndSave.js";
 import path from "path";
 
-
-
 export const createOrder = async (req, res) => {
-    try {
-        const errors = validationResult(req);
+  try {
+    const errors = validationResult(req);
 
-        if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+    if (!errors.isEmpty())
+      return res.status(400).json({ errors: errors.array() });
 
-        const { amount , donorName, donorEmail, donorPhone, purpose} = req.body;
-        const amountPaise = Math.round(Number(amount) * 100);
+    const { amount, donorName, donorEmail, donorPhone, purpose } = req.body;
+    const amountPaise = Math.round(Number(amount) * 100);
 
-        // const donation = await Donation.create({
-        //     amount: amountPaise,
-        //     donorName,
-        //     donorEmail,
-        //     donorPhone,
-        //     purpose,
-        //     localStatus: "created",
-        // });
+    //! create a internal(pending) donation first
 
-        const razorPay = createRzpClient();
-const order = await razorPay.orders.create({
-  amount: amountPaise,
-  currency: "INR",
-  receipt: `donation_${Date.now()}`,
-  notes: { purpose }
-});
+    // const donation = await Donation.create({
+    //     amount: amountPaise,
+    //     donorName,
+    //     donorEmail,
+    //     donorPhone,
+    //     purpose,
+    //     localStatus: "created",
+    // });
 
-const donation = await Donation.create({
-  amount: amountPaise,
-  donorName,
-  donorEmail,
-  donorPhone,
-  purpose,
-  localStatus: "created",
-  razorpay: { orderId: order.id }
-});
+    const razorPay = createRzpClient();
+    const order = await razorPay.orders.create({
+      amount: amountPaise,
+      currency: "INR",
+      receipt: `donation_${Date.now()}`,
+      notes: { purpose },
+    });
 
-res.status(201).json({
-  success: true,
-  orderId: order.id,
-  keyId: process.env.RZP_KEY_ID,
-  donationId: donation._id
-});
 
-    }catch (err) {
-    console.error('createOrder', err);
+    //here you have to update razorpay:{ orderId: order.id} only with await donation.save();
+
+    const donation = await Donation.create({
+      amount: amountPaise,
+      donorName,
+      donorEmail,
+      donorPhone,
+      purpose,
+      localStatus: "created",
+      razorpay: { orderId: order.id },
+    });
+
+    res.status(201).json({
+      success: true,
+      orderId: order.id,
+      keyId: process.env.RZP_KEY_ID,
+      donationId: donation._id,
+    });
+  } catch (err) {
     console.error("createOrder error:", err);
-res.status(500).json({ error: err.message || "Server error" });
+    res.status(500).json({ error: err.error.description || "Server error" });
   }
-}
+};
 
 export const verifyCheckoutSignature = async (req, res) => {
   try {
-    const { razorpay_payment_id, razorpay_order_id, razorpay_signature, donationId } = req.body;
+    const {
+      razorpay_payment_id,
+      razorpay_order_id,
+      razorpay_signature,
+      donationId,
+    } = req.body;
 
-    if (!razorpay_payment_id || !razorpay_order_id || !razorpay_signature || !donationId) {
+    if (
+      !razorpay_payment_id ||
+      !razorpay_order_id ||
+      !razorpay_signature ||
+      !donationId
+    ) {
       return res.status(400).json({ ok: false, error: "Missing parameters" });
     }
 
     const donation = await Donation.findById(donationId);
-    if (!donation) return res.status(404).json({ ok: false, error: "Donation not found" });
+    if (!donation)
+      return res.status(404).json({ ok: false, error: "Donation not found" });
 
     const generated = crypto
       .createHmac("sha256", process.env.RZP_KEY_SECRET)
@@ -78,18 +91,29 @@ export const verifyCheckoutSignature = async (req, res) => {
     if (generated !== razorpay_signature) {
       donation.localStatus = "failed";
       await donation.save();
-      return res.status(400).json({ ok: false, error: "Signature verification failed" });
+      return res
+        .status(400)
+        .json({ ok: false, error: "Signature verification failed" });
     }
 
     donation.localStatus = "authorized";
-    donation.razorpay = { ...(donation.razorpay || {}), orderId: razorpay_order_id, paymentId: razorpay_payment_id, signature: razorpay_signature };
+    donation.razorpay = {
+      ...(donation.razorpay || {}),
+      orderId: razorpay_order_id,
+      paymentId: razorpay_payment_id,
+      signature: razorpay_signature,
+    };
     await donation.save();
 
-    const { filePath, token, expiresAt, generatedAt } = await generateReceiptPdfAndSave(donation);
+    const { filePath, token, expiresAt, generatedAt } =
+      await generateReceiptPdfAndSave(donation);
     donation.receipt = { filePath, token, expiresAt, generatedAt };
     await donation.save();
 
-    const absolutePath = path.resolve(process.env.UPLOADS_DIR || "./uploads", filePath);
+    const absolutePath = path.resolve(
+      process.env.UPLOADS_DIR || "./uploads",
+      filePath,
+    );
     const pdfBuffer = await fs.readFile(absolutePath);
 
     const base = process.env.BASE_URL?.replace(/\/$/, "") || "";
@@ -117,7 +141,6 @@ export const verifyCheckoutSignature = async (req, res) => {
   }
 };
 
-
 export const getReceiptByToken = async (req, res) => {
   try {
     const { token } = req.params;
@@ -128,7 +151,10 @@ export const getReceiptByToken = async (req, res) => {
       return res.status(410).end("Expired");
 
     // Build absolute path
-    const absolutePath = path.resolve(process.env.UPLOADS_DIR || "./uploads", donation.receipt.filePath);
+    const absolutePath = path.resolve(
+      process.env.UPLOADS_DIR || "./uploads",
+      donation.receipt.filePath,
+    );
     if (!fs.existsSync(absolutePath)) {
       return res.status(404).end("Receipt not available yet");
     }
@@ -139,7 +165,7 @@ export const getReceiptByToken = async (req, res) => {
     res.writeHead(200, {
       "Content-Type": "application/pdf",
       "Content-Length": stat.size,
-      "Content-Disposition": `attachment; filename=receipt_${donation._id}.pdf`
+      "Content-Disposition": `attachment; filename=receipt_${donation._id}.pdf`,
     });
 
     // ✅ Stream raw binary data
@@ -150,7 +176,6 @@ export const getReceiptByToken = async (req, res) => {
       console.error("Error reading PDF file:", err);
       if (!res.headersSent) res.status(500).end("Failed to read receipt");
     });
-
   } catch (err) {
     console.error("getReceiptByToken error:", err);
     if (!res.headersSent) res.status(500).end("Server error");
@@ -161,7 +186,9 @@ export const getReceiptByToken = async (req, res) => {
 export const getAllDonations = async (req, res) => {
   try {
     const donations = await Donation.find().sort({ createdAt: -1 });
-    res.status(200).json({ success: true, count: donations.length, data: donations });
+    res
+      .status(200)
+      .json({ success: true, count: donations.length, data: donations });
   } catch (err) {
     console.error("getAllDonations", err);
     res.status(500).json({ success: false, message: "Server error" });
@@ -173,7 +200,9 @@ export const getDonationById = async (req, res) => {
     const { id } = req.params;
     const donation = await Donation.findById(id);
     if (!donation) {
-      return res.status(404).json({ success: false, message: "Donation not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Donation not found" });
     }
     res.status(200).json({ success: true, data: donation });
   } catch (err) {
@@ -184,8 +213,12 @@ export const getDonationById = async (req, res) => {
 
 export const getSuccessfulDonations = async (req, res) => {
   try {
-    const donations = await Donation.find({ localStatus: "authorized" }).sort({ createdAt: -1 });
-    res.status(200).json({ success: true, count: donations.length, data: donations });
+    const donations = await Donation.find({ localStatus: "authorized" }).sort({
+      createdAt: -1,
+    });
+    res
+      .status(200)
+      .json({ success: true, count: donations.length, data: donations });
   } catch (err) {
     console.error("getSuccessfulDonations", err);
     res.status(500).json({ success: false, message: "Server error" });
@@ -195,11 +228,14 @@ export const getSuccessfulDonations = async (req, res) => {
 export const updateDonation = async (req, res) => {
   try {
     const { id } = req.params;
-    const { donorName, donorEmail, donorPhone, purpose, localStatus } = req.body;
+    const { donorName, donorEmail, donorPhone, purpose, localStatus } =
+      req.body;
 
     const donation = await Donation.findById(id);
     if (!donation) {
-      return res.status(404).json({ success: false, message: "Donation not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Donation not found" });
     }
 
     if (donorName) donation.donorName = donorName;
@@ -209,24 +245,33 @@ export const updateDonation = async (req, res) => {
     if (localStatus) donation.localStatus = localStatus;
 
     await donation.save();
-    res.status(200).json({ success: true, message: "Donation updated successfully", data: donation });
+    res
+      .status(200)
+      .json({
+        success: true,
+        message: "Donation updated successfully",
+        data: donation,
+      });
   } catch (err) {
     console.error("updateDonation", err);
     res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
-
 export const deleteDonation = async (req, res) => {
   try {
     const { id } = req.params;
     const donation = await Donation.findById(id);
     if (!donation) {
-      return res.status(404).json({ success: false, message: "Donation not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Donation not found" });
     }
 
     await Donation.findByIdAndDelete(id);
-    res.status(200).json({ success: true, message: "Donation deleted successfully" });
+    res
+      .status(200)
+      .json({ success: true, message: "Donation deleted successfully" });
   } catch (err) {
     console.error("deleteDonation", err);
     res.status(500).json({ success: false, message: "Server error" });

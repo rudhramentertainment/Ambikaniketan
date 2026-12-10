@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { HeartHandshake } from "lucide-react";
 import Header from "../Components/Header";
-import PageHero from "../Components/ui/PageHero";
+import AboutHero from "../Components/ui/AboutHero";
 import Info from "../Components/Info";
 import Inspiration from "../Components/Inspiration";
 import MissionPhilosophy from "../Components/MissionPhilosophy";
@@ -18,7 +18,7 @@ const Aboutus = () => {
     <>
       <Header />
       <main>
-        <PageHero image="/photos/hero/drone-1920.webp" eyebrow={t("ui.heroEyebrow")} title={t("header.aboutUs")} subtitle={t("footer.tagline")} />
+        <AboutHero />
 
         {/* Temple, Bharti Maiya and the trust (moved here from the home page) */}
         <Info />

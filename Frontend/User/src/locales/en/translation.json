@@ -880,6 +880,9 @@
       "check1": "Registered public charitable trust",
       "check2": "Secure donations via Razorpay",
       "statLabel": "Temple built"
+    },
+    "aboutHero": {
+      "title": "Our story is built on faith, seva and a promise kept since 1969."
     }
   }
 }

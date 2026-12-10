@@ -26,6 +26,8 @@ import DonationPolicy from './Pages/DonationPolicy';
 import SiteMap from './Pages/SiteMap';
 import NonDiscriminationPolicy from './Pages/NonDiscriminationPolicy';
 import ScrollToTop from './Components/ScrollToTop';
+import DonationSuccess from './Pages/DonationSuccess';
+import DonationFailed from './Pages/DonationFailed';
 
 function App() {
   return (
@@ -52,6 +54,8 @@ function App() {
           <Route path='/contact' element={<ContactUs />} />
           <Route path='/live' element={<Live />} />
           <Route path='/donation' element={<Donation />} />
+          <Route path='/donation-success' element={<DonationSuccess />} />
+          <Route path='/donation-failed' element={<DonationFailed />} />
           {/* Legal & Policy Routes */}
           <Route path='/terms' element={<TermsAndConditions />} />
           <Route path='/privacy' element={<PrivacyPolicy />} />

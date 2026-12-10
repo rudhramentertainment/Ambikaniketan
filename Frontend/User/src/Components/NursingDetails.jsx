@@ -3,12 +3,15 @@ import api from "../api.js";
 import toast from "react-hot-toast";
 import { useLoader } from "../context/LoaderContext.jsx";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { goToDonationSuccess, goToDonationFailed } from "../utils/donationResult.js";
 
 import Select from "./Select";
 const NursingDetails = () => {
   const { t } = useTranslation();
   const [showTerms, setShowTerms] = useState(false);
   const { showLoader, hideLoader } = useLoader();
+  const navigate = useNavigate();
 
   // --- Nursing College Static Data ---
   const stats = [
@@ -180,25 +183,15 @@ const NursingDetails = () => {
         handler: async (response) => {
           try {
             showLoader();
-            await api.post("/donate/verify", {
+            const { data: verified } = await api.post("/donate/verify", {
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
               razorpay_signature: response.razorpay_signature,
               donationId: data.donationId,
             });
-            toast.success("🎉 Donation successful!");
-            setManualAnyAmount("");
-            setManualPurposeAny("");
-            setAmountTop("");
-            setDropdownPurpose("");
-            setDonorName("");
-            setDonorEmail("");
-            setDonorPhone("");
-            setWant80G(false);
-            setWantVisit(false);
-            setWantUpdates(false);
+            goToDonationSuccess(navigate, verified);
           } catch (err) {
-            toast.error("Payment verified but failed to update server.");
+            goToDonationFailed(navigate, { reason: err.response?.data?.error, paymentId: response.razorpay_payment_id });
           } finally {
             hideLoader();
           }
@@ -207,7 +200,10 @@ const NursingDetails = () => {
       };
 
       const rzp = new window.Razorpay(options);
-      rzp.on("payment.failed", () => toast.error("Payment failed. Try again."));
+      rzp.on("payment.failed", (res) => {
+        rzp.close();
+        goToDonationFailed(navigate, { reason: res.error?.description });
+      });
       rzp.open();
     } catch (err) {
       console.error(err);

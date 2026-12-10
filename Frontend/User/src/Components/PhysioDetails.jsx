@@ -3,12 +3,15 @@ import api from "../api.js";
 import toast from "react-hot-toast";
 import { useLoader } from "../context/LoaderContext.jsx";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { goToDonationSuccess, goToDonationFailed } from "../utils/donationResult.js";
 
 import Select from "./Select";
 const PhysioDetails = () => {
   const { t } = useTranslation();
   const [showTerms, setShowTerms] = useState(false);
   const { showLoader, hideLoader } = useLoader();
+  const navigate = useNavigate();
 
 
   // Static UI content
@@ -39,8 +42,8 @@ const PhysioDetails = () => {
   const [specialOccasionAmount] = useState("5000");
   const [manualAnyAmount, setManualAnyAmount] = useState("");
   const [manualPurposeAny, setManualPurposeAny] = useState("");
-  const [sevaDate, setSevaDate] = useState("");
-  const [dob, setDob] = useState("");
+  const [sevaDate] = useState("");
+  const [dob] = useState("");
 
   const [donorName, setDonorName] = useState("");
   const [donorEmail, setDonorEmail] = useState("");
@@ -175,28 +178,15 @@ const PhysioDetails = () => {
         handler: async (response) => {
           try {
             showLoader(); // ✅ show loader during verification
-            await api.post("/donate/verify", {
+            const { data } = await api.post("/donate/verify", {
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
               razorpay_signature: response.razorpay_signature,
               donationId,
             });
-            toast.success("🎉 Donation successful. Thank you!");
-            // reset form
-            setManualAnyAmount("");
-            setManualPurposeAny("");
-            setAmountTop("");
-            setDropdownPurpose("");
-            setSevaDate("");
-            setDob("");
-            setDonorName("");
-            setDonorEmail("");
-            setDonorPhone("");
-            setWant80G(false);
-            setWantVisit(false);
-            setWantUpdates(false);
+            goToDonationSuccess(navigate, data);
           } catch (err) {
-            toast.error("Payment verified but server confirmation failed.");
+            goToDonationFailed(navigate, { reason: err.response?.data?.error, paymentId: response.razorpay_payment_id });
           } finally {
             hideLoader(); // ✅ always hide loader after verification
           }
@@ -205,7 +195,10 @@ const PhysioDetails = () => {
       };
 
       const rzp = new window.Razorpay(options);
-      rzp.on("payment.failed", (res) => toast.error("Payment failed. Try again."));
+      rzp.on("payment.failed", (res) => {
+        rzp.close();
+        goToDonationFailed(navigate, { reason: res.error?.description });
+      });
       rzp.open();
     } catch (err) {
       console.error("Donation error:", err);

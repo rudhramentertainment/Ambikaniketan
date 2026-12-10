@@ -3,6 +3,8 @@ import api from "../api";
 import toast, { Toaster } from "react-hot-toast";
 import { useLoader } from "../context/LoaderContext";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { goToDonationSuccess, goToDonationFailed } from "../utils/donationResult.js";
 
 import Select from "./Select";
 // ─── SVG Icons ──────────────────────────────────────────────────────────────
@@ -91,15 +93,12 @@ const HelpUs = () => {
   });
 
   const [showPopup, setShowPopup] = useState(false);
-  const [paymentSuccess, setPaymentSuccess] = useState(false);
-  const [pdfBase64, setPdfBase64] = useState("");
-  const [receiptUrl, setReceiptUrl] = useState("");
-  const [donationId, setDonationId] = useState("");
   const [loading, setLoading] = useState(false);
 
   const amounts = ["101", "201", "501", "1001", "5001"];
   const formRef = useRef(null);
   const { showLoader, hideLoader } = useLoader();
+  const navigate = useNavigate();
 
   // When a seva card is clicked, update the purpose and scroll to form on mobile
   const handleSevaSelect = (value) => {
@@ -134,7 +133,6 @@ const HelpUs = () => {
       if (!orderResponse.data.success) throw new Error("Order creation failed");
 
       const { keyId, orderId, donationId } = orderResponse.data;
-      setDonationId(donationId);
       setShowPopup(false);
 
       const options = {
@@ -147,37 +145,16 @@ const HelpUs = () => {
         handler: async function (response) {
           setLoading(true);
           try {
-            const verifyResponse = await api.post("/donate/verify", {
+            const { data } = await api.post("/donate/verify", {
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
               razorpay_signature: response.razorpay_signature,
               donationId,
             });
-
-            if (!verifyResponse.data.ok) {
-              toast.error("Payment verification failed!");
-              return;
-            }
-
-            const byteArray = new Uint8Array([...atob(verifyResponse.data.pdfBase64)].map(ch => ch.charCodeAt(0)));
-            const blob = new Blob([byteArray], { type: "application/pdf" });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = `receipt_${donationId}.pdf`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-
-            setPdfBase64(verifyResponse.data.pdfBase64);
-            setReceiptUrl(verifyResponse.data.receiptDownloadUrl);
-            setPaymentSuccess(true);
-            toast.success("✅ Payment Successful! Receipt has been emailed to you.");
-            setShowPopup(false);
+            goToDonationSuccess(navigate, data);
           } catch (err) {
             console.error("Verification error:", err?.response?.data || err);
-            toast.error("Payment verification failed!");
+            goToDonationFailed(navigate, { reason: err.response?.data?.error, paymentId: response.razorpay_payment_id });
           } finally {
             setLoading(false);
           }
@@ -192,6 +169,10 @@ const HelpUs = () => {
       };
 
       const rzp = new window.Razorpay(options);
+      rzp.on("payment.failed", (res) => {
+        rzp.close();
+        goToDonationFailed(navigate, { reason: res.error?.description });
+      });
       rzp.open();
     } catch (err) {
       console.error("Payment Error:", err);
@@ -457,34 +438,6 @@ const HelpUs = () => {
         </div>
       )}
 
-      {/* ── Payment Success Modal — unchanged ───────────────────────────── */}
-      {showPopup && ( // Note: Original code used `paymentSuccess`, keeping it logic but replacing text
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div role="dialog" aria-modal="true" className="panel text-ink p-6 md:p-8 max-w-md w-full text-center">
-            <h3 className="text-2xl font-extrabold mb-4 text-ink">{t("helpUs.thankYou")}</h3>
-            <p className="mb-4">{t("helpUs.paymentSuccess")}</p>
-            <button
-              onClick={() => {
-                if (!pdfBase64) return toast.error("Receipt not available.");
-                const byteArray = new Uint8Array([...atob(pdfBase64)].map(ch => ch.charCodeAt(0)));
-                const blob = new Blob([byteArray], { type: "application/pdf" });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.href = url;
-                link.download = `receipt_${donationId}.pdf`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-              }}
-              className="min-h-11 px-6 btn-primary font-bold"
-            >
-              {t("helpUs.downloadReceipt")}
-            </button>
-            <button onClick={() => setPaymentSuccess(false)} type="button" className="ml-3 min-h-11 px-6 btn-secondary">Close</button>
-          </div>
-        </div>
-      )}
     </section>
   );
 };

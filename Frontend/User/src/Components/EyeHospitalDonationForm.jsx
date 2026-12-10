@@ -3,12 +3,15 @@ import api from "../api.js";
 import toast from "react-hot-toast";
 import { useLoader } from "../context/LoaderContext.jsx";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { goToDonationSuccess, goToDonationFailed } from "../utils/donationResult.js";
 
 import Select from "./Select";
 const EyeHospitalDonationForm = () => {
     const { t } = useTranslation();
     const [showTerms, setShowTerms] = useState(false);
     const { showLoader, hideLoader } = useLoader();
+    const navigate = useNavigate();
 
     // --- Form state ---
     const [amountTop, setAmountTop] = useState("");
@@ -19,7 +22,7 @@ const EyeHospitalDonationForm = () => {
     const [donorEmail, setDonorEmail] = useState("");
     const [donorPhone, setDonorPhone] = useState("");
     const [sevaDate, setSevaDate] = useState("");
-    const [dob, setDob] = useState("");
+    const [dob] = useState("");
 
     const [want80G, setWant80G] = useState(false);
     const [wantVisit, setWantVisit] = useState(false);
@@ -118,18 +121,22 @@ const EyeHospitalDonationForm = () => {
                 handler: async (response) => {
                     try {
                         showLoader();
-                        await api.post("/donate/verify", { ...response, donationId });
-                        toast.success("🎉 Donation successful");
-                        resetForm();
+                        const { data } = await api.post("/donate/verify", { ...response, donationId });
+                        goToDonationSuccess(navigate, data);
                     } catch (err) {
-                        toast.error("Verification failed. Contact support.");
+                        goToDonationFailed(navigate, { reason: err.response?.data?.error, paymentId: response.razorpay_payment_id });
                     } finally {
                         hideLoader();
                     }
                 },
                 theme: { color: "#1F6B3F" },
             };
-            new window.Razorpay(options).open();
+            const rzp = new window.Razorpay(options);
+            rzp.on("payment.failed", (res) => {
+                rzp.close();
+                goToDonationFailed(navigate, { reason: res.error?.description });
+            });
+            rzp.open();
         } catch (err) {
             toast.error(err.response?.data?.error || "Something went wrong.");
         } finally {
@@ -137,20 +144,6 @@ const EyeHospitalDonationForm = () => {
         }
     };
 
-    const resetForm = () => {
-        setManualAnyAmount("");
-        setManualPurposeAny("");
-        setAmountTop("");
-        setDropdownPurpose("");
-        setDonorName("");
-        setDonorEmail("");
-        setDonorPhone("");
-        setSevaDate("");
-        setDob("");
-        setWant80G(false);
-        setWantVisit(false);
-        setWantUpdates(false);
-    };
 
     return (
         <section id="eyehospital-donation-form" className="w-full bg-paper-2 py-16 md:py-24 px-4 sm:px-6 lg:px-16">

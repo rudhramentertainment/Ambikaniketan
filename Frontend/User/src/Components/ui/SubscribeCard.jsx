@@ -11,33 +11,6 @@ const CHANNEL = "https://www.youtube.com/@ambikaniketansurat";
 const SubscribeCard = () => {
   const { t } = useTranslation();
 
-  // Brush-stroke swatch of the full photo, with the cut-out people laid over it so their heads break out of
-  // the top of the stroke while their bodies still end in its ragged lower edge.
-  const photo = (
-    <svg viewBox="0 0 400 400" className="h-full w-full overflow-visible" aria-hidden="true">
-      <defs>
-        {/* noise that changes fast across the stroke and slowly along it = bristle streaks */}
-        <filter id="subscribe-brush" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="3" seed="11" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="46" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-        <g id="subscribe-swatch">
-          <rect x="26" y="80" width="348" height="262" rx="30" fill="white" transform="rotate(-28 200 211)" filter="url(#subscribe-brush)" />
-        </g>
-        <mask id="subscribe-mask-bg" maskUnits="userSpaceOnUse" x="-40" y="-40" width="480" height="480">
-          <use href="#subscribe-swatch" />
-        </mask>
-        {/* people: inside the swatch, plus everything above its top edge */}
-        <mask id="subscribe-mask-people" maskUnits="userSpaceOnUse" x="-40" y="-40" width="480" height="480">
-          <use href="#subscribe-swatch" />
-          <polygon points="-40,-40 440,-40 440,60 -40,300" fill="white" />
-        </mask>
-      </defs>
-      <image href="/photos/physio/subscribe-care-900.webp" width="400" height="400" mask="url(#subscribe-mask-bg)" />
-      <image href="/photos/physio/subscribe-care-cutout-900.webp" width="400" height="400" mask="url(#subscribe-mask-people)" />
-    </svg>
-  );
-
   return (
     <div className="relative bg-[linear-gradient(to_bottom,transparent_50%,var(--color-ink)_50%)] pt-24 md:pt-20">
       <Reveal className="container-site">
@@ -48,9 +21,14 @@ const SubscribeCard = () => {
           <Heart size={24} fill="currentColor" className="absolute right-[16%] bottom-[14%] hidden rotate-[20deg] text-white md:block" aria-hidden="true" />
           <HandHeart size={34} className="absolute top-[16%] right-[8%] rotate-12 text-maroon" aria-hidden="true" />
 
-          {/* photo pops out above the card */}
-          <div className="relative mx-auto -mt-24 h-72 w-72 sm:h-80 sm:w-80 md:absolute md:-top-24 md:-bottom-2 md:left-[4%] md:mt-0 md:h-auto md:w-[33%] md:max-w-[420px]">
-            {photo}
+          {/* cut-out photo standing on the card and rising above its top; the shadow keeps the red kurta apart from the coral */}
+          <div className="relative mx-auto -mt-24 w-72 sm:w-80 md:absolute md:-top-24 md:bottom-4 md:left-[4%] md:mt-0 md:w-[34%] md:max-w-[440px]">
+            <img
+              src="/photos/school/subscribe-school-cutout-900.webp"
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.28)]"
+            />
           </div>
           <div className="hidden md:block" aria-hidden="true" />
 

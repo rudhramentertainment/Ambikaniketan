@@ -36,7 +36,7 @@ const tabPath = (aspect, side) => {
 };
 
 const CARDS = [
-  { src: "/photos/gaushala/gallery-02-1280.webp", alt: "Gau seva at the trust's gaushala", aspect: 0.53, tab: "left" },
+  { src: "/photos/gaushala/gaushala-03-1280.webp", alt: "A Gir cow at the trust's gaushala", aspect: 0.53, tab: "left" },
   { src: "/photos/eye/gallery-03-1280.webp", alt: "Patient care at K.P. Sanghvi Eye Institute", aspect: 0.74, tab: "left" },
   { src: "/photos/hero/school-1080.webp", alt: "Students at the trust's school", aspect: 1.27, tab: null },
   { src: "/photos/oldage/oldage-01-1280.webp", alt: "A celebration at Ananddham old age home", aspect: 0.74, tab: "right" },

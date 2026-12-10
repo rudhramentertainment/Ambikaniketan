@@ -6,6 +6,7 @@ import { useLoader } from "../context/LoaderContext";
 import { useTranslation } from "react-i18next";
 import { TRUST_INFO } from "../config/trustInfo";
 import { SOCIALS } from "./Header";
+import Select from "./Select";
 
 const DEST = "Shri+Ambika+Niketan+Mandir,+Parle+Point,+Athwalines,+Surat,+Gujarat";
 
@@ -154,13 +155,13 @@ const Contact = () => {
         <div className="card mt-8 overflow-hidden">
           <div className="flex flex-col gap-3 border-b border-line p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <div className="flex flex-wrap items-center gap-3">
-              <label htmlFor="c-from" className="text-sm font-bold text-ink">{t("contactPage.startFrom")}</label>
-              <select id="c-from" onChange={handleLocationChange} className="field !h-10 w-auto !pr-8 text-sm">
+              <label id="c-from-label" htmlFor="c-from" className="text-sm font-bold text-ink">{t("contactPage.startFrom")}</label>
+              <Select id="c-from" size="sm" aria-labelledby="c-from-label" onChange={handleLocationChange}>
                 {presets.map((p) => (
                   <option key={p.value} value={p.value}>{p.label}</option>
                 ))}
                 <option value="custom">{t("contactPage.customLocation")}</option>
-              </select>
+              </Select>
               {isCustom && (
                 <span className="flex items-center gap-2">
                   <input

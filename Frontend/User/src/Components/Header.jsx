@@ -71,17 +71,17 @@ const Header = () => {
       </a>
 
       {/* Announcement / compliance bar */}
-      <div className="bg-ink text-[12px] text-white/75">
+      <div className="bg-maroon text-[12px] text-white/80">
         <div className="container-site flex h-9 items-center justify-between gap-4">
           <div className="no-scrollbar flex min-w-0 items-center gap-4 overflow-x-auto whitespace-nowrap">
             <span>
-              <span className="text-brand">{t("footer.regNumber")}</span> <span className="font-semibold text-white">{TRUST_INFO.regNumber}</span>
+              <span className="text-white/70">{t("footer.regNumber")}</span> <span className="font-semibold text-white">{TRUST_INFO.regNumber}</span>
             </span>
             <span>
-              <span className="text-brand">{t("header.panNumber")}</span> <span className="font-semibold text-white">{TRUST_INFO.panNumber}</span>
+              <span className="text-white/70">{t("header.panNumber")}</span> <span className="font-semibold text-white">{TRUST_INFO.panNumber}</span>
             </span>
             <span>
-              <span className="text-brand">{t("header.charityId")}</span> <span className="font-semibold text-white">{TRUST_INFO.charityId}</span>
+              <span className="text-white/70">{t("header.charityId")}</span> <span className="font-semibold text-white">{TRUST_INFO.charityId}</span>
             </span>
             <a href={`mailto:${TRUST_INFO.officialEmail}`} className="hidden items-center gap-1.5 hover:text-white lg:inline-flex">
               <Mail size={13} aria-hidden="true" /> {TRUST_INFO.officialEmail}

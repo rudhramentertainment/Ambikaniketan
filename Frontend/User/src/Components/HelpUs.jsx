@@ -1,8 +1,9 @@
 import React, { useState, useRef } from "react";
 import api from "../api";
 import toast from "react-hot-toast";
-import { ShieldCheck, HeartHandshake, ChevronDown, Lock } from "lucide-react";
+import { ShieldCheck, HeartHandshake, Lock } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
+import Select from "./Select";
 import { useLoader } from "../context/LoaderContext";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -258,17 +259,16 @@ const HelpUs = ({ showHeading = true }) => {
                 <input id="hu-mobile" type="tel" inputMode="numeric" autoComplete="tel-national" maxLength={10} placeholder={t("helpUs.enterMobile")} className="field" value={formData.mobile} onChange={(e) => setFormData({ ...formData, mobile: e.target.value.replace(/\D/g, "") })} />
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="hu-purpose" className="label">{t("helpUs.donateFor")}</label>
+                <label id="hu-purpose-label" htmlFor="hu-purpose" className="label">{t("helpUs.donateFor")}</label>
                 <div className="relative">
-                  <select id="hu-purpose" className="field appearance-none pr-10" value={formData.purpose} onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}>
+                  <Select id="hu-purpose" aria-labelledby="hu-purpose-label" value={formData.purpose} onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}>
                     <option value="Temple Donation">{t("helpUs.templeDonation")}</option>
                     <option value="Healthcare">{t("helpUs.healthcare")}</option>
                     <option value="Old Age Home">{t("helpUs.oldAgeHome")}</option>
                     <option value="Gaushala">{t("helpUs.gaushala")}</option>
                     <option value="Physiotherapy">{t("helpUs.physiotherapy")}</option>
                     <option value="General Seva">{t("helpUs.generalSeva")}</option>
-                  </select>
-                  <ChevronDown size={18} className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+                  </Select>
                 </div>
               </div>
             </div>

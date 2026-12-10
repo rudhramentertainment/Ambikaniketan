@@ -1,7 +1,7 @@
 import React, { Children, useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 
-// Custom dropdown with the native select contract: <option> children, and onChange
+// Site-styled dropdown (replaces native <select> across the site) with the native select contract: <option> children, and onChange
 // receives { target: { value } }, so call sites only swap the tag name.
 // shortcut: no type-to-search and no flip above the trigger; add both if a list grows long.
 const Select = ({ value, defaultValue, onChange, children, id, size = "md", align = "left", className = "", disabled, ...aria }) => {
@@ -59,7 +59,7 @@ const Select = ({ value, defaultValue, onChange, children, id, size = "md", alig
   const isPlaceholder = !selected || selected.value === "";
   const trigger =
     size === "sm"
-      ? "h-10 px-3 rounded-[var(--radius-control)] border border-field bg-paper text-sm"
+      ? "h-10 px-3 rounded-xl border border-line bg-white text-sm"
       : "field";
 
   return (
@@ -75,7 +75,7 @@ const Select = ({ value, defaultValue, onChange, children, id, size = "md", alig
         disabled={disabled}
         onClick={() => (open ? setOpen(false) : openAt(selectedIndex))}
         onKeyDown={onKeyDown}
-        className={`${trigger} w-full flex items-center justify-between gap-2 text-left hover:border-muted aria-expanded:border-accent aria-expanded:ring-[3px] aria-expanded:ring-orange-200`}
+        className={`${trigger} w-full flex items-center justify-between gap-2 text-left hover:border-ink/40 aria-expanded:border-ink aria-expanded:ring-4 aria-expanded:ring-brand/15`}
         {...aria}
       >
         <span className={`truncate ${isPlaceholder ? "text-muted" : "text-ink"}`}>{selected?.label}</span>
@@ -88,8 +88,7 @@ const Select = ({ value, defaultValue, onChange, children, id, size = "md", alig
           id={listId}
           role="listbox"
           aria-label={aria["aria-label"]}
-          className={`absolute ${align === "right" ? "right-0" : "left-0"} mt-2 min-w-full w-max max-w-[min(22rem,calc(100vw-2rem))] max-h-72 overflow-auto rounded-xl border border-rule bg-paper p-1 shadow-lg text-left`}
-          style={{ zIndex: "var(--z-dropdown)" }}
+          className={`absolute ${align === "right" ? "right-0" : "left-0"} mt-2 min-w-full w-max max-w-[min(22rem,calc(100vw-2rem))] max-h-72 overflow-auto z-[70] rounded-2xl border border-line bg-white p-1.5 text-left shadow-[var(--shadow-lift)]`}
         >
           {options.map((o, i) => {
             const isSel = i === selectedIndex;
@@ -102,10 +101,10 @@ const Select = ({ value, defaultValue, onChange, children, id, size = "md", alig
                 onMouseEnter={() => setActive(i)}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => choose(i)}
-                className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-lg px-3 ${size === "sm" ? "text-sm" : "text-base"} ${i === active ? "bg-orange-50" : ""} ${isSel ? "font-semibold text-orange-800" : o.value === "" ? "text-muted" : "text-ink"}`}
+                className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-xl px-3 font-medium transition-colors ${size === "sm" ? "text-sm" : "text-[15px]"} ${isSel ? "bg-blush font-semibold text-brand-dark" : i === active ? "bg-canvas text-ink" : o.value === "" ? "text-muted" : "text-ink"}`}
               >
                 <span>{o.label}</span>
-                {isSel && <Check size={16} aria-hidden="true" className="shrink-0 text-accent" />}
+                {isSel && <Check size={16} aria-hidden="true" className="shrink-0 text-brand" />}
               </li>
             );
           })}

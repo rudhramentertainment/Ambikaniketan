@@ -41,22 +41,22 @@ const DonationSuccess = () => {
   return (
     <>
       <Header />
-      <main className="bg-[#fdf6ee] py-16 md:py-24 px-4">
-        <div className="max-w-xl mx-auto bg-white rounded-3xl shadow-xl p-8 md:p-12 text-center">
-          <div className="mx-auto mb-6 w-20 h-20 rounded-full bg-green-100 flex items-center justify-center">
-            <svg className="w-10 h-10 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <main className="bg-canvas px-4 py-16 md:py-24">
+        <div className="card mx-auto max-w-xl p-8 text-center md:p-12">
+          <div className="mx-auto mb-6 grid h-20 w-20 place-items-center rounded-full bg-blush">
+            <svg className="h-10 w-10 text-maroon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-[#8D2032] mb-3">{t("donationResult.successTitle")}</h1>
-          <p className="text-gray-700 mb-8">{t("donationResult.successDesc")}</p>
+          <h1 className="mb-3 text-3xl font-extrabold tracking-tight md:text-4xl">{t("donationResult.successTitle")}</h1>
+          <p className="text-body mb-8">{t("donationResult.successDesc")}</p>
 
           {details.length > 0 && (
-            <dl className="text-left bg-[#fdf6ee] rounded-2xl p-5 mb-8 space-y-2">
+            <dl className="text-left bg-canvas rounded-2xl p-5 mb-8 space-y-2">
               {details.map(([label, value]) => (
                 <div key={label} className="flex justify-between gap-4">
-                  <dt className="text-gray-500">{label}</dt>
-                  <dd className="font-semibold text-gray-900 text-right break-all">{value}</dd>
+                  <dt className="text-muted">{label}</dt>
+                  <dd className="font-semibold text-ink text-right break-all">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -67,14 +67,14 @@ const DonationSuccess = () => {
               type="button"
               onClick={downloadReceipt}
               disabled={downloading}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#8D2032] text-white font-semibold rounded-full hover:bg-[#8D2032]/90 transition-colors disabled:opacity-70 disabled:cursor-wait"
+              className="btn btn-primary disabled:cursor-wait"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16" />
               </svg>
               {downloading ? t("donationResult.downloading") : t("donationResult.downloadReceipt")}
             </button>
-            <Link to="/" className="px-6 py-3 border-2 border-[#8D2032] text-[#8D2032] font-semibold rounded-full hover:bg-[#8D2032]/5 transition-colors">
+            <Link to="/" className="btn btn-outline">
               {t("donationResult.home")}
             </Link>
           </div>

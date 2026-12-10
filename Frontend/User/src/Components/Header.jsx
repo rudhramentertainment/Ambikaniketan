@@ -1,224 +1,254 @@
-import React, { useState } from "react";
-import {
-  FaFacebook,
-  FaInstagram,
-  FaYoutube,
-  FaAngleDown,
-  FaAngleUp,
-} from "react-icons/fa";
-import { BsBroadcastPin } from "react-icons/bs";
-import { HiMenu } from "react-icons/hi";
-import { MdClose } from "react-icons/md";
-import { Link, useLocation } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ChevronDown, Menu, X, Radio, Mail } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
 import { TRUST_INFO } from "../config/trustInfo";
+import LanguageMenu from "./ui/LanguageMenu";
+
+export const SOCIALS = [
+  { href: "https://www.instagram.com/shriambikaniketantrust", label: "Instagram", Icon: FaInstagram },
+  { href: "https://www.facebook.com/shriambikaniketansurat", label: "Facebook", Icon: FaFacebookF },
+  { href: "https://www.youtube.com/@ambikaniketansurat", label: "YouTube", Icon: FaYoutube },
+];
+
 
 const Header = () => {
+  const { t } = useTranslation();
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [sevaOpen, setSevaOpen] = useState(false);
-  const location = useLocation();
-  const { t, i18n } = useTranslation();
+  const sevaRef = useRef(null);
 
-  const handleLanguageChange = (e) => {
-    i18n.changeLanguage(e.target.value);
-  };
-
-  const menuItems = [
+  const sevaItems = [
+    { name: t("header.sevaItems.oldAgeHome"), path: "/oldagehome" },
+    { name: t("header.sevaItems.eyeHospital"), path: "/eyehospital" },
+    { name: t("header.sevaItems.physiotherapy"), path: "/physiotherapy" },
+    { name: t("header.sevaItems.gaushala"), path: "/gaushala" },
+    { name: t("header.sevaItems.school"), path: "/school" },
+    { name: t("header.sevaItems.nursingSchool"), path: "/nursinghospital" },
+  ];
+  const links = [
     { name: t("header.home"), path: "/" },
     { name: t("header.aboutUs"), path: "/about" },
     { name: t("header.gallery"), path: "/gallery" },
-    { name: t("header.seva"), isDropdown: true },
-    { name: t("header.contactUs"), path: "/contact" },
   ];
+  const isSevaActive = sevaItems.some((s) => location.pathname.startsWith(s.path));
 
-  const sevaItems = [
-    { name: t("header.sevaItems.gaushala"), path: "/gaushala" },
-    { name: t("header.sevaItems.oldAgeHome"), path: "/oldagehome" },
-    { name: t("header.sevaItems.school"), path: "/school" },
-    { name: t("header.sevaItems.eyeHospital"), path: "/eyehospital" },
-    { name: t("header.sevaItems.physiotherapy"), path: "/physiotherapy" },
-    { name: t("header.sevaItems.nursingSchool"), path: "/nursinghospital" },
-  ];
-
-  const isSevaActive = sevaItems.some((item) => location.pathname === item.path);
-
-  const handleToggleSeva = () => setSevaOpen((prev) => !prev);
-  const closeAllMenus = () => {
+  // Close menus on navigation.
+  useEffect(() => {
     setMenuOpen(false);
     setSevaOpen(false);
-  };
+  }, [location.pathname]);
+
+  // Lock page scroll behind the mobile drawer; Escape closes everything.
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    const onKey = (e) => e.key === "Escape" && (setMenuOpen(false), setSevaOpen(false));
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
+  // Desktop dropdown: close on outside click.
+  useEffect(() => {
+    if (!sevaOpen) return;
+    const onDown = (e) => sevaRef.current && !sevaRef.current.contains(e.target) && setSevaOpen(false);
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [sevaOpen]);
+
+  const navCls = ({ isActive }) =>
+    `relative whitespace-nowrap px-3 py-2 text-[15px] font-semibold transition-colors rounded-full ${isActive ? "text-ink bg-canvas" : "text-body hover:text-ink"}`;
+
 
   return (
-    <header className="w-full">
-      {/* Top Official Trust Info Bar for Google & Compliance */}
-      <div className="w-full bg-[#6d1725] text-white/95 text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 border-b border-white/10">
-        <div className="container mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="flex items-center gap-1.5">
-              <span className="font-semibold text-yellow-300">{t("footer.regNumber") || "Reg No:"}</span>
-              <span className="font-mono bg-black/25 px-1.5 py-0.5 rounded font-medium">{TRUST_INFO.regNumber}</span>
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+        {t("ui.skipToContent")}
+      </a>
+
+      {/* Announcement / compliance bar */}
+      <div className="bg-ink text-[12px] text-white/75">
+        <div className="container-site flex h-9 items-center justify-between gap-4">
+          <div className="no-scrollbar flex min-w-0 items-center gap-4 overflow-x-auto whitespace-nowrap">
+            <span>
+              <span className="text-brand">{t("footer.regNumber")}</span> <span className="font-semibold text-white">{TRUST_INFO.regNumber}</span>
             </span>
-            <span className="flex items-center gap-1.5">
-              <span className="font-semibold text-yellow-300">{t("header.panNumber") || "PAN:"}</span>
-              <span className="font-mono bg-black/25 px-1.5 py-0.5 rounded font-medium tracking-wide">{TRUST_INFO.panNumber}</span>
+            <span>
+              <span className="text-brand">{t("header.panNumber")}</span> <span className="font-semibold text-white">{TRUST_INFO.panNumber}</span>
             </span>
-            <span className="flex items-center gap-1.5">
-              <span className="font-semibold text-yellow-300">{t("header.charityId") || "Charity ID:"}</span>
-              <span className="font-mono bg-black/25 px-1.5 py-0.5 rounded font-medium tracking-wide">{TRUST_INFO.charityId}</span>
+            <span>
+              <span className="text-brand">{t("header.charityId")}</span> <span className="font-semibold text-white">{TRUST_INFO.charityId}</span>
             </span>
-            <a
-              href={`mailto:${TRUST_INFO.officialEmail}`}
-              className="flex items-center gap-1 hover:text-yellow-200 transition-colors"
-            >
-              <span className="font-semibold text-yellow-300">{t("header.officialEmail") || "Email:"}</span>
-              <span className="underline decoration-dotted">{TRUST_INFO.officialEmail}</span>
+            <a href={`mailto:${TRUST_INFO.officialEmail}`} className="hidden items-center gap-1.5 hover:text-white lg:inline-flex">
+              <Mail size={13} aria-hidden="true" /> {TRUST_INFO.officialEmail}
             </a>
           </div>
-          <div className="flex items-center gap-3 ml-auto text-[11px]">
-            <Link
-              to="/non-discrimination-policy"
-              className="hidden sm:inline-flex items-center text-yellow-200 hover:text-white underline font-medium"
-            >
-              {t("footer.nonDiscrimination") || "Non-Discrimination Policy"}
-            </Link>
+          <div className="hidden shrink-0 items-center gap-4 md:flex">
+            <Link to="/non-discrimination-policy" className="hover:text-white">{t("footer.nonDiscrimination")}</Link>
+            <span className="flex items-center gap-3">
+              {SOCIALS.map(({ href, label, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="hover:text-white">
+                  <Icon size={13} />
+                </a>
+              ))}
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Top strip */}
-      <div className="w-full relative flex flex-col items-center justify-center header-bg">
-        <Link to="/">
-          <img
-            src="/Ambikaniketanlogo.png"
-            alt="Logo"
-            className="h-16 w-16 mt-3 md:h-20 md:w-20"
-          />
-        </Link>
-        <img
-          src="/sau nu karo kalyan.png"
-          alt="Tagline"
-          className="h-5 mt-1 md:h-6"
-        />
-      </div>
-
-      {/* Navbar */}
-      <nav className="relative z-50 bg-gradient-to-r from-orange-500 via-orange-400 to-orange-400 text-white shadow-md">
-        <div className="container mx-auto flex items-center justify-between px-4 py-2">
-          {/* Menu */}
-          <div
-            className={`flex-col md:flex-row md:flex ${menuOpen ? "flex" : "hidden"
-              } absolute md:static top-full left-0 w-full md:w-auto bg-orange-500 md:bg-transparent font-semibold md:space-x-5`}
-          >
-            {menuItems.map((item, i) => (
-              <React.Fragment key={i}>
-                {item.isDropdown ? (
-                  <div className="relative group">
-                    <button
-                      className={`w-full md:w-auto px-4 py-3 text-left hover:text-yellow-200 flex justify-between items-center border-b md:border-0 border-white/40 transition-colors ${isSevaActive ? "text-yellow-300 font-bold" : ""
-                        }`}
-                      onClick={handleToggleSeva}
-                    >
-                      {item.name}{" "}
-                      <span className="ml-2">
-                        {sevaOpen ? (
-                          <FaAngleUp className="text-white" />
-                        ) : (
-                          <FaAngleDown className="text-white" />
-                        )}
-                      </span>
-                    </button>
-
-                    {/* Dropdown (under navbar for desktop, indented for mobile) */}
-                    {sevaOpen && (
-                      <div className="bg-orange-500 md:absolute md:top-full md:left-0 md:w-56 border-t border-white md:rounded-b-lg md:shadow-lg">
-                        {sevaItems.map((sub, j) => (
-                          <Link
-                            key={j}
-                            to={sub.path}
-                            onClick={closeAllMenus}
-                            className={`block px-6 md:px-4 py-2 pl-10 hover:bg-orange-600 text-white border-b md:border-0 border-white/20 transition-colors ${location.pathname === sub.path ? "bg-orange-600 text-yellow-300 font-bold" : ""
-                              }`}
-                          >
-                            {sub.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <Link
-                    to={item.path}
-                    onClick={closeAllMenus}
-                    className={`px-4 py-3 block hover:text-yellow-200 border-b md:border-0 border-white/40 transition-colors ${location.pathname === item.path ? "text-yellow-300 font-bold underline underline-offset-4 decoration-2" : ""
-                      }`}
-                  >
-                    {item.name}
-                  </Link>
-                )}
-
-                {/* Divider Line Between Items (only desktop view) */}
-                {i !== menuItems.length - 1 && (
-                  <div className="hidden md:block w-px h-6 bg-white/50 self-center"></div>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-
-          {/* Right Section */}
-          <div className="flex items-center space-x-3">
-            {/* Language Selector */}
-            <select
-              onChange={handleLanguageChange}
-              value={i18n.language}
-              className="bg-white/10 text-white text-sm font-semibold rounded-md px-2 py-1 outline-none focus:ring-1 focus:ring-white"
-            >
-              <option value="en" className="text-black">English</option>
-              <option value="hi" className="text-black">हिन्दी</option>
-              <option value="gu" className="text-black">ગુજરાતી</option>
-            </select>
-
-            <span className="hidden lg:block font-semibold text-xs xl:text-sm bg-white/10 px-2.5 py-1 rounded">
-              {t("header.regNumber")} <span className="font-mono">{TRUST_INFO.regNumber}</span>
+      {/* Main header */}
+      <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+        <div className="container-site flex h-[72px] items-center justify-between gap-4">
+          <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={t("footer.trustName")}>
+            <img src="/Ambikaniketanlogo.png" alt="" className="h-11 w-11 shrink-0 object-contain md:h-12 md:w-12" />
+            <span className="min-w-0 leading-tight lg:hidden xl:block">
+              <span className="block truncate text-[15px] font-extrabold tracking-tight text-ink sm:text-base">Shri Ambika Niketan Trust</span>
+              <span className="block text-xs font-semibold text-maroon">સૌનું કરો કલ્યાણ</span>
             </span>
-            <Link to="/live">
-              <button className="flex items-center space-x-1 bg-red-600 px-3 py-1 rounded-md font-semibold text-sm hover:bg-red-700">
-                <BsBroadcastPin /> <span>{t("header.live")}</span>
-              </button>
-            </Link>
-            <a
-              href="https://www.instagram.com/shriambikaniketantrust"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaInstagram className="text-xl cursor-pointer hover:text-pink-300" />
-            </a>
-            <a
-              href="https://www.facebook.com/shriambikaniketansurat"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaFacebook className="text-xl cursor-pointer hover:text-blue-300" />
-            </a>
-            <a
-              href="https://www.youtube.com/@ambikaniketansurat"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaYoutube className="text-xl cursor-pointer hover:text-red-400" />
-            </a>
-          </div>
+          </Link>
 
-          {/* Mobile Toggle */}
-          <div className="md:hidden">
-            <button onClick={() => setMenuOpen((prev) => !prev)}>
-              {menuOpen ? <MdClose size={30} /> : <HiMenu size={28} />}
+          {/* Desktop nav */}
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            {links.map((l) => (
+              <NavLink key={l.path} to={l.path} end className={navCls}>{l.name}</NavLink>
+            ))}
+            <div
+              ref={sevaRef}
+              className="relative"
+              onMouseEnter={() => setSevaOpen(true)}
+              onMouseLeave={() => setSevaOpen(false)}
+            >
+              <button
+                type="button"
+                aria-expanded={sevaOpen}
+                aria-controls="seva-menu"
+                onClick={() => setSevaOpen((p) => !p)}
+                className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-semibold transition-colors ${isSevaActive ? "bg-canvas text-ink" : "text-body hover:text-ink"}`}
+              >
+                {t("header.seva")}
+                <ChevronDown size={16} className={`transition-transform ${sevaOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+              <div className={`absolute top-full left-1/2 w-64 -translate-x-1/2 pt-2 ${sevaOpen ? "block" : "hidden"}`}>
+                <ul id="seva-menu" className="card p-2">
+                  {sevaItems.map((s) => (
+                    <li key={s.path}>
+                      <NavLink
+                        to={s.path}
+                        className={({ isActive }) =>
+                          `block rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${isActive ? "bg-blush text-brand-dark" : "text-body hover:bg-canvas hover:text-ink"}`
+                        }
+                      >
+                        {s.name}
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <NavLink to="/contact" className={navCls}>{t("header.contactUs")}</NavLink>
+            <NavLink to="/live" className={navCls}>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+                </span>
+                {t("ui.liveDarshan")}
+              </span>
+            </NavLink>
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <LanguageMenu className="hidden sm:inline-flex" />
+            <Link to="/donation" className="btn btn-primary btn-sm hidden sm:inline-flex">{t("ui.donateNow")}</Link>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label={t("ui.openMenu")}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink lg:hidden"
+            >
+              <Menu size={22} />
             </button>
           </div>
         </div>
-      </nav>
-    </header>
+      </header>
+      <div id="main" tabIndex={-1} className="outline-none" />
+
+      {/* Mobile drawer */}
+      <div className={`fixed inset-0 z-[60] lg:hidden ${menuOpen ? "" : "pointer-events-none"}`} aria-hidden={!menuOpen}>
+        <div
+          className={`absolute inset-0 bg-ink/50 transition-opacity duration-300 ${menuOpen ? "opacity-100" : "opacity-0"}`}
+          onClick={() => setMenuOpen(false)}
+        />
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mobile-menu-title"
+          inert={menuOpen ? undefined : ""}
+          className={`absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
+        >
+          <div className="flex h-[72px] items-center justify-between border-b border-line px-5">
+            <span id="mobile-menu-title" className="text-base font-extrabold text-ink">Shri Ambika Niketan Trust</span>
+            <button type="button" onClick={() => setMenuOpen(false)} aria-label={t("ui.closeMenu")} className="grid h-11 w-11 place-items-center rounded-full border border-line">
+              <X size={22} />
+            </button>
+          </div>
+          <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-3 py-4">
+            {links.map((l) => (
+              <NavLink key={l.path} to={l.path} end className={({ isActive }) => `block rounded-xl px-4 py-3.5 text-base font-semibold ${isActive ? "bg-blush text-brand-dark" : "text-ink"}`}>
+                {l.name}
+              </NavLink>
+            ))}
+            <button
+              type="button"
+              onClick={() => setSevaOpen((p) => !p)}
+              aria-expanded={sevaOpen}
+              className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold ${isSevaActive ? "text-brand-dark" : "text-ink"}`}
+            >
+              {t("header.seva")}
+              <ChevronDown size={18} className={`transition-transform ${sevaOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+            </button>
+            {sevaOpen && (
+              <ul className="mb-2 ml-4 border-l-2 border-line pl-2">
+                {sevaItems.map((s) => (
+                  <li key={s.path}>
+                    <NavLink to={s.path} className={({ isActive }) => `block rounded-xl px-4 py-3 text-[15px] font-medium ${isActive ? "bg-blush text-brand-dark" : "text-body"}`}>
+                      {s.name}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <NavLink to="/contact" className={({ isActive }) => `block rounded-xl px-4 py-3.5 text-base font-semibold ${isActive ? "bg-blush text-brand-dark" : "text-ink"}`}>
+              {t("header.contactUs")}
+            </NavLink>
+            <NavLink to="/live" className={({ isActive }) => `flex items-center gap-2 rounded-xl px-4 py-3.5 text-base font-semibold ${isActive ? "bg-blush text-brand-dark" : "text-ink"}`}>
+              <Radio size={18} className="text-brand" aria-hidden="true" /> {t("ui.liveDarshan")}
+            </NavLink>
+          </nav>
+          <div className="space-y-4 border-t border-line p-5">
+            <Link to="/donation" className="btn btn-primary w-full">{t("ui.donateNow")}</Link>
+            <div className="flex items-center justify-between gap-3">
+              <LanguageMenu up />
+              <div className="flex gap-2">
+                {SOCIALS.map(({ href, label, Icon }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid h-10 w-10 place-items-center rounded-full bg-canvas text-ink hover:bg-blush">
+                    <Icon size={15} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
   );
 };
 
 export default Header;
-

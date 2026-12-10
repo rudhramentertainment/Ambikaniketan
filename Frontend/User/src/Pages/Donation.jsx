@@ -1,20 +1,22 @@
-
 import React from "react";
+import { useTranslation } from "react-i18next";
 import Header from "../Components/Header";
 import Footer from "../Components/Footer";
-import { FaPhoneAlt } from "react-icons/fa";
 import HelpUs from "../Components/HelpUs";
+import PageHero from "../Components/ui/PageHero";
 
 const Donation = () => {
+    const { t } = useTranslation();
     return (
-        <div className="flex flex-col min-h-screen">
+        <>
             <Header />
-            <HelpUs />
+            <main>
+                <PageHero compact eyebrow={t("ui.donateEyebrow")} title={t("helpUs.heading")} subtitle={t("helpUs.subText")} />
+                <HelpUs showHeading={false} />
+            </main>
             <Footer />
-        </div>
+        </>
     );
 };
 
 export default Donation;
-
-

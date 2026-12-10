@@ -1,94 +1,64 @@
 import React from "react";
-import Timeline from "./Timeline";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { TRUST_INFO } from "../config/trustInfo";
+import Reveal from "./ui/Reveal";
+import { PHOTOS } from "../config/photos";
 
+// Home "About / Legacy": temple, Pujya Bharti Maiya and the trust (copy unchanged from the old About block).
 const Info = () => {
   const { t } = useTranslation();
   return (
-    <section className="relative bg-[#ffffff] py-16 md:py-20 ">
-      <div className="container mx-auto px-4 md:px-8 max-w-5xl">
-        {/* About Us Title */}
-        <h2 className="text-3xl md:text-4xl font-bold text-[#8D2032] text-center mb-10">
-          {t("info.aboutUs")}
-        </h2>
+    <section className="section bg-white" aria-labelledby="legacy-title">
+      <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <Reveal className="relative pb-10 sm:pr-10">
+          <img src="/bgtemple.png" alt={t("info.templeTitle")} className="aspect-[4/3] w-full rounded-[24px] object-cover shadow-[var(--shadow-lift)]" loading="lazy" />
+          <figure className="absolute right-0 bottom-0 w-[44%] max-w-[240px] overflow-hidden rounded-[20px] border-4 border-white bg-white shadow-[var(--shadow-lift)]">
+            <img src="/bhartimaiya.png" alt={t("info.bhartiTitle")} className="aspect-[4/5] w-full object-cover object-top" loading="lazy" />
+          </figure>
+          <div className="absolute top-5 left-5 rounded-2xl bg-white/95 px-4 py-3 shadow-[var(--shadow-card)]">
+            <p className="text-xs font-semibold text-muted">{t("ui.builtIn")}</p>
+            <p className="text-2xl font-extrabold text-maroon">1969</p>
+          </div>
+        </Reveal>
 
-        {/* Temple Image Section */}
-        <div className="mb-12 md:mb-16">
-          <div className="w-full overflow-hidden rounded-3xl shadow-xl">
-            <img
-              src="/bgtemple.png"
-              alt="The Ambamata Temple"
-              className="w-full h-auto object-cover"
-            />
+        <Reveal delay={0.1}>
+          <p className="eyebrow mb-3">{t("ui.legacyEyebrow")}</p>
+          <h2 id="legacy-title" className="h-section">{t("ui.legacyTitle")}</h2>
+          <h3 className="mt-8 text-lg font-bold">{t("info.templeTitle")}</h3>
+          <p className="mt-2 leading-relaxed text-body">{t("info.templeText1")}</p>
+          <h3 className="mt-6 text-lg font-bold">{t("info.bhartiTitle")}</h3>
+          <p className="mt-2 leading-relaxed text-body">{t("info.bhartiText1")}</p>
+          <p className="mt-3 leading-relaxed text-body">{t("info.bhartiText2")}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/about" className="btn btn-dark">
+              {t("ui.readStory")} <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <Link to="/donation" className="btn btn-outline">{t("ui.donateNow")}</Link>
+          </div>
+        </Reveal>
+      </div>
+
+      {/* The trust */}
+      <div className="container-site mt-20 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div>
+          <h3 className="text-2xl font-extrabold tracking-tight md:text-3xl">{t("info.trustTitle")}</h3>
+          <div className="prose-seva mt-5">
+            <p>{t("info.trustText1")}</p>
+            <p>{t("info.trustText2")}</p>
+            <p>{t("info.trustText3")}</p>
+            <p>{t("info.trustText4")}</p>
           </div>
         </div>
-
-        {/* The Ambamata Temple Section */}
-        <div className="mb-12 md:mb-16">
-          <h3 className="text-xl md:text-2xl font-bold text-[#8D2032] mb-4 uppercase">
-            {t("info.templeTitle")}
-          </h3>
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.templeText1")}
-          </p>
-        </div>
-
-        {/* Bharti Maiya Section */}
-        <div className="mb-12 md:mb-16">
-          <div className="w-full overflow-hidden rounded-3xl shadow-xl mb-6">
-            <img
-              src="/bhartimaiya.png"
-              alt="Bharti Maiya"
-              className="w-full h-auto object-cover"
-            />
+        <div className="flex flex-col gap-5">
+          <img src={PHOTOS.team.src} srcSet={PHOTOS.team.srcSet} sizes="(min-width: 1024px) 40vw, 100vw" alt={t("info.trustTitle")} className="aspect-[16/10] w-full rounded-[24px] object-cover" loading="lazy" />
+          <div className="rounded-[20px] bg-blush p-6">
+            <p className="font-semibold leading-relaxed text-ink">{t("info.trustCta")}</p>
+            <a href={`https://wa.me/${TRUST_INFO.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm mt-4">
+              <MessageCircle size={16} aria-hidden="true" /> {t("ui.whatsapp")}
+            </a>
           </div>
-
-          <h3 className="text-xl md:text-2xl font-bold text-[#8D2032] mb-4 uppercase">
-            {t("info.bhartiTitle")}
-          </h3>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.bhartiText1")}
-          </p>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.bhartiText2")}
-          </p>
-        </div>
-
-        {/* The Trust Section */}
-        <div className="mb-12 md:mb-16">
-          <div className="w-full overflow-hidden rounded-3xl shadow-xl mb-6">
-            <img
-              src="/trustee2.jpg"
-              alt="The Trust Team"
-              className="w-full h-auto object-cover"
-            />
-          </div>
-
-          <h3 className="text-xl md:text-2xl font-bold text-[#8D2032] mb-4 uppercase">
-            {t("info.trustTitle")}
-          </h3>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.trustText1")}
-          </p>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.trustText2")}
-          </p>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.trustText3")}
-          </p>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.trustText4")}
-          </p>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed font-semibold text-[#8D2032] mt-6 bg-[#f8f1e3] p-6 rounded-2xl border-l-4 border-[#8D2032]">
-            {t("info.trustCta")}
-          </p>
         </div>
       </div>
     </section>
@@ -96,92 +66,3 @@ const Info = () => {
 };
 
 export default Info;
-
-/* ==================== OLD CODE (COMMENTED OUT) ==================== */
-
-// import React from "react";
-// import Timeline from "./Timeline";
-
-// const Info = () => {
-//   return (
-//     <section
-//       className="relative bg-cover bg-center py-12"
-//       style={{
-//         backgroundImage: `url('/bgyellow.png')`, // yellow background
-//         height: "100%",
-//       }}
-//     >
-//       <div className="container mx-auto px-6 md:px-12 max-w-6xl relative">
-//         {/* Top Section */}
-//         <div className="grid md:grid-cols-2 gap-8 items-center relative z-10">
-//           {/* Left Image */}
-//           <div className="flex justify-center">
-//             <img
-//               src="/temple.png"
-//               alt="Shri Ambika Niketan Temple"
-//               className="rounded-lg shadow-lg w-full md:w-[90%] object-cover"
-//             />
-//           </div>
-
-//           {/* Right Text */}
-//           <div>
-//             <h2 className="text-2xl md:text-3xl font-bold text-[#8D2032] mb-4">
-//               Welcome to Shri Ambika Niketan Trust
-//             </h2>
-//             <p className="text-sm md:text-base text-gray-800 leading-relaxed mb-4">
-//               Shri Ambika Niketan is not just a temple—it is a living embodiment of faith,
-//               service, and devotion that has deeply woven itself into the cultural and
-//               spiritual fabric of Surat. Nestled on the serene banks of the holy Tapti River,
-//               the temple is dedicated to Maa Ambika, the divine mother goddess who symbolizes
-//               strength, compassion, and protection.
-//             </p>
-//             <p className="text-sm md:text-base text-gray-800 leading-relaxed mb-4">
-//               For devotees across generations, this sacred space has been a source of peace,
-//               guidance, and unshakable hope. Here, prayers are not only offered but also
-//               fulfilled through service; rituals are performed not just as traditions, but as
-//               acts of love that uplift countless lives.
-//             </p>
-//             <p className="text-sm md:text-base text-gray-800 leading-relaxed">
-//               Today, the Ambika Niketan Trust carries forward this sacred legacy with
-//               unwavering commitment—supporting education, healthcare, cultural preservation,
-//               and social welfare. Every act of seva reflects the blessings of Maa Ambika.
-//             </p>
-//           </div>
-//         </div>
-
-//         {/* Bottom Section */}
-//         <div className="grid md:grid-cols-2 gap-8 items-center mt-12 relative z-10">
-//           {/* Left Text */}
-//           <div>
-//             <h2 className="text-xl md:text-2xl font-bold text-center text-[#8D2032] mb-4">
-//               How It All Started
-//             </h2>
-//             <p className="text-sm md:text-base text-gray-800 leading-relaxed mb-4">
-//               The story of Shri Ambika Niketan began in 1969, when Pujya Bharatimayya, a devout
-//               spiritual seeker, received a divine vision of Maa Ambika. Guided by this vision,
-//               she laid the foundation of what would become a sanctuary of faith and compassion
-//               for millions.
-//             </p>
-//             <p className="text-sm md:text-base text-gray-800 leading-relaxed mb-4">
-//               Every brick of the temple reflects her devotion and dream of a place where
-//               humanity could connect with divinity in its purest form. Over time, this dream
-//               blossomed into a movement of selfless service and community welfare.
-//             </p>
-//             <p className="text-sm md:text-base text-gray-800 leading-relaxed">
-//               From the temple's foundation to the establishment of schools, old-age homes,
-//               hospitals, and social welfare programs, Shri Ambika Niketan continues to inspire
-//               service and devotion across generations.
-//             </p>
-//           </div>
-
-//           {/* Right Journey/Timeline Image */}
-//           <div className="flex justify-center">
-//             <Timeline />
-//           </div>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default Info;

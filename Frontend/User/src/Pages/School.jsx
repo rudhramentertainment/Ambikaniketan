@@ -1,25 +1,23 @@
-import React from 'react'
-import Header from '../Components/Header'
-import SchoolSection from '../Components/SchoolSection'
-import AboutSchool from '../Components/AboutSchool'
-import SchoolGallery from '../Components/SchoolGallery'
-import DonateSection from '../Components/DonateSection'
-import Footer from '../Components/Footer'
-import LiveDonation from '../Components/LiveDonation'
+import React from "react";
+import Header from "../Components/Header";
+import SchoolSection from "../Components/SchoolSection";
+import AboutSchool from "../Components/AboutSchool";
+import SchoolGallery from "../Components/SchoolGallery";
+import Footer from "../Components/Footer";
+import SevaPhotos from "../Components/ui/SevaPhotos";
+import { GALLERY } from "../config/photos";
 
-const School = () => {
-  return (
-    <>
-        <Header/>
-       <LiveDonation route="/schooldonation" />
+const School = () => (
+  <>
+    <Header />
+    <main>
+      <SchoolSection />
+      <AboutSchool />
+      <SevaPhotos photos={GALLERY.school} />
+      <SchoolGallery />
+    </main>
+    <Footer />
+  </>
+);
 
-        <SchoolSection/>
-        <AboutSchool/>
-        <SchoolGallery/>
-        <DonateSection/>
-        <Footer/>
-    </>
-  )
-}
-
-export default School
+export default School;

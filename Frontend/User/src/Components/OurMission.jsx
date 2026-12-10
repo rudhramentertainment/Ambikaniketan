@@ -1,62 +1,30 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { Target, Eye } from "lucide-react";
 
+// Mission and vision side by side on a dark band (OurPhilosophy renders nothing on its own anymore).
 const OurMission = () => {
   const { t } = useTranslation();
+  const cards = [
+    { Icon: Target, ns: "ourMission" },
+    { Icon: Eye, ns: "ourVision" },
+  ];
   return (
-    <section
-      className="relative text-white py-20 overflow-hidden"
-      style={{
-        backgroundColor: "#8D2032",
-      }}
-    >
-      {/* Mandala Decoration (desktop only) */}
-      <img
-        src="/mission and philosophy.png"
-        alt="Mandala Decoration"
-        className="absolute top-0 left-0 w-40 md:w-60 opacity-60 hidden md:block pointer-events-none select-none"
-      />
-
-      {/* Main Centered Box */}
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="flex flex-col md:flex-row items-center md:items-start justify-center gap-8 md:gap-12 p-6 bg-transparent rounded-lg">
-          {/* Red Dot - Top in mobile, Left in desktop */}
-          <div className="flex-shrink-0 order-1 md:order-none md:self-start">
-            <img
-              src="/big red dot.png"
-              alt="Red Circle"
-              className="w-12 sm:w-16 md:w-20 lg:w-24 mx-auto md:mx-0"
-            />
-          </div>
-
-          {/* Text Content */}
-          <div className="max-w-xl order-2 text-center md:text-left">
-            <h3 className="text-2xl md:text-3xl font-bold mb-6">
-              {t("ourMission.title")}
-            </h3>
-            <p className="text-base md:text-lg leading-relaxed mb-6">
-              {t("ourMission.p1")}
-            </p>
-            <p className="text-base md:text-lg leading-relaxed mb-6">
-              {t("ourMission.p2")}
-            </p>
-            <p className="text-base md:text-lg leading-relaxed">
-              {t("ourMission.p3")}
-            </p>
-          </div>
-
-          {/* Right Image - Hidden on mobile, visible on md+ */}
-          <div className="flex-shrink-0 order-3 md:ml-8 hidden md:block">
-            <img
-              src="/amba mata hands.png"
-              alt="Trishul and Hands"
-              className="w-40 sm:w-56 md:w-72 lg:w-[420px] mx-auto md:mx-0 object-contain"
-              style={{ marginTop: "-190px" }}
-            />
-          </div>
-        </div>
-
-
+    <section className="section bg-ink">
+      <div className="container-site grid gap-6 lg:grid-cols-2">
+        {cards.map(({ Icon, ns }) => (
+          <article key={ns} className="rounded-[24px] bg-ink-2 p-8 ring-1 ring-white/10 sm:p-10">
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-brand/15 text-brand">
+              <Icon size={22} aria-hidden="true" />
+            </span>
+            <h2 className="mt-6 text-2xl font-extrabold !text-white md:text-3xl">{t(`${ns}.title`)}</h2>
+            <div className="mt-5 space-y-4 leading-relaxed text-white/75">
+              <p>{t(`${ns}.p1`)}</p>
+              <p>{t(`${ns}.p2`)}</p>
+              <p>{t(`${ns}.p3`)}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

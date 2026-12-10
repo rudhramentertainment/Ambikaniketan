@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Eye, Heart, Video, Image, X, ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react";
+import { Eye, Video, X, ChevronLeft, ChevronRight } from "lucide-react";
 
 const CharitableMediaGallery = () => {
   const { t } = useTranslation();
@@ -223,218 +223,139 @@ const CharitableMediaGallery = () => {
     setSelectedMedia(filteredMedia[prevIdx]);
   };
 
-  return (
-    <section className="relative py-16 md:py-24 bg-white overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 md:px-12 max-w-7xl">
-        
-        {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#8D2032]/10 text-[#8D2032] text-xs font-bold uppercase tracking-wider mb-3">
-            <Image size={14} />
-            {t("charitableGallery.badge") || "COMMUNITY SERVICE SHOWCASE"}
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#8D2032] tracking-tight mb-4">
-            {t("charitableGallery.title") || "Photos & Videos of Charitable Activities"}
-          </h2>
-          <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed">
-            {t("charitableGallery.subtitle") ||
-              "Explore glimpses of our compassionate seva in action across healthcare, senior citizen care, inclusive education, animal welfare, and community nourishment."}
-          </p>
-        </div>
+  // Keyboard support for the lightbox.
+  useEffect(() => {
+    if (!selectedMedia) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowRight") nextImage(e);
+      if (e.key === "ArrowLeft") prevImage(e);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+  return (
+    <section className="section bg-white">
+      <div className="container-site">
+        {/* Filter tabs: one scrollable row on phones */}
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" role="tablist">
           {tabs.map((tab) => (
             <button
               key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
-                activeTab === tab.id
-                  ? "bg-[#8D2032] text-white shadow-md scale-105"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
+              className={`h-10 shrink-0 rounded-full px-4 text-sm font-bold whitespace-nowrap transition-colors ${activeTab === tab.id ? "bg-ink text-white" : "bg-canvas text-body hover:bg-line"}`}
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        {/* Media Grid: Photos */}
         {activeTab !== "videos" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredMedia.map((item, idx) => (
-              <div
+              <button
                 key={item.id}
+                type="button"
                 onClick={() => openModal(item, idx)}
-                className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 cursor-pointer flex flex-col"
+                className="card card-hover group flex flex-col overflow-hidden text-left"
               >
-                <div className="relative h-56 sm:h-60 overflow-hidden bg-gray-100">
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <span className="bg-white/90 text-[#8D2032] rounded-full p-3 shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                      <Eye size={20} />
-                    </span>
-                  </div>
-                  <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-sm text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
-                    {item.facility}
-                  </div>
-                </div>
-
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-sm font-bold text-gray-900 group-hover:text-[#8D2032] transition-colors mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">
-                      {item.caption}
-                    </p>
-                  </div>
-                </div>
-              </div>
+                <span className="relative block aspect-[4/3] w-full overflow-hidden bg-line">
+                  <img src={item.src} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-ink">{item.facility}</span>
+                  <span className="absolute right-3 bottom-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
+                    <Eye size={16} />
+                  </span>
+                </span>
+                <span className="block p-4">
+                  <span className="block text-[15px] font-bold text-ink">{item.title}</span>
+                  <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted">{item.caption}</span>
+                </span>
+              </button>
             ))}
           </div>
         )}
 
-        {/* Video Showcase Section */}
         {(activeTab === "videos" || activeTab === "all") && (
-          <div className={`${activeTab === "all" ? "mt-16 pt-12 border-t border-gray-100" : ""}`}>
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              <div className="inline-flex items-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider mb-2">
-                <Video size={16} />
-                Video Documentation
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#8D2032]">
-                {t("charitableGallery.videoHeading") || "Charitable & Humanitarian Work in Action"}
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-600 mt-2">
-                {t("charitableGallery.videoSub") ||
-                  "Watch how Shri Ambika Niketan Trust serves the community with dignity, care, and compassion."}
+          <div className={activeTab === "all" ? "mt-16 border-t border-line pt-14" : "mt-10"}>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="eyebrow mb-3 justify-center">
+                <Video size={16} aria-hidden="true" /> {t("charitableGallery.tabVideos")}
               </p>
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t("charitableGallery.videoHeading")}</h2>
+              <p className="mt-2 text-muted">{t("charitableGallery.videoSub")}</p>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <div className="mx-auto mt-8 grid max-w-5xl gap-6 md:grid-cols-2">
               {videos.map((vid) => (
-                <div
-                  key={vid.id}
-                  className="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col"
-                >
-                  <div className="relative w-full pb-[56.25%] bg-black">
-                    <iframe
-                      className="absolute inset-0 w-full h-full"
-                      src={`https://www.youtube.com/embed/${vid.youtubeId}`}
-                      title={vid.title}
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
+                <article key={vid.id} className="card overflow-hidden">
+                  <iframe
+                    className="aspect-video w-full bg-ink"
+                    src={`https://www.youtube-nocookie.com/embed/${vid.youtubeId}`}
+                    title={vid.title}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
                   <div className="p-5">
-                    <span className="text-[11px] font-bold text-[#8D2032] bg-[#8D2032]/10 px-2.5 py-0.5 rounded-full">
-                      {vid.facility}
-                    </span>
-                    <h4 className="text-base font-bold text-gray-900 mt-2 mb-1">
-                      {vid.title}
-                    </h4>
-                    <p className="text-xs text-gray-600 leading-relaxed">
-                      {vid.caption}
-                    </p>
+                    <span className="chip">{vid.facility}</span>
+                    <h3 className="mt-2 text-base font-bold">{vid.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{vid.caption}</p>
                   </div>
-                </div>
+                </article>
               ))}
-
-              {/* YouTube Channel link card */}
-              <div className="bg-gradient-to-br from-[#8D2032] to-[#691825] text-white rounded-3xl p-8 flex flex-col justify-between shadow-lg">
+              <div className="flex flex-col justify-between rounded-[20px] bg-ink p-8 text-white">
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
-                    <Video size={24} className="text-yellow-300" />
-                  </div>
-                  <h4 className="text-xl font-bold mb-3">
-                    Watch More on Our Official YouTube Channel
-                  </h4>
-                  <p className="text-white/85 text-xs sm:text-sm leading-relaxed mb-6">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-leaf">
+                    <Video size={24} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-6 text-xl font-extrabold !text-white">Watch More on Our Official YouTube Channel</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/70">
                     Subscribe and view regular broadcasts, medical camp summaries, and humanitarian welfare updates directly on our YouTube channel.
                   </p>
                 </div>
-                <a
-                  href="https://www.youtube.com/@ambikaniketansurat"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-2xl transition shadow-md text-xs sm:text-sm"
-                >
-                  Visit Official Channel (@ambikaniketansurat)
+                <a href="https://www.youtube.com/@ambikaniketansurat" target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6">
+                  @ambikaniketansurat
                 </a>
               </div>
             </div>
           </div>
         )}
-
       </div>
 
-      {/* Lightbox / Modal */}
+      {/* Lightbox */}
       {selectedMedia && (
-        <div
-          onClick={closeModal}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
-        >
+        <div onClick={closeModal} className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/90 p-4">
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedMedia.title}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full bg-stone-900 rounded-3xl overflow-hidden shadow-2xl border border-white/20"
+            className="relative w-full max-w-4xl overflow-hidden rounded-[24px] bg-ink-2 ring-1 ring-white/10"
           >
-            {/* Close Button */}
-            <button
-              onClick={closeModal}
-              className="absolute top-4 right-4 z-20 bg-black/60 hover:bg-black/80 text-white p-2.5 rounded-full transition-colors"
-              aria-label="Close"
-            >
+            <button type="button" onClick={closeModal} autoFocus aria-label="Close" className="absolute top-3 right-3 z-20 grid h-10 w-10 place-items-center rounded-full bg-white text-ink">
               <X size={20} />
             </button>
-
-            {/* Left / Right Nav */}
-            <button
-              onClick={prevImage}
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 hover:bg-black/90 text-white p-3 rounded-full transition-colors"
-              aria-label="Previous image"
-            >
-              <ChevronLeft size={24} />
-            </button>
-            <button
-              onClick={nextImage}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 hover:bg-black/90 text-white p-3 rounded-full transition-colors"
-              aria-label="Next image"
-            >
-              <ChevronRight size={24} />
-            </button>
-
-            {/* Image display */}
-            <div className="max-h-[70vh] flex items-center justify-center bg-black/40">
-              <img
-                src={selectedMedia.src}
-                alt={selectedMedia.title}
-                className="max-h-[70vh] w-auto max-w-full object-contain mx-auto"
-              />
+            <div className="relative flex max-h-[70vh] items-center justify-center bg-black">
+              <img src={selectedMedia.src} alt={selectedMedia.title} className="mx-auto max-h-[70vh] w-auto max-w-full object-contain" />
+              <button type="button" onClick={prevImage} aria-label="Previous image" className="absolute top-1/2 left-3 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink">
+                <ChevronLeft size={22} />
+              </button>
+              <button type="button" onClick={nextImage} aria-label="Next image" className="absolute top-1/2 right-3 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink">
+                <ChevronRight size={22} />
+              </button>
             </div>
-
-            {/* Caption & Details */}
-            <div className="p-6 bg-stone-900 text-white border-t border-white/10">
-              <div className="flex items-center justify-between gap-4 mb-1">
-                <span className="text-xs font-bold text-yellow-300 uppercase tracking-wider">
-                  {selectedMedia.facility}
-                </span>
-                <span className="text-xs text-stone-400">
-                  {selectedIndex + 1} of {filteredMedia.length}
+            <div className="p-6 text-white">
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-xs font-bold tracking-wider text-brand uppercase">{selectedMedia.facility}</span>
+                <span className="text-xs text-white/50">
+                  {selectedIndex + 1} / {filteredMedia.length}
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-white mb-2">
-                {selectedMedia.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-                {selectedMedia.caption}
-              </p>
+              <h3 className="mt-1 text-lg font-bold !text-white">{selectedMedia.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-white/70">{selectedMedia.caption}</p>
             </div>
           </div>
         </div>

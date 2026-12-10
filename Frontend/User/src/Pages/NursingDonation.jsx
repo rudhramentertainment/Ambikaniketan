@@ -1,18 +1,18 @@
-import React from 'react'
-import Header from '../Components/Header'
-import Footer from '../Components/Footer'
-import NursingDonationSection from '../Components/NursingDonationSection'
-import NursingDetails from '../Components/NursingDetails'
+import React from "react";
+import Header from "../Components/Header";
+import NursingDonationSection from "../Components/NursingDonationSection";
+import NursingDetails from "../Components/NursingDetails";
+import Footer from "../Components/Footer";
 
-const NursingDonation = () => {
-  return (
-   <>
-    <Header/>   
-        <NursingDonationSection/>
-        <NursingDetails/>
-    <Footer/>
-   </>
-  )
-}
+const NursingDonation = () => (
+  <>
+    <Header />
+    <main>
+      <NursingDonationSection />
+      <NursingDetails />
+    </main>
+    <Footer />
+  </>
+);
 
-export default NursingDonation
+export default NursingDonation;

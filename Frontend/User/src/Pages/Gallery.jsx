@@ -1,25 +1,26 @@
-import React, { useEffect } from 'react'
-import Header from '../Components/Header'
-import CharitableMediaGallery from '../Components/CharitableMediaGallery'
-import GalleryCarousal from '../Components/GalleryCarousal'
-import Seva from '../Components/Seva'
-import HelpUs from '../Components/HelpUs'
-import Footer from '../Components/Footer'
+import React from "react";
+import { useTranslation } from "react-i18next";
+import Header from "../Components/Header";
+import PageHero from "../Components/ui/PageHero";
+import CharitableMediaGallery from "../Components/CharitableMediaGallery";
+import GalleryCarousal from "../Components/GalleryCarousal";
+import HelpUs from "../Components/HelpUs";
+import Footer from "../Components/Footer";
 
 const Gallery = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
+  const { t } = useTranslation();
   return (
     <>
-        <Header/>
-        <CharitableMediaGallery/>
-        <GalleryCarousal/>
-        <HelpUs/>
-        <Footer/>
+      <Header />
+      <main>
+        <PageHero image="/photos/mandir/mandir-03-1280.webp" eyebrow={t("charitableGallery.badge")} title={t("charitableGallery.title")} subtitle={t("charitableGallery.subtitle")} />
+        <CharitableMediaGallery />
+        <GalleryCarousal />
+        <HelpUs />
+      </main>
+      <Footer />
     </>
-  )
-}
+  );
+};
 
-export default Gallery
+export default Gallery;

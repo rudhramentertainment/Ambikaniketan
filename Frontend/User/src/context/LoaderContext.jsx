@@ -19,16 +19,11 @@ export const LoaderProvider = ({ children }) => {
 
       {/* 🔥 Loader overlay with your GIF */}
       {loading && (
-        <div className="fixed inset-0 flex flex-col items-center justify-center bg-black/60 z-[9999]">
-          {/* Replace the path below with your actual gif filename */}
-          <img
-            src="/loader.gif"
-            alt="Loading..."
-            className="w-24 h-24 object-contain animate-pulse"
-          />
-          <p className="text-yellow-300 mt-4 text-lg font-semibold">
-            Loading, please wait...
-          </p>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-ink/60" role="status" aria-live="polite">
+          <div className="flex flex-col items-center rounded-[20px] bg-white px-8 py-6 shadow-2xl">
+            <img src="/loader.gif" alt="" className="h-16 w-16 object-contain" />
+            <p className="mt-3 text-sm font-semibold text-ink">Loading, please wait...</p>
+          </div>
         </div>
       )}
     </LoaderContext.Provider>

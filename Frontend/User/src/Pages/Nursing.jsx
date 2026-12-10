@@ -1,25 +1,23 @@
-import React from 'react'
-import Header from '../Components/Header'
-import Footer from '../Components/Footer'
-import NursingSection from '../Components/NursingSection'
-import AboutNursing from '../Components/AboutNursing'
-import NursingGallery from '../Components/NursingGallery'
-import DonateSection from '../Components/DonateSection'
-import LiveDonation from '../Components/LiveDonation'
+import React from "react";
+import Header from "../Components/Header";
+import NursingSection from "../Components/NursingSection";
+import AboutNursing from "../Components/AboutNursing";
+import NursingGallery from "../Components/NursingGallery";
+import Footer from "../Components/Footer";
+import SevaPhotos from "../Components/ui/SevaPhotos";
+import { GALLERY } from "../config/photos";
 
-const Nursing = () => {
-    return (
-        <>
-            <Header />
-            <LiveDonation route="/nursinghospitaldonation" />
+const Nursing = () => (
+  <>
+    <Header />
+    <main>
+      <NursingSection />
+      <AboutNursing />
+      <SevaPhotos photos={GALLERY.nursing} />
+      <NursingGallery />
+    </main>
+    <Footer />
+  </>
+);
 
-                <NursingSection/>
-                <AboutNursing/>
-                <NursingGallery/>
-                <DonateSection/>
-            <Footer />
-        </>
-    )
-}
-
-export default Nursing
+export default Nursing;

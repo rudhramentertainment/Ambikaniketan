@@ -1,164 +1,197 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Info, Heart, Calendar, Map } from "lucide-react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, EffectFade } from "swiper/modules";
-import tributeImg from "../assets/image.png";
+import { motion } from "motion/react";
+import { ArrowRight, Check } from "lucide-react";
+import { EASE } from "./ui/Reveal";
 
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/effect-fade";
+// Home hero: temple-arch frame (scalloped top, swinging bells, rotating mandalas), copy left, Maa Ambika photo right.
+// Name kept from the old video carousel so Home's imports stay put.
 
-const VideoCarousel = ({ scrollToEvents, scrollToVisitorsGuide }) => {
-  const navigate = useNavigate();
+const N = 9; // scallops across the arch
+const W = 1000;
+const H = 150;
+// Cusps rise toward the centre so the scallops read as one arch.
+const cusps = Array.from({ length: N + 1 }, (_, k) => {
+  const x = (k * W) / N;
+  return { x, y: 46 + 84 * (1 - Math.sin((Math.PI * x) / W)) };
+});
+const BUMP = 52;
+const archPath = (dy = 0) =>
+  `M0 ${H} L0 ${cusps[0].y + dy} ` +
+  cusps
+    .slice(0, -1)
+    .map((a, k) => {
+      const b = cusps[k + 1];
+      const w = b.x - a.x;
+      return `C ${a.x + w * 0.04} ${a.y - BUMP + dy}, ${b.x - w * 0.04} ${b.y - BUMP + dy}, ${b.x} ${b.y + dy}`;
+    })
+    .join(" ") +
+  ` L${W} ${H} Z`;
+
+const ARCH_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${archPath(0)}"/></svg>`;
+const MASK = `url("data:image/svg+xml,${encodeURIComponent(ARCH_SVG)}"), linear-gradient(#000, #000)`;
+// arch shape for the top --arch-h px, solid below (6px overlap avoids an anti-aliased seam line)
+const ARCH_MASK = {
+  WebkitMaskImage: MASK,
+  maskImage: MASK,
+  WebkitMaskSize: "100% var(--arch-h), 100% calc(100% - var(--arch-h) + 6px)",
+  maskSize: "100% var(--arch-h), 100% calc(100% - var(--arch-h) + 6px)",
+  WebkitMaskPosition: "top, bottom",
+  maskPosition: "top, bottom",
+  WebkitMaskRepeat: "no-repeat",
+  maskRepeat: "no-repeat",
+};
+
+const Bell = () => (
+  <svg viewBox="0 0 24 30" className="h-7 w-6 md:h-9 md:w-7" aria-hidden="true">
+    <defs>
+      <linearGradient id="bell-brass" x1="0" x2="1">
+        <stop offset="0" stopColor="#B07A1F" />
+        <stop offset="0.45" stopColor="#F2C14E" />
+        <stop offset="1" stopColor="#A86E16" />
+      </linearGradient>
+    </defs>
+    <circle cx="12" cy="3" r="2.4" fill="none" stroke="#B07A1F" strokeWidth="1.4" />
+    <path d="M12 5.5c-4.6 0-6.6 4.4-6.9 9.8-.2 3.4-1.4 6.1-3.1 7.7h20c-1.7-1.6-2.9-4.3-3.1-7.7-.3-5.4-2.3-9.8-6.9-9.8z" fill="url(#bell-brass)" />
+    <rect x="1.5" y="22.6" width="21" height="2.6" rx="1.3" fill="#9A6414" />
+    <circle cx="12" cy="27.4" r="2" fill="#9A6414" />
+  </svg>
+);
+
+// Faint line mandala: petals + rings, rotated very slowly.
+const Mandala = ({ className }) => (
+  <motion.svg
+    viewBox="-100 -100 200 200"
+    className={`pointer-events-none absolute text-brand/[0.09] ${className}`}
+    animate={{ rotate: 360 }}
+    transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
+    aria-hidden="true"
+  >
+    <g fill="none" stroke="currentColor" strokeWidth="0.6">
+      {[96, 78, 40, 22].map((r) => (
+        <circle key={r} r={r} />
+      ))}
+      {Array.from({ length: 16 }, (_, k) => (
+        <ellipse key={`p${k}`} rx="12" ry="34" cy="-58" transform={`rotate(${k * 22.5})`} />
+      ))}
+      {Array.from({ length: 12 }, (_, k) => (
+        <circle key={`d${k}`} r="5" cy="-88" transform={`rotate(${k * 30 + 15})`} />
+      ))}
+    </g>
+  </motion.svg>
+);
+
+const Lotus = () => (
+  <svg viewBox="0 0 40 28" className="h-7 w-10" aria-hidden="true">
+    <g fill="none" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round">
+      <path d="M20 26C14 20 14 9 20 2c6 7 6 18 0 24z" />
+      <path d="M20 26c-6-2-12-8-13-16 6 1 11 7 13 16z" />
+      <path d="M20 26c6-2 12-8 13-16-6 1-11 7-13 16z" />
+    </g>
+  </svg>
+);
+
+const VideoCarousel = () => {
   const { t } = useTranslation();
-
-  const heroImages = [
-    "/ambemaa.jpg",
-    "/droneshotbg.jpg",
-    "/Mandir/mandir20.jpg",
-  ];
-
-  const buttons = [
-    {
-      label: t("videoCarousel.aboutUs") || "About Us",
-      path: "/about",
-      icon: <Info size={22} />,
-    },
-    {
-      label: t("videoCarousel.donate") || "Donate",
-      path: "/donation",
-      icon: <Heart size={22} />,
-    },
-    {
-      label: t("videoCarousel.events") || "Events",
-      path: "/events",
-      isScroll: true,
-      scrollAction: scrollToEvents,
-      icon: <Calendar size={22} />,
-    },
-    {
-      label: t("videoCarousel.visitorsGuide") || "Visitor's Guide",
-      path: "/visitors-guide",
-      isScroll: true,
-      scrollAction: scrollToVisitorsGuide,
-      icon: <Map size={22} />,
-    },
-  ];
+  const item = (k) => ({
+    initial: { opacity: 0, y: 22 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.8, ease: EASE, delay: 0.1 + k * 0.1 },
+  });
+  const checks = [t("ui.hero.check1"), t("ui.hero.check2")];
 
   return (
-    <section className="w-full">
-      {/* ✅ HERO SLIDER SECTION */}
-      <div
-        className="
-          relative w-full overflow-hidden
-          h-[350px] sm:h-[450px] md:h-[600px]
-          lg:h-screen
-        "
-      >
-        <Swiper
-          modules={[Autoplay, Pagination, EffectFade]}
-          effect="fade"
-          loop={true}
-          autoplay={{ delay: 4000, disableOnInteraction: false }}
-          pagination={{ clickable: true }}
-          className="w-full h-full hero-swiper"
-        >
-          {heroImages.map((src, idx) => (
-            <SwiperSlide key={idx}>
-              <div className="relative w-full h-full">
-                <img
-                  src={src}
-                  alt={`Hero Banner ${idx + 1}`}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-black/20" />
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
+    <section className="bg-canvas px-2 pt-2 sm:px-3 sm:pt-3" aria-labelledby="hero-title">
+      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#6d1725] via-maroon to-brand px-3 pb-3 sm:px-6 sm:pb-6 lg:px-10 lg:pb-8">
+        {/* decorative rosettes on the frame */}
+        <span className="absolute top-[86px] left-[3%] hidden h-6 w-6 rounded-full border border-white/40 md:block" aria-hidden="true" />
+        <span className="absolute top-[86px] right-[3%] hidden h-6 w-6 rounded-full border border-white/40 md:block" aria-hidden="true" />
 
-      <style>{`
-        .hero-swiper .swiper-pagination-bullet {
-          background: white;
-          opacity: 0.7;
-          width: 8px;
-          height: 8px;
-          transition: all 0.3s ease;
-        }
-        .hero-swiper .swiper-pagination-bullet-active {
-          opacity: 1;
-          width: 24px;
-          border-radius: 4px;
-          background: #ea580c;
-        }
-        @media (max-width: 640px) {
-          .hero-swiper .swiper-pagination-bullet {
-            width: 6px;
-            height: 6px;
-          }
-          .hero-swiper .swiper-pagination-bullet-active {
-            width: 16px;
-          }
-        }
-      `}</style>
+        {/* One white shape: its scalloped top is cut with a mask, so the mandalas run right up to the arch. */}
+        <div className="relative [--arch-h:110px] sm:[--arch-h:130px] md:[--arch-h:150px]">
+          {/* faint outline just above the white edge */}
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-[var(--arch-h)] w-full" aria-hidden="true">
+            <path d={archPath(-9)} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+          </svg>
 
-      {/* ✅ TRIBUTE IMAGE SECTION (Between Slider and 4 Navigations) */}
-      <div className="w-full bg-white pt-8 sm:pt-12 px-4 flex justify-center">
-        <div className="w-full max-w-[340px] sm:max-w-[460px] md:max-w-[540px] mx-auto">
-          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl border border-[#8D2032]/15 bg-white transition-all duration-300 hover:shadow-3xl">
-            <img
-              src={tributeImg}
-              alt="Bhavbhini Shraddhanjali - Shri Mahendrabhai Katargamwala"
-              className="w-full h-auto object-contain block"
-              loading="eager"
-            />
-          </div>
-        </div>
-      </div>
+          <div className="relative overflow-hidden rounded-b-[22px] bg-white" style={ARCH_MASK}>
+            <Mandala className="-right-40 -bottom-48 h-[680px] w-[680px] lg:top-[40px] lg:right-[-120px] lg:bottom-auto lg:h-[760px] lg:w-[760px]" />
+            <Mandala className="-bottom-56 -left-48 hidden h-[520px] w-[520px] lg:block" />
 
-      {/* ✅ 4 BUTTONS SECTION (Below Hero Slider) */}
-      <div className="w-full bg-white py-8 sm:py-12">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-2 gap-3 sm:gap-6">
-              {buttons.map((btn, index) => (
-                <button
-                  key={index}
-                  onClick={() => {
-                    if (btn.isScroll && btn.scrollAction) {
-                      btn.scrollAction();
-                    } else {
-                      navigate(btn.path);
-                    }
-                  }}
-                  className="
-                    flex items-center justify-start gap-3 sm:gap-4
-                    w-full h-[60px] sm:h-[70px]
-                    bg-[#f97316] hover:bg-[#ea580c]
-                    text-white px-5 sm:px-8
-                    rounded-2xl sm:rounded-[24px]
-                    text-xs sm:text-base md:text-lg
-                    font-black uppercase tracking-tight
-                    transition-all duration-300
-                    shadow-[0_8px_20px_rgba(249,115,22,0.15)] hover:shadow-[0_15px_30px_rgba(249,115,22,0.25)]
-                    border border-orange-400/20
-                    active:scale-[0.97]
-                    group cursor-pointer
-                  "
-                >
-                  <div className="shrink-0 p-1.5 sm:p-2 rounded-full bg-white/20 group-hover:bg-white/30 text-white transition-colors duration-300">
-                    {React.cloneElement(btn.icon, {
-                      size: 18,
-                      className: "sm:w-[22px] sm:h-[22px]",
-                    })}
-                  </div>
-                  <span className="truncate">{btn.label}</span>
-                </button>
-              ))}
+            <div className="relative grid items-center gap-10 px-5 pt-[calc(var(--arch-h)+0.5rem)] pb-10 sm:px-10 md:pb-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:px-14 lg:pb-16 xl:px-20">
+            <div>
+              <motion.p {...item(0)} className="text-lg font-bold text-brand-dark md:text-xl">|| સૌનું કરો કલ્યાણ ||</motion.p>
+              <motion.h1 {...item(1)} id="hero-title" className="mt-4 text-[2.2rem] leading-[1.08] font-extrabold tracking-tight sm:text-5xl xl:text-[3.6rem]">
+                <span className="block text-ink">{t("ui.hero.line1")}</span>
+                <span className="block text-brand">{t("ui.hero.line2")}</span>
+              </motion.h1>
+              <motion.p {...item(2)} className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+                {t("ui.heroText")}
+              </motion.p>
+              <motion.div {...item(3)} className="mt-8 flex flex-wrap gap-3">
+                <Link to="/donation" className="btn h-14 rounded-xl bg-brand px-8 text-base text-white shadow-[0_10px_24px_rgb(240_68_82/0.35)] hover:bg-brand-dark">
+                  {t("ui.donateNow")}
+                </Link>
+                <a href="#seva" className="btn btn-outline h-14 rounded-xl px-8 text-base">
+                  {t("ui.exploreSeva")} <ArrowRight size={18} aria-hidden="true" />
+                </a>
+              </motion.div>
+              <motion.ul {...item(4)} className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-body">
+                {checks.map((c) => (
+                  <li key={c} className="flex items-center gap-2">
+                    <Check size={18} className="shrink-0 text-brand" aria-hidden="true" /> {c}
+                  </li>
+                ))}
+              </motion.ul>
             </div>
+
+            {/* temple-arch photo with floating badge */}
+            <motion.div
+              className="relative mx-auto w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[430px]"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
+            >
+              <div className="absolute -inset-3 rounded-t-full rounded-b-[24px] border border-maroon/25 sm:-inset-4" aria-hidden="true" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[20px] bg-ink">
+                <img
+                  src="/photos/hero/maa-ambika-1080.webp"
+                  srcSet="/photos/hero/maa-ambika-1080.webp 1080w, /photos/hero/maa-ambika-1920.webp 1920w"
+                  sizes="(min-width: 1024px) 430px, 90vw"
+                  alt="Maa Ambika at Shri Ambika Niketan Temple"
+                  className="h-full w-full object-cover object-[50%_30%]"
+                />
+              </div>
+              <motion.div
+                className="absolute -bottom-5 -left-4 rounded-2xl bg-white px-5 py-3 text-center shadow-[var(--shadow-lift)] sm:-left-8"
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <p className="text-3xl font-extrabold text-ink">1969</p>
+                <p className="text-xs font-medium text-muted">{t("ui.hero.statLabel")}</p>
+              </motion.div>
+            </motion.div>
+            </div>
+          </div>
+
+          {/* top layer, above the white shape: lotus + bells (all the same size and string length) */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[var(--arch-h)]" aria-hidden="true">
+            <div className="absolute -top-0.5 left-1/2 -translate-x-1/2 md:top-0">
+              <Lotus />
+            </div>
+            {cusps.slice(1, -1).map((c, k) => (
+              <motion.div
+                key={c.x}
+                className={`absolute flex -translate-x-1/2 flex-col items-center ${k % 2 ? "hidden md:flex" : ""}`}
+                style={{ left: `${(c.x / W) * 100}%`, top: `${(c.y / H) * 100}%`, transformOrigin: "50% 0%" }}
+                animate={{ rotate: [-7, 7, -7] }}
+                transition={{ duration: 2.6 + (k % 3) * 0.4, repeat: Infinity, ease: "easeInOut", delay: k * 0.25 }}
+              >
+                <span className="h-6 w-px bg-[#B07A1F] md:h-9" />
+                <Bell />
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

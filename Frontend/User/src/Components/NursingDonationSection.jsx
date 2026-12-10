@@ -1,19 +1,19 @@
-import React from 'react'
+import React from "react";
+import { useTranslation } from "react-i18next";
+import PageHero from "./ui/PageHero";
+import { PHOTOS } from "../config/photos";
 
 const NursingDonationSection = () => {
+  const { t } = useTranslation();
   return (
-  <section
-     className="relative w-full h-screen flex items-center justify-center text-white overflow-hidden"
-     style={{
-       backgroundImage: "url('/Nursing/nursing14.jpg')",
-       backgroundSize: "cover",  
-       backgroundRepeat: "no-repeat",
-       backgroundPosition: "center",
-     }}
-   >
+    <PageHero
+      image={PHOTOS.nursing[0].src}
+      eyebrow={t("ui.donateEyebrow")}
+      title={t("nursingSection.title")}
+      subtitle={t("charitableSection.cards.nursingDesc")}
+      crumbs={[{ label: t("header.seva"), to: "/nursinghospital" }]}
+    />
+  );
+};
 
-       </section>
-  )
-}
-
-export default NursingDonationSection
+export default NursingDonationSection;

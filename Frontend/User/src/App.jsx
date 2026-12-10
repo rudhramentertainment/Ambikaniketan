@@ -1,8 +1,8 @@
 import React from 'react';
-import Header from './Components/Header';
 import Home from './Pages/Home';
 import { Toaster } from "react-hot-toast";
-import { BrowserRouter, Routes, Route, Router } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { MotionConfig } from "motion/react";
 import LanguageSelectorModal from './Components/LanguageSelectorModal';
 import Aboutus from './Pages/AboutUs';
 import Gallery from './Pages/Gallery';
@@ -14,7 +14,6 @@ import SchoolDonation from './Pages/SchoolDonation';
 import EyeHospital from './Pages/EyeHospital';
 import Physio from './Pages/Physio';
 import Nursing from './Pages/Nursing';
-import NursingDonationSection from './Components/NursingDonationSection';
 import NursingDonation from './Pages/NursingDonation';
 import ContactUs from './Pages/ContactUs';
 import Live from './Pages/Live';
@@ -32,6 +31,7 @@ import DonationFailed from './Pages/DonationFailed';
 function App() {
   return (
     <>
+      <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToTop />
         <LanguageSelectorModal />
@@ -67,46 +67,22 @@ function App() {
         </Routes>
         <Toaster
           position="top-center"
-          reverseOrder={false}
           toastOptions={{
-            // Default styles
             style: {
-              background: "#fff8f2",
-              color: "#8D2032",     // deep maroon text
+              background: "#191919",
+              color: "#fff",
               fontSize: "15px",
-              fontWeight: "500",
-              border: "1px solid #f97316", // orange border
+              fontWeight: "600",
               padding: "12px 16px",
-              borderRadius: "12px",
-              boxShadow: "0 6px 18px rgba(0,0,0,0.15)",
+              borderRadius: "14px",
+              boxShadow: "0 12px 32px rgba(0,0,0,0.18)",
             },
-            // Success style
-            success: {
-              style: {
-                background: "#f0fdf4", // light green
-                color: "#166534",      // dark green text
-                border: "1px solid #22c55e",
-              },
-              iconTheme: {
-                primary: "#22c55e",
-                secondary: "#f0fdf4",
-              },
-            },
-            // Error style
-            error: {
-              style: {
-                background: "#fef2f2", // light red background
-                color: "#991b1b",      // dark red
-                border: "1px solid #ef4444",
-              },
-              iconTheme: {
-                primary: "#ef4444",
-                secondary: "#fef2f2",
-              },
-            },
+            success: { iconTheme: { primary: "#F04452", secondary: "#191919" } },
+            error: { iconTheme: { primary: "#F04452", secondary: "#fff" } },
           }}
         />
       </BrowserRouter>
+      </MotionConfig>
 
 
     </>

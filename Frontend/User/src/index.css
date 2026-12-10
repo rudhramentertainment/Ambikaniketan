@@ -1,80 +1,187 @@
 @import "tailwindcss";
 
-/* Make slick dots visible on videos */
-.slick-dots {
-  bottom: 20px;
-}
-.slick-dots li button:before {
-  font-size: 12px;
-  color: white !important;
-}
-.slick-dots li.slick-active button:before {
-  color: #8D2032 !important;
+/* ── Design tokens ─────────────────────────────────────────────── */
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #F04452;        /* coral: actions only */
+  --color-brand-dark: #C9283A;   /* coral text on white (AA) and hover */
+  --color-ink: #191919;          /* headings, dark sections */
+  --color-ink-2: #232323;
+  --color-canvas: #F7F7F7;       /* page background */
+  --color-blush: #FDE8E9;        /* light accent */
+  --color-body: #333333;
+  --color-muted: #777777;
+  --color-line: #E7E7E7;
+  --color-maroon: #8D2032;       /* devotional accent: labels/text on light backgrounds */
+  --color-cream: #FBF6EC;
+
+  --radius-card: 20px;
+  --shadow-card: 0 1px 2px rgb(25 25 25 / 0.04), 0 8px 24px rgb(25 25 25 / 0.06);
+  --shadow-lift: 0 2px 6px rgb(25 25 25 / 0.05), 0 20px 44px rgb(25 25 25 / 0.12);
 }
 
-/* Add this to your main CSS file (index.css or global.css) */
+/* ── Base ──────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px; /* sticky header */
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas text-body font-sans antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+  /* Tailwind v4 preflight resets buttons to the default cursor; restore the pointer site-wide. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-ink);
+  }
+}
+
+/* ── Components ────────────────────────────────────────────────── */
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-dark;
+  }
+  .h-display {
+    @apply text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl;
+  }
+  .h-section {
+    @apply text-3xl font-extrabold leading-tight tracking-tight text-ink md:text-4xl;
+  }
+  .lead {
+    @apply text-base leading-relaxed text-muted md:text-lg;
+  }
+  .prose-seva {
+    @apply space-y-4 text-[15px] leading-[1.75] text-body md:text-base;
+  }
+  .prose-seva strong {
+    @apply font-semibold text-ink;
+  }
+
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold whitespace-nowrap transition-colors duration-200 select-none disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-sm {
+    @apply h-10 px-4 text-sm;
+  }
+  .btn-lg {
+    @apply h-14 px-8 text-base;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-black;
+  }
+  .btn-outline {
+    @apply border border-ink/15 bg-white text-ink hover:border-ink;
+  }
+  .btn-light {
+    @apply bg-white text-ink hover:bg-blush;
+  }
+  .btn-ghost-light {
+    @apply border border-white/35 text-white hover:bg-white/10;
+  }
+
+  .card {
+    @apply rounded-[20px] border border-black/[0.05] bg-white shadow-[var(--shadow-card)];
+  }
+  .card-hover {
+    @apply transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-blush px-3 py-1 text-xs font-bold text-brand-dark;
+  }
+  .chip-maroon {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-blush px-3 py-1 text-xs font-bold text-maroon;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .field {
+    @apply h-12 w-full rounded-xl border border-line bg-white px-4 text-[15px] text-ink transition-colors outline-none placeholder:text-[#9a9a9a] focus:border-ink focus:ring-4 focus:ring-brand/15;
+  }
+  textarea.field {
+    @apply h-auto py-3;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-brand bg-blush/40;
+  }
+  .field-error {
+    @apply mt-1.5 text-xs font-semibold text-brand-dark;
+  }
+}
+
+/* ── Third-party widgets ───────────────────────────────────────── */
+.slick-dots { bottom: 20px; }
+.slick-dots li button:before { font-size: 12px; color: white !important; }
+.slick-dots li.slick-active button:before { color: var(--color-brand) !important; }
+
 .custom-swiper-pagination .swiper-pagination-bullet {
-  background-color: #8D2032 !important; /* your brand color */
-  width: 10px;
-  height: 10px;
-  opacity: 0.5;
+  background-color: var(--color-ink) !important;
+  width: 8px;
+  height: 8px;
+  opacity: 0.25;
   transition: all 0.3s ease;
 }
-
 .custom-swiper-pagination .swiper-pagination-bullet-active {
   opacity: 1;
-  transform: scale(1.2);
+  width: 24px;
+  border-radius: 4px;
+  background-color: var(--color-brand) !important;
 }
-
 
 @keyframes blink {
   0%, 50%, 100% { opacity: 1; }
   25%, 75% { opacity: 0; }
 }
+.blink { animation: blink 1.2s infinite; }
 
-.blink {
-  animation: blink 1.2s infinite;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-
-
-/* Add this anywhere in your main CSS file */
-.header-bg {
-  background-image: url('/bgheader.png');
-  background-size: cover;
-  background-position: center;
-}
-
-/* Change background for small screens */
-@media (max-width: 768px) {
-  .header-bg {
-    background-image: url('/navbackmobile.png');
-  }
-  #tagline{
-    font-size: small;
-  }
-}
-
-@media (max-width: 768px) {
-  .timeline div.mb-12 {
-    margin-bottom: 2rem !important;
-  }
-}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 @keyframes growLine {
   from { height: 0; }
   to { height: var(--final-height); }
 }
+.timeline-line { animation: growLine 1.5s ease-out forwards; }
 
-.timeline-line {
-  animation: growLine 1.5s ease-out forwards;
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
+.animate-fade-up { animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-
+/* Respect users who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

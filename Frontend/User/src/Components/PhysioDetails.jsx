@@ -271,7 +271,7 @@ const PhysioDetails = () => {
         </div>
 
         {/* Donation Form */}
-        <div className="bg-[#f9f0dc] p-6 sm:p-8 rounded-md shadow-lg max-w-3xl mx-auto text-left mb-4">
+        <div className="bg-canvas p-6 sm:p-8 rounded-md shadow-lg max-w-3xl mx-auto text-left mb-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             <input
               type="number"
@@ -394,7 +394,7 @@ const PhysioDetails = () => {
               onClick={handleDonate2}
               className={`px-8 py-3 rounded-md shadow transition ${isDonateDisabled()
                   ? "bg-gray-400 text-gray-700 cursor-not-allowed"
-                  : "bg-[#5A2D34] text-white"
+                  : "bg-ink text-white"
                 }`}
             >
               {t("donationForm.donateNow")}

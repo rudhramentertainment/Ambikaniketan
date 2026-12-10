@@ -1,194 +1,127 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaYoutube,
-  FaHeart,
-} from "react-icons/fa";
 import { useTranslation } from "react-i18next";
+import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
 import { TRUST_INFO } from "../config/trustInfo";
+import { SOCIALS } from "./Header";
+import SubscribeCard from "./ui/SubscribeCard";
+
+const FootLink = ({ to, children }) => (
+  <li>
+    <Link to={to} className="inline-block py-1 text-[15px] text-white/65 transition-colors hover:text-white">{children}</Link>
+  </li>
+);
 
 const Footer = () => {
   const { t } = useTranslation();
+  const tel = (p) => `tel:${p.replace(/\s/g, "")}`;
+
   return (
-    <footer className="relative overflow-hidden text-white">
-      {/* Background Image with Overlay - Responsive */}
-      {/* Mobile Background */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat md:hidden"
-        style={{
-          backgroundImage: `url('/temple.png')`,
-        }}
-      ></div>
-
-      {/* Desktop Background */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat hidden md:block"
-        style={{
-          backgroundImage: `url('/bgtemple.png')`,
-        }}
-      ></div>
-
-      {/* Lighter Gradient Overlay for better background visibility */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#8D2032]/80 via-[#8D2032]/80 to-[#8D2032]/80"></div>
-
-      {/* Main Content */}
-      <div className="relative container mx-auto px-6 md:px-12 max-w-7xl py-12">
-        {/* Top Section - Mobile: Single Column, Desktop: 4 Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-10 text-left">
-
-          {/* Column 1: Logo and About */}
-          <div>
-            <h2 className="text-xl md:text-2xl font-bold text-white mb-3 uppercase tracking-wide">
-              {t("footer.trustName")}
-            </h2>
-            <p className="text-white/90 text-sm leading-relaxed mb-6">
-              {t("footer.tagline")}
-            </p>
-
-            {/* Social Media Icons - Colorful with Brand Colors */}
-            <div className="flex space-x-3">
-              {/* Facebook - Blue */}
-              <a
-                href="https://www.facebook.com/shriambikaniketansurat"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#1877F2] hover:bg-[#0d5dbf] text-white transition-all duration-300 p-3 rounded-full shadow-lg hover:scale-110"
-                aria-label="Facebook"
-              >
-                <FaFacebookF size={20} />
+    <>
+    <SubscribeCard />
+    <footer className="bg-ink text-white" aria-labelledby="footer-title">
+      <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.35fr_1.3fr_1fr_1.25fr] lg:gap-10">
+        {/* Identity */}
+        <div>
+          <Link to="/" className="flex items-center gap-3">
+            <img src="/Ambikaniketanlogo.png" alt="" className="h-12 w-12 rounded-full bg-white object-contain p-0.5" />
+            <span id="footer-title" className="text-lg leading-tight font-extrabold">Shri Ambika Niketan Trust</span>
+          </Link>
+          <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/65">{t("footer.tagline")}</p>
+          <div className="mt-6 flex gap-2">
+            {SOCIALS.map(({ href, label, Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand">
+                <Icon size={15} />
               </a>
-
-              {/* Instagram - Gradient Pink/Purple */}
-              <a
-                href="https://www.instagram.com/shriambikaniketantrust"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#FD1D1D] hover:opacity-90 text-white transition-all duration-300 p-3 rounded-full shadow-lg hover:scale-110"
-                aria-label="Instagram"
-              >
-                <FaInstagram size={20} />
-              </a>
-
-              {/* YouTube - Red */}
-              <a
-                href="https://www.youtube.com/@ambikaniketansurat"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#FF0000] hover:bg-[#cc0000] text-white transition-all duration-300 p-3 rounded-full shadow-lg hover:scale-110"
-                aria-label="YouTube"
-              >
-                <FaYoutube size={20} />
-              </a>
-            </div>
+            ))}
           </div>
+          <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
+            <dt className="text-white/50">{t("footer.regNumber")}</dt>
+            <dd className="font-semibold">{TRUST_INFO.regNumber}</dd>
+            <dt className="text-white/50">{t("footer.panNumber")}</dt>
+            <dd className="font-semibold">{TRUST_INFO.panNumber}</dd>
+            <dt className="text-white/50">{t("footer.charityId")}</dt>
+            <dd className="font-semibold">{TRUST_INFO.charityId}</dd>
+          </dl>
+          <p className="mt-2 text-[12px] text-white/45">{TRUST_INFO.regAct}</p>
+        </div>
 
-          {/* Column 2: Policies */}
-          <div>
-            <h3 className="font-bold text-white mb-4 text-base md:text-lg uppercase tracking-wide">
-              {t("footer.policies")}
-            </h3>
-            <ul className="space-y-2 text-sm md:text-base text-white/90">
-              <li><Link to="/terms" className="hover:text-white hover:underline transition">{t("footer.terms")}</Link></li>
-              <li><Link to="/privacy" className="hover:text-white hover:underline transition">{t("footer.privacy")}</Link></li>
-              <li><Link to="/donation-policy" className="hover:text-white hover:underline transition">{t("footer.donationPolicy")}</Link></li>
-              <li><Link to="/non-discrimination-policy" className="hover:text-white hover:underline transition text-yellow-300 font-medium">{t("footer.nonDiscrimination") || "Non-Discrimination Policy"}</Link></li>
-              <li><Link to="/sitemap" className="hover:text-white hover:underline transition">{t("footer.siteMap")}</Link></li>
+        {/* Quick links */}
+        <div>
+          <h3 className="text-lg font-extrabold tracking-tight !text-white md:text-xl">{t("ui.footer.quickLinks")}</h3>
+          <div className="mt-5 grid grid-cols-2 gap-x-6">
+            <ul>
+              <FootLink to="/">{t("header.home")}</FootLink>
+              <FootLink to="/about">{t("header.aboutUs")}</FootLink>
+              <FootLink to="/gallery">{t("header.gallery")}</FootLink>
+              <FootLink to="/live">{t("ui.liveDarshan")}</FootLink>
+              <FootLink to="/donation">{t("footer.donations")}</FootLink>
+              <FootLink to="/contact">{t("header.contactUs")}</FootLink>
             </ul>
-          </div>
-
-          {/* Column 3: Our Subsidiaries */}
-          <div>
-            <h3 className="font-bold text-white mb-4 text-base md:text-lg uppercase tracking-wide">
-              {t("footer.subsidiaries")}
-            </h3>
-            <ul className="space-y-2 text-sm md:text-base text-white/90">
-              <li><Link to="/gaushala" className="hover:text-white hover:underline transition">{t("footer.gaushala")}</Link></li>
-              <li><Link to="/oldagehome" className="hover:text-white hover:underline transition">{t("footer.oldAgeHome")}</Link></li>
-              <li><Link to="/school" className="hover:text-white hover:underline transition">{t("footer.school")}</Link></li>
-              <li><Link to="/eyehospital" className="hover:text-white hover:underline transition">{t("footer.eyeHospital")}</Link></li>
-              <li><Link to="/physiotherapy" className="hover:text-white hover:underline transition">{t("footer.physioCenter")}</Link></li>
-              <li><Link to="/nursinghospital" className="hover:text-white hover:underline transition">{t("footer.nursing")}</Link></li>
-            </ul>
-          </div>
-
-          {/* Column 4: Important Links (Donations) */}
-          <div>
-            <h3 className="font-bold text-white mb-4 text-base md:text-lg uppercase tracking-wide">
-              {t("footer.importantLinks")}
-            </h3>
-            <ul className="space-y-2 text-sm md:text-base text-white/90">
-              <li><Link to="/donate" className="hover:text-white hover:underline transition">{t("footer.donations")}</Link></li>
-              <li><Link to="/gaushaladonation" className="hover:text-white hover:underline transition">{t("footer.donateGaushala")}</Link></li>
-              <li><Link to="/oldagehomedonation" className="hover:text-white hover:underline transition">{t("footer.donateOldAge")}</Link></li>
-              <li><Link to="/schooldonation" className="hover:text-white hover:underline transition">{t("footer.donateSchool")}</Link></li>
-              <li><Link to="/eyehospitaldonation" className="hover:text-white hover:underline transition">{t("footer.donateEye")}</Link></li>
-              <li><Link to="/physiotherapydonation" className="hover:text-white hover:underline transition">{t("footer.donatePhysio")}</Link></li>
-              <li><Link to="/nursinghospitaldonation" className="hover:text-white hover:underline transition">{t("footer.donateNursing")}</Link></li>
+            <ul>
+              <FootLink to="/oldagehome">{t("footer.oldAgeHome")}</FootLink>
+              <FootLink to="/eyehospital">{t("footer.eyeHospital")}</FootLink>
+              <FootLink to="/physiotherapy">{t("footer.physioCenter")}</FootLink>
+              <FootLink to="/gaushala">{t("footer.gaushala")}</FootLink>
+              <FootLink to="/school">{t("footer.school")}</FootLink>
+              <FootLink to="/nursinghospital">{t("footer.nursing")}</FootLink>
             </ul>
           </div>
         </div>
 
-        {/* Legal & Trust Transparency Box for Google & Verification */}
-        <div className="mt-10 bg-black/30 backdrop-blur-md rounded-2xl p-6 border border-white/20 text-left shadow-lg">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
-            <div>
-              <span className="text-yellow-300 font-bold uppercase tracking-wider block mb-1 text-[11px]">
-                {t("footer.regNumber") || "Trust Registration"}
+        {/* Information & policies */}
+        <div>
+          <h3 className="text-lg font-extrabold tracking-tight !text-white md:text-xl">{t("ui.footer.information")}</h3>
+          <ul className="mt-5">
+            <FootLink to="/terms">{t("footer.terms")}</FootLink>
+            <FootLink to="/privacy">{t("footer.privacy")}</FootLink>
+            <FootLink to="/donation-policy">{t("footer.donationPolicy")}</FootLink>
+            <FootLink to="/non-discrimination-policy">{t("footer.nonDiscrimination")}</FootLink>
+            <FootLink to="/sitemap">{t("footer.siteMap")}</FootLink>
+          </ul>
+        </div>
+
+        {/* Contact */}
+        <div>
+          <h3 className="text-lg font-extrabold tracking-tight !text-white md:text-xl">{t("ui.footer.contact")}</h3>
+          <ul className="mt-5 space-y-4 text-[15px] text-white/65">
+            <li className="flex gap-3">
+              <MapPin size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+              <span>
+                <span className="block">{TRUST_INFO.address}</span>
+                <a href={TRUST_INFO.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 font-semibold text-white hover:text-brand">
+                  {t("ui.footer.getDirections")} <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
               </span>
-              <span className="font-mono text-sm text-white font-bold">{TRUST_INFO.regNumber}</span>
-              <p className="text-[11px] text-white/80 mt-1 leading-snug">{TRUST_INFO.regAct}</p>
-            </div>
-            <div>
-              <span className="text-yellow-300 font-bold uppercase tracking-wider block mb-1 text-[11px]">
-                {t("footer.panNumber") || "Trust PAN Number"}
+            </li>
+            <li className="flex gap-3">
+              <Phone size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+              <span className="flex flex-col">
+                <a href={tel(TRUST_INFO.phonePrimary)} className="hover:text-white">{TRUST_INFO.phonePrimary}</a>
+                <a href={tel(TRUST_INFO.phoneSecondary)} className="hover:text-white">{TRUST_INFO.phoneSecondary}</a>
               </span>
-              <span className="font-mono text-sm text-white font-bold tracking-wider">{TRUST_INFO.panNumber}</span>
-              <p className="text-[11px] text-white/80 mt-1 leading-snug">{t("footer.charitableStatus") || "Registered Public Charitable Trust"}</p>
-              <p className="text-[11px] text-yellow-300/90 font-semibold mt-1">{t("footer.charityId") || "Charity ID:"} <span className="font-mono text-white">{TRUST_INFO.charityId}</span></p>
-            </div>
-            <div>
-              <span className="text-yellow-300 font-bold uppercase tracking-wider block mb-1 text-[11px]">
-                {t("footer.officialEmail") || "Official Email"}
-              </span>
-              <a href={`mailto:${TRUST_INFO.officialEmail}`} className="text-sm text-white font-bold hover:underline hover:text-yellow-200 block break-all">
-                {TRUST_INFO.officialEmail}
-              </a>
-              <p className="text-[11px] text-white/80 mt-1 leading-snug">{t("footer.adminContact") || "Official Administrative Contact"}</p>
-            </div>
-            <div>
-              <span className="text-yellow-300 font-bold uppercase tracking-wider block mb-1 text-[11px]">
-                {t("footer.equalOpportunityTitle") || "Equal Opportunity & Inclusion"}
-              </span>
-              <p className="text-[11px] text-white/90 leading-relaxed">
-                {t("footer.equalOpportunityDesc") || "Charitable healthcare, elderly care, and education serving all people without discrimination."}
-              </p>
-              <Link to="/non-discrimination-policy" className="inline-block text-[11px] text-yellow-300 hover:text-white underline mt-1 font-semibold">
-                {t("footer.readPolicyLink") || "Read Non-Discrimination Policy →"}
-              </Link>
-            </div>
-          </div>
+            </li>
+            <li className="flex gap-3">
+              <Mail size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+              <a href={`mailto:${TRUST_INFO.officialEmail}`} className="break-all hover:text-white">{TRUST_INFO.officialEmail}</a>
+            </li>
+          </ul>
         </div>
       </div>
 
-      {/* Divider Line */}
-      <div className="relative border-t border-white/30"></div>
-
-      {/* Bottom Copyright Section */}
-      <div className="relative py-6 px-6 text-center text-xs md:text-sm text-white/90">
-        <p className="mb-1">
-          {t("footer.copyright")}
-        </p>
-        <p className="mb-1">{t("footer.allRightsReserved")}</p>
-        <p className="mt-2">
-          {t("footer.designedBy")} <span className="font-semibold text-white">AGHHORI</span>
-        </p>
-        <p>
-          {t("footer.poweredBy")} <span className="font-semibold text-white">RUDHRAM</span>
-        </p>
+      <div className="border-t border-white/10">
+        <div className="container-site flex flex-col gap-2 py-6 text-[13px] text-white/50 md:flex-row md:items-center md:justify-between">
+          <p>
+            {t("footer.copyright")} {t("footer.allRightsReserved")}
+          </p>
+          <p>
+            {t("footer.designedBy")} <span className="font-semibold text-white/80">AGHHORI</span> · {t("footer.poweredBy")}{" "}
+            <span className="font-semibold text-white/80">RUDHRAM</span>
+          </p>
+        </div>
       </div>
     </footer>
+    </>
   );
 };
 

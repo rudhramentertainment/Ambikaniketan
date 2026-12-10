@@ -1,20 +1,19 @@
-import React, { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import PageHero from "./ui/PageHero";
+import { PHOTOS } from "../config/photos";
 
 const SchoolDonationSection = () => {
+  const { t } = useTranslation();
   return (
-    <section
-     className="relative w-full h-screen flex items-center justify-center text-white overflow-hidden"
-     style={{
-       backgroundImage: "url('/School/school80.jpg')",
-       backgroundSize: "cover",  
-       backgroundRepeat: "no-repeat",
-       backgroundPosition: "center",
-     }}
-   >
+    <PageHero
+      image={PHOTOS.school[0].src}
+      eyebrow={t("ui.donateEyebrow")}
+      title={t("schoolSection.title")}
+      subtitle={t("charitableSection.cards.schoolDesc")}
+      crumbs={[{ label: t("header.seva"), to: "/school" }]}
+    />
+  );
+};
 
-       </section>
-  )
-}
-
-export default SchoolDonationSection
+export default SchoolDonationSection;

@@ -1,16 +1,14 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import Header from "../Components/Header";
 import Footer from "../Components/Footer";
+import PageHero from "../Components/ui/PageHero";
 import { TRUST_INFO } from "../config/trustInfo";
 import { ShieldCheck, HeartHandshake, Building2, Mail, Phone, MapPin } from "lucide-react";
 
 const NonDiscriminationPolicy = () => {
   const { t } = useTranslation();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   const institutions = [
     {
@@ -53,140 +51,67 @@ const NonDiscriminationPolicy = () => {
   return (
     <>
       <Header />
+      <main>
+        <PageHero compact eyebrow={t("nonDiscriminationPage.badge")} title={t("nonDiscriminationPage.title")} subtitle={t("nonDiscriminationPage.subtitle")} />
 
-      {/* Hero Header */}
-      <section className="relative bg-gradient-to-b from-[#8D2032] via-[#781827] to-[#5e121e] py-16 md:py-24 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px] opacity-10 pointer-events-none" />
-        <div className="container mx-auto px-6 md:px-12 max-w-5xl text-center relative z-10">
-          <span className="inline-flex items-center gap-2 bg-white/15 text-yellow-300 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full backdrop-blur-sm border border-white/20 mb-4 uppercase tracking-wider">
-            <ShieldCheck size={16} />
-            {t("nonDiscriminationPage.badge") || "OFFICIAL TRUST POLICY"}
-          </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
-            {t("nonDiscriminationPage.title") || "Non-Discrimination & Equal Opportunity Policy"}
-          </h1>
-          <p className="text-white/90 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
-            {t("nonDiscriminationPage.subtitle") || "Shri Ambika Niketan Trust is firmly committed to serving all human beings with unconditional dignity, equality, and compassion, strictly free from discrimination."}
-          </p>
+        {/* Trust identifiers */}
+        <div className="border-b border-line bg-cream">
+          <dl className="container-site flex flex-wrap gap-x-8 gap-y-2 py-4 text-sm">
+            <div className="flex gap-1.5"><dt className="font-bold text-ink">{t("nonDiscriminationPage.labels.organization")}</dt><dd>{TRUST_INFO.name}</dd></div>
+            <div className="flex gap-1.5"><dt className="font-bold text-ink">{t("nonDiscriminationPage.labels.regNo")}</dt><dd>{TRUST_INFO.regNumber}</dd></div>
+            <div className="flex gap-1.5"><dt className="font-bold text-ink">{t("nonDiscriminationPage.labels.pan")}</dt><dd>{TRUST_INFO.panNumber}</dd></div>
+            <div className="flex gap-1.5"><dt className="font-bold text-ink">{t("header.charityId")}</dt><dd>{TRUST_INFO.charityId}</dd></div>
+            <div className="flex gap-1.5"><dt className="font-bold text-ink">{t("nonDiscriminationPage.labels.email")}</dt><dd><a href={`mailto:${TRUST_INFO.officialEmail}`} className="font-semibold text-brand-dark underline">{TRUST_INFO.officialEmail}</a></dd></div>
+          </dl>
         </div>
-      </section>
 
-      {/* Trust Identifier Bar */}
-      <section className="bg-[#fcf8f2] border-b border-[#e9dfce] py-4">
-        <div className="container mx-auto px-6 max-w-5xl">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs md:text-sm text-gray-700">
-            <div>
-              <span className="font-bold text-[#8D2032]">{t("nonDiscriminationPage.labels.organization") || "Organization:"}</span> {TRUST_INFO.name}
-            </div>
-            <div>
-              <span className="font-bold text-[#8D2032]">{t("nonDiscriminationPage.labels.regNo") || "Trust Reg No:"}</span> <span className="font-mono font-semibold">{TRUST_INFO.regNumber}</span>
-            </div>
-            <div>
-              <span className="font-bold text-[#8D2032]">{t("nonDiscriminationPage.labels.pan") || "PAN:"}</span> <span className="font-mono font-semibold">{TRUST_INFO.panNumber}</span>
-            </div>
-            <div>
-              <span className="font-bold text-[#8D2032]">{t("header.charityId") || "Charity ID:"}</span> <span className="font-mono font-semibold">{TRUST_INFO.charityId}</span>
-            </div>
-            <div>
-              <span className="font-bold text-[#8D2032]">{t("nonDiscriminationPage.labels.email") || "Official Email:"}</span>{" "}
-              <a href={`mailto:${TRUST_INFO.officialEmail}`} className="underline text-[#8D2032] font-semibold">
-                {TRUST_INFO.officialEmail}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="bg-white py-14 md:py-20">
-        <div className="container mx-auto px-6 md:px-12 max-w-4xl space-y-12">
-          
-          {/* Commitment Box */}
-          <div className="bg-gradient-to-br from-amber-50/70 to-rose-50/50 rounded-3xl p-8 md:p-10 border border-amber-200/60 shadow-sm relative overflow-hidden">
-            <div className="flex items-center gap-3 mb-4">
-              <HeartHandshake className="text-[#8D2032] w-8 h-8" />
-              <h2 className="text-2xl font-bold text-[#8D2032]">
-                {t("nonDiscriminationPage.commitmentTitle") || "Our Core Commitment to Non-Discrimination"}
-              </h2>
-            </div>
-            <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-4">
-              {t("nonDiscriminationPage.commitmentP1")}
-            </p>
-            <p className="text-gray-700 text-base md:text-lg leading-relaxed font-medium">
-              {t("nonDiscriminationPage.commitmentP2")}
-            </p>
-          </div>
-
-          {/* Institutional Breakdown */}
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <Building2 className="text-[#8D2032] w-7 h-7" />
-              <h2 className="text-2xl font-bold text-gray-900">
-                {t("nonDiscriminationPage.institutionsTitle") || "Application Across Our Charitable Institutions"}
-              </h2>
-            </div>
-            <p className="text-sm md:text-base text-gray-600 mb-8">
-              {t("nonDiscriminationPage.institutionsTagline") || "Every institution operated under the stewardship of Shri Ambika Niketan Trust upholds strict equal-opportunity guidelines:"}
-            </p>
-
-            <div className="space-y-6">
-              {institutions.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-[#8D2032]/40 transition-all shadow-xs hover:shadow-md"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <h3 className="text-lg font-bold text-[#8D2032]">{item.title}</h3>
-                    <span className="text-[11px] font-bold uppercase tracking-wider bg-[#8D2032]/10 text-[#8D2032] px-3 py-1 rounded-full">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <p className="text-sm md:text-base text-gray-700 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Contact Box */}
-          <div className="bg-[#8D2032] text-white rounded-3xl p-8 md:p-10 shadow-xl">
-            <h2 className="text-xl md:text-2xl font-bold mb-2">
-              {t("nonDiscriminationPage.contactSectionTitle") || "Trust Administration & Compliance Queries"}
-            </h2>
-            <p className="text-white/80 text-sm mb-6">
-              {t("nonDiscriminationPage.contactSectionDesc") || "For any inquiries regarding this policy or trust operations, please contact:"}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div className="space-y-2">
-                <p className="font-bold text-yellow-300">{TRUST_INFO.name}</p>
-                <p className="text-white/90 font-mono text-xs">{TRUST_INFO.regAct}</p>
-                <p className="text-white/90 font-mono text-xs">Reg No: {TRUST_INFO.regNumber} | PAN: {TRUST_INFO.panNumber} | Charity ID: {TRUST_INFO.charityId}</p>
+        <div className="bg-canvas py-12 md:py-16">
+          <div className="container-site max-w-4xl space-y-10">
+            <section className="card p-6 sm:p-10">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand/15 text-brand-dark"><HeartHandshake size={22} aria-hidden="true" /></span>
+                <h2 className="text-2xl font-extrabold tracking-tight">{t("nonDiscriminationPage.commitmentTitle")}</h2>
               </div>
+              <p className="mt-5 text-base leading-relaxed text-body md:text-lg">{t("nonDiscriminationPage.commitmentP1")}</p>
+              <p className="mt-4 text-base leading-relaxed font-medium text-ink md:text-lg">{t("nonDiscriminationPage.commitmentP2")}</p>
+            </section>
 
-              <div className="space-y-2.5">
-                <div className="flex items-center gap-2">
-                  <Mail size={16} className="text-yellow-300" />
-                  <a href={`mailto:${TRUST_INFO.officialEmail}`} className="underline hover:text-yellow-200">
-                    {TRUST_INFO.officialEmail}
-                  </a>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Phone size={16} className="text-yellow-300" />
-                  <span>{TRUST_INFO.phonePrimary} / {TRUST_INFO.phoneSecondary}</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <MapPin size={16} className="text-yellow-300 flex-shrink-0 mt-0.5" />
-                  <span>{TRUST_INFO.address}</span>
-                </div>
+            <section>
+              <div className="flex items-center gap-3">
+                <Building2 className="h-7 w-7 text-ink" aria-hidden="true" />
+                <h2 className="text-2xl font-extrabold tracking-tight">{t("nonDiscriminationPage.institutionsTitle")}</h2>
               </div>
-            </div>
+              <p className="mt-3 text-muted">{t("nonDiscriminationPage.institutionsTagline")}</p>
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
+                {institutions.map((item) => (
+                  <article key={item.title} className="card p-6">
+                    <p className="chip-maroon"><ShieldCheck size={13} aria-hidden="true" /> {item.tag}</p>
+                    <h3 className="mt-3 text-lg font-extrabold">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-body">{item.desc}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="rounded-[20px] bg-ink p-6 text-white sm:p-10">
+              <h2 className="text-xl font-extrabold !text-white md:text-2xl">{t("nonDiscriminationPage.contactSectionTitle")}</h2>
+              <p className="mt-2 text-sm text-white/70">{t("nonDiscriminationPage.contactSectionDesc")}</p>
+              <div className="mt-6 grid gap-6 text-sm sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <p className="font-bold text-brand">{TRUST_INFO.name}</p>
+                  <p className="text-white/70">{TRUST_INFO.regAct}</p>
+                  <p className="text-white/70">Reg No: {TRUST_INFO.regNumber} · PAN: {TRUST_INFO.panNumber} · Charity ID: {TRUST_INFO.charityId}</p>
+                </div>
+                <ul className="space-y-2.5 text-white/85">
+                  <li className="flex items-center gap-2"><Mail size={16} className="shrink-0 text-brand" aria-hidden="true" /><a href={`mailto:${TRUST_INFO.officialEmail}`} className="break-all underline">{TRUST_INFO.officialEmail}</a></li>
+                  <li className="flex items-center gap-2"><Phone size={16} className="shrink-0 text-brand" aria-hidden="true" /><span>{TRUST_INFO.phonePrimary} / {TRUST_INFO.phoneSecondary}</span></li>
+                  <li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" /><span>{TRUST_INFO.address}</span></li>
+                </ul>
+              </div>
+            </section>
           </div>
-
         </div>
-      </section>
-
+      </main>
       <Footer />
     </>
   );

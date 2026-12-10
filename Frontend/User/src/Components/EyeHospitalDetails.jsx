@@ -237,7 +237,7 @@ const EyeHospitalDetails = () => {
             hideLoader(); // ✅ always hide loader after verification
           }
         },
-        theme: { color: "#8D2032" },
+        theme: { color: "#F04452" },
       };
 
       const rzp = new window.Razorpay(options);
@@ -320,7 +320,7 @@ const EyeHospitalDetails = () => {
         </div>
 
         {/* Donation Form */}
-        <div className="bg-[#f9f0dc] p-6 sm:p-8 rounded-md shadow-lg max-w-3xl mx-auto text-left mb-4">
+        <div className="bg-canvas p-6 sm:p-8 rounded-md shadow-lg max-w-3xl mx-auto text-left mb-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             {/* Top-left amount */}
             <input
@@ -483,7 +483,7 @@ const EyeHospitalDetails = () => {
               onClick={handleDonate}
               className={`px-8 py-3 rounded-md shadow transition ${isDonateDisabled()
                 ? "bg-gray-400 text-gray-700 cursor-not-allowed"
-                : "bg-[#8D2032] text-white"
+                : "bg-brand text-white"
                 }`}
             >
               {t("donationForm.donateNow")}

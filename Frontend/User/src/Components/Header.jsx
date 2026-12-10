@@ -88,10 +88,10 @@ const Header = () => {
             </a>
           </div>
           <div className="hidden shrink-0 items-center gap-4 md:flex">
-            <Link to="/non-discrimination-policy" className="hover:text-white">{t("footer.nonDiscrimination")}</Link>
-            <span className="flex items-center gap-3">
+            <Link to="/non-discrimination-policy" className="py-1.5 hover:text-white">{t("footer.nonDiscrimination")}</Link>
+            <span className="-mr-2 flex items-center">
               {SOCIALS.map(({ href, label, Icon }) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="hover:text-white">
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid h-8 w-8 place-items-center hover:text-white">
                   <Icon size={13} />
                 </a>
               ))}

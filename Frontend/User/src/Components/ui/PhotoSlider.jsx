@@ -53,7 +53,7 @@ const PhotoSlider = ({ slides, alt, className = "aspect-[4/3]", autoplay = 0 }) 
                   onClick={() => setI(idx)}
                   aria-label={`${t("ui.slide")} ${idx + 1}`}
                   aria-current={idx === i}
-                  className={`h-2 rounded-full transition-all ${idx === i ? "w-6 bg-white" : "w-2 bg-white/50 hover:bg-white/80"}`}
+                  className={`relative h-2 rounded-full transition-all after:absolute after:-inset-x-1.5 after:-inset-y-4 after:content-[''] ${idx === i ? "w-6 bg-white" : "w-2 bg-white/50 hover:bg-white/80"}`}
                 />
               ))}
             </div>

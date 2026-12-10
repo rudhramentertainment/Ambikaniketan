@@ -89,7 +89,7 @@ const Footer = () => {
               <MapPin size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
               <span>
                 <span className="block">{TRUST_INFO.address}</span>
-                <a href={TRUST_INFO.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 font-semibold text-white hover:text-brand">
+                <a href={TRUST_INFO.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 py-0.5 font-semibold text-white hover:text-brand">
                   {t("ui.footer.getDirections")} <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </span>
@@ -109,7 +109,7 @@ const Footer = () => {
             <li className="flex gap-3">
               <ShieldCheck size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
               <span>
-                <Link to="/privacy#grievance" className="block font-semibold text-white hover:text-brand">{t("footer.grievanceOfficer")}</Link>
+                <Link to="/privacy#grievance" className="block py-0.5 font-semibold text-white hover:text-brand">{t("footer.grievanceOfficer")}</Link>
                 {TRUST_INFO.grievanceOfficer.name && <span className="block">{TRUST_INFO.grievanceOfficer.name}</span>}
                 <a href={`mailto:${TRUST_INFO.grievanceOfficer.email}`} className="break-all hover:text-white">{TRUST_INFO.grievanceOfficer.email}</a>
               </span>

@@ -46,7 +46,7 @@ export const SevaCard = ({ item }) => {
       <CampaignProgress id={item.id} title={item.title} className="mt-5" />
 
       <div className="flex-1" />
-      <div className="mt-5 flex items-center gap-2 border-t border-line pt-5">
+      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5">
         {shares.map(({ label, Icon, href }) => (
           <a
             key={label}
@@ -59,7 +59,7 @@ export const SevaCard = ({ item }) => {
             <Icon size={17} aria-hidden="true" />
           </a>
         ))}
-        <Link to={item.donateLink} className="btn ml-auto h-12 rounded-xl bg-brand px-5 text-white shadow-[0_5px_0_var(--color-ink)] transition-[transform,box-shadow] hover:translate-y-[2px] hover:shadow-[0_3px_0_var(--color-ink)] sm:px-7">
+        <Link to={item.donateLink} className="btn btn-primary min-w-36 flex-1 px-5">
           {t("ui.donateNow")}
         </Link>
       </div>

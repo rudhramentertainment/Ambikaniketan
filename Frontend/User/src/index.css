@@ -32,9 +32,22 @@
     @apply bg-canvas text-body font-sans antialiased;
     overflow-x: clip;
   }
+  /* grid items default to min-width:auto, so one wide child could stretch a column past the screen */
+  .grid > * {
+    min-width: 0;
+  }
+  /* phone/email links are often a single short line: give them a finger-sized hit area */
+  a[href^="tel:"], a[href^="mailto:"] {
+    padding-block: 4px;
+  }
+  nav[aria-label="Breadcrumb"] a {
+    display: inline-block;
+    padding-block: 4px;
+  }
   h1, h2, h3, h4 {
     @apply text-ink;
     text-wrap: balance;
+    overflow-wrap: break-word; /* a long word (or Gujarati compound) wraps instead of widening the page */
   }
   /* Tailwind v4 preflight resets buttons to the default cursor; restore the pointer site-wide. */
   button:not(:disabled),
@@ -81,7 +94,7 @@
   }
 
   .btn {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold whitespace-nowrap transition-colors duration-200 select-none disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-[15px] font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-200 select-none disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-sm {
     @apply h-10 px-4 text-sm;
@@ -89,17 +102,18 @@
   .btn-lg {
     @apply h-14 px-8 text-base;
   }
+  /* Filled buttons sit on a solid dark ledge and press down into it on hover/click. */
   .btn-primary {
-    @apply bg-brand text-white hover:bg-brand-dark;
+    @apply bg-brand text-white shadow-[0_5px_0_var(--color-ink)] hover:translate-y-[2px] hover:shadow-[0_3px_0_var(--color-ink)] active:translate-y-[5px] active:shadow-none;
   }
   .btn-dark {
-    @apply bg-ink text-white hover:bg-black;
+    @apply bg-ink text-white shadow-[0_5px_0_var(--color-brand-dark)] hover:translate-y-[2px] hover:shadow-[0_3px_0_var(--color-brand-dark)] active:translate-y-[5px] active:shadow-none;
   }
   .btn-outline {
     @apply border border-ink/15 bg-white text-ink hover:border-ink;
   }
   .btn-light {
-    @apply bg-white text-ink hover:bg-blush;
+    @apply bg-white text-ink shadow-[0_5px_0_var(--color-ink)] hover:translate-y-[2px] hover:shadow-[0_3px_0_var(--color-ink)] active:translate-y-[5px] active:shadow-none;
   }
   .btn-ghost-light {
     @apply border border-white/35 text-white hover:bg-white/10;

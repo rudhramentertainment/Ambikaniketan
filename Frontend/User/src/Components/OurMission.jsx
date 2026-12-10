@@ -23,9 +23,9 @@ const Photo = ({ src, className = "" }) => (
 );
 
 const Stat = ({ value, label, className = "" }) => (
-  <div className={`flex flex-col justify-center rounded-[28px] border border-line bg-white p-6 sm:p-8 ${className}`}>
-    <p className="text-4xl font-extrabold tracking-tight text-ink tabular-nums sm:text-5xl">{value}</p>
-    <p className="mt-3 text-[15px] leading-snug text-muted sm:text-base">{label}</p>
+  <div className={`flex flex-col justify-center rounded-[28px] border border-line bg-white p-5 sm:p-8 ${className}`}>
+    <p className="text-[1.6rem] font-extrabold tracking-tight text-ink tabular-nums sm:text-4xl lg:text-5xl">{value}</p>
+    <p className="mt-2 text-sm leading-snug text-muted sm:mt-3 sm:text-base">{label}</p>
   </div>
 );
 
@@ -38,10 +38,10 @@ const Vision = () => {
         <div className="grid grid-cols-2 gap-4 sm:gap-6">
           <div className="grid gap-4 sm:gap-6">
             <Reveal><Photo src="/photos/mandir/mandir-01-1280.webp" className="aspect-[4/5]" /></Reveal>
-            <Reveal delay={0.1}><Stat value="1969" label={t("ui.impact.year")} className="aspect-[4/3]" /></Reveal>
+            <Reveal delay={0.1}><Stat value="1969" label={t("ui.impact.year")} className="sm:aspect-[4/3]" /></Reveal>
           </div>
           <div className="grid gap-4 sm:gap-6">
-            <Reveal delay={0.05}><Stat value="10,000+" label={t("ui.impact.eyePatients")} className="aspect-[4/3]" /></Reveal>
+            <Reveal delay={0.05}><Stat value="10,000+" label={t("ui.impact.eyePatients")} className="sm:aspect-[4/3]" /></Reveal>
             <Reveal delay={0.15}><Photo src="/photos/school/school-02-1280.webp" className="aspect-[4/5]" /></Reveal>
           </div>
         </div>

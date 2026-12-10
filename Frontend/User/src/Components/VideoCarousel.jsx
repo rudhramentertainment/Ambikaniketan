@@ -130,7 +130,7 @@ const VideoCarousel = () => {
                 {t("ui.heroText")}
               </motion.p>
               <motion.div {...item(3)} className="mt-8 flex flex-wrap gap-3">
-                <Link to="/donation" className="btn h-14 rounded-xl bg-brand px-8 text-base text-white shadow-[0_10px_24px_rgb(240_68_82/0.35)] hover:bg-brand-dark">
+                <Link to="/donation" className="btn btn-primary btn-lg">
                   {t("ui.donateNow")}
                 </Link>
                 <a href="#seva" className="btn btn-outline h-14 rounded-xl px-8 text-base">
@@ -148,7 +148,7 @@ const VideoCarousel = () => {
 
             {/* temple-arch photo with floating badge */}
             <motion.div
-              className="relative mx-auto w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[430px]"
+              className="relative order-first mx-auto mt-3 w-full max-w-[300px] lg:order-none lg:mt-0 sm:max-w-[400px] lg:max-w-[430px]"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}

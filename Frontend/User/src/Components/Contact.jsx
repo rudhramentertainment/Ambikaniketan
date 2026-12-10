@@ -83,7 +83,7 @@ const Contact = () => {
                 <div>
                   <p className="text-xs font-bold tracking-[0.14em] text-white/50 uppercase">{t("contactPage.templeLocation")}</p>
                   <p className="mt-1 leading-relaxed whitespace-pre-line text-white/85">{t("contactPage.address")}</p>
-                  <a href={TRUST_INFO.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 font-semibold text-brand hover:underline">
+                  <a href={TRUST_INFO.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 py-0.5 font-semibold text-brand hover:underline">
                     {t("ui.footer.getDirections")} <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 </div>

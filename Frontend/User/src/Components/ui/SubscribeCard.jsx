@@ -22,7 +22,7 @@ const SubscribeCard = () => {
           <HandHeart size={34} className="absolute top-[16%] right-[8%] rotate-12 text-maroon" aria-hidden="true" />
 
           {/* cut-out photo standing on the card and rising above its top; the shadow keeps the red kurta apart from the coral */}
-          <div className="relative mx-auto -mt-24 w-72 sm:w-80 md:absolute md:-top-24 md:bottom-4 md:left-[4%] md:mt-0 md:w-[34%] md:max-w-[440px]">
+          <div className="relative mx-auto -mt-24 w-full max-w-72 sm:max-w-80 md:absolute md:-top-24 md:bottom-4 md:left-[4%] md:mt-0 md:w-[34%] md:max-w-[440px]">
             <img
               src="/photos/school/subscribe-school-cutout-900.webp"
               alt=""

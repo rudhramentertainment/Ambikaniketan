@@ -22,13 +22,13 @@ const Contact = ({ phone, email }) => (
       <Phone size={15} aria-hidden="true" className="text-brand" /> {phone}
     </a>
     <a href={`mailto:${email}`} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink">
-      <Mail size={15} aria-hidden="true" className="text-brand" /> {email}
+      <Mail size={15} aria-hidden="true" className="shrink-0 text-brand" /> <span className="break-all">{email}</span>
     </a>
   </div>
 );
 
 const Row = ({ Icon, children, delay }) => (
-  <Reveal as="article" delay={delay} className="flex gap-4 rounded-[24px] border border-line bg-white p-6 sm:gap-5 sm:p-7">
+  <Reveal as="article" delay={delay} className="flex flex-col gap-4 rounded-[24px] border border-line bg-white p-5 sm:flex-row sm:gap-5 sm:p-7">
     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blush text-brand-dark">
       <Icon size={22} aria-hidden="true" />
     </span>

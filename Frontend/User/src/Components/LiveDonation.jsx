@@ -7,21 +7,12 @@ const LiveDonation = ({ route = "/gaushaladonation" }) => {
   return (
     <>
       {/* Floating Live Donate Button with Delayed Pulse */}
-      <div className="fixed right-4 bottom-6 z-50">
+      <div className="fixed right-4 bottom-4 z-50">
         <Link
           to={route} // ✅ dynamic route from props
-          className="relative flex items-center justify-center w-16 h-16 rounded-full bg-red-600 text-white shadow-lg"
+          className="inline-flex items-center justify-center min-h-12 px-5 btn-primary font-bold text-sm text-center leading-tight whitespace-pre-line border border-paper active:translate-y-px"
         >
-          {/* Outer Ring with Delay */}
-          <span
-            className="absolute w-20 h-20 rounded-full bg-red-500 opacity-50 animate-ping"
-            style={{ animationDelay: "0.5s" }}
-          ></span>
-
-          {/* Inner Circle with Text */}
-          <span className="relative z-10 font-bold text-xs text-center leading-tight whitespace-pre-line px-1">
-            {t("liveDonationBtn")}
-          </span>
+          {t("liveDonationBtn")}
         </Link>
       </div>
     </>

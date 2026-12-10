@@ -18,12 +18,17 @@ const DonateSection = () => {
   const donationLink = donationRoutes[location.pathname] || "/";
 
   return (
-    <section className=" py-12 flex justify-center items-center">
-      <Link to={donationLink}>
-        <button className="bg-orange-400 text-white px-6 py-3 text-base sm:text-lg font-medium rounded-md shadow hover:bg-orange-500 transition duration-300">
-          Donate Now
-        </button>
-      </Link>
+    <section className="bg-paper py-12 md:py-16">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+        <div className="border-t border-rule pt-8">
+          <Link
+            to={donationLink}
+            className="inline-flex items-center min-h-12 px-8 btn-primary font-bold text-lg active:translate-y-px"
+          >
+            Donate Now
+          </Link>
+        </div>
+      </div>
     </section>
   );
 };

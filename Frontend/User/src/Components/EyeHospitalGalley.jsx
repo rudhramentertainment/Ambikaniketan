@@ -39,7 +39,7 @@ const EyeHospitalGalley = () => {
   }
 
   return (
-    <section className="bg-[#ffffff] py-12 px-4 sm:px-8 lg:px-16">
+    <section className="bg-paper py-12 px-4 sm:px-8 lg:px-16">
       <h2 className="text-center text-xl md:text-2xl lg:text-3xl font-semibold text-red-900 mb-8">
         Eye Hospital Gallery
       </h2>

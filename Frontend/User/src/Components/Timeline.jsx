@@ -73,7 +73,7 @@ const Timeline = () => {
           {/* Center Vertical Line */}
           <div
             ref={lineRef}
-            className="absolute left-1/2 w-1 bg-[#8D2032] transform -translate-x-1/2 transition-all duration-300"
+            className="absolute left-1/2 w-1 bg-accent transform -translate-x-1/2 transition duration-300"
           ></div>
 
           {historyData.map((item, index) => (
@@ -89,12 +89,12 @@ const Timeline = () => {
                 ref={(el) => (dotRefs.current[index] = el)}
                 className="absolute left-1/2 transform -translate-x-1/2 flex flex-col items-center z-20 "
               >
-                <div className="w-5 h-5 rounded-full bg-[#8D2032] border-2 border-white shadow-md hidden md:flex"></div>
+                <div className="w-5 h-5 rounded-full bg-accent border-2 border-white shadow-md hidden md:flex"></div>
               </div>
 
               {/* Content Box */}
               <div
-                className={`bg-[#8D2032] text-white px-4 py-2 rounded shadow-lg w-56 cursor-pointer hover:scale-105 transition relative ${index % 2 === 0 ? "mr-auto text-right" : "ml-auto text-left"
+                className={`bg-accent text-white px-4 py-2 rounded shadow-lg w-56 cursor-pointer transition relative ${index % 2 === 0 ? "mr-auto text-right" : "ml-auto text-left"
                   }`}
               >
                 <span className="font-bold">{item.year}</span>{" "}
@@ -117,7 +117,7 @@ const Timeline = () => {
           <button
             key={i}
             onClick={() => scrollToItem(i)}
-            className={`w-3 h-3 rounded-full transition ${activeIndex === i ? "bg-[#8D2032]" : "bg-gray-300"
+            className={`w-3 h-3 rounded-full transition ${activeIndex === i ? "bg-accent" : "bg-gray-300"
               }`}
           ></button>
         ))}

@@ -4,92 +4,36 @@ import { useTranslation } from "react-i18next";
 
 const Info = () => {
   const { t } = useTranslation();
+  const chapters = [
+    { img: "/bgtemple.png", alt: "The Ambamata Temple", title: t("info.templeTitle"), paras: [t("info.templeText1")] },
+    { img: "/bhartimaiya.png", alt: "Bharti Maiya", title: t("info.bhartiTitle"), paras: [t("info.bhartiText1"), t("info.bhartiText2")] },
+    { img: "/trustee2.jpg", alt: "The Trust Team", title: t("info.trustTitle"), paras: [t("info.trustText1"), t("info.trustText2"), t("info.trustText3"), t("info.trustText4")] },
+  ];
   return (
-    <section className="relative bg-[#ffffff] py-16 md:py-20 ">
-      <div className="container mx-auto px-4 md:px-8 max-w-5xl">
-        {/* About Us Title */}
-        <h2 className="text-3xl md:text-4xl font-bold text-[#8D2032] text-center mb-10">
+    <section className="bg-paper-2 py-20 md:py-28">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+        <h2 className=" text-3xl md:text-4xl font-extrabold text-ink">
           {t("info.aboutUs")}
         </h2>
 
-        {/* Temple Image Section */}
-        <div className="mb-12 md:mb-16">
-          <div className="w-full overflow-hidden rounded-3xl shadow-xl">
-            <img
-              src="/bgtemple.png"
-              alt="The Ambamata Temple"
-              className="w-full h-auto object-cover"
-            />
-          </div>
-        </div>
+        {/* Three chapters: the temple, its founder, the trust. Photograph and text alternate sides. */}
+        {chapters.map((c, i) => (
+          <article key={i} className="grid gap-8 lg:gap-16 lg:grid-cols-12 items-start py-12 md:py-16 border-b border-rule">
+            <figure className={`lg:col-span-7 min-w-0 ${i % 2 ? "lg:order-2" : ""}`}>
+              <img src={c.img} alt={c.alt} loading="lazy" className="w-full h-auto block" />
+            </figure>
+            <div className="lg:col-span-5 min-w-0">
+              <h3 className="text-2xl md:text-3xl font-extrabold text-ink leading-tight">{c.title}</h3>
+              <div className="mt-5 space-y-4 text-lg text-ink-2 leading-relaxed max-w-[60ch]">
+                {c.paras.map((p, j) => <p key={j}>{p}</p>)}
+              </div>
+            </div>
+          </article>
+        ))}
 
-        {/* The Ambamata Temple Section */}
-        <div className="mb-12 md:mb-16">
-          <h3 className="text-xl md:text-2xl font-bold text-[#8D2032] mb-4 uppercase">
-            {t("info.templeTitle")}
-          </h3>
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.templeText1")}
-          </p>
-        </div>
-
-        {/* Bharti Maiya Section */}
-        <div className="mb-12 md:mb-16">
-          <div className="w-full overflow-hidden rounded-3xl shadow-xl mb-6">
-            <img
-              src="/bhartimaiya.png"
-              alt="Bharti Maiya"
-              className="w-full h-auto object-cover"
-            />
-          </div>
-
-          <h3 className="text-xl md:text-2xl font-bold text-[#8D2032] mb-4 uppercase">
-            {t("info.bhartiTitle")}
-          </h3>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.bhartiText1")}
-          </p>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.bhartiText2")}
-          </p>
-        </div>
-
-        {/* The Trust Section */}
-        <div className="mb-12 md:mb-16">
-          <div className="w-full overflow-hidden rounded-3xl shadow-xl mb-6">
-            <img
-              src="/trustee2.jpg"
-              alt="The Trust Team"
-              className="w-full h-auto object-cover"
-            />
-          </div>
-
-          <h3 className="text-xl md:text-2xl font-bold text-[#8D2032] mb-4 uppercase">
-            {t("info.trustTitle")}
-          </h3>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.trustText1")}
-          </p>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.trustText2")}
-          </p>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.trustText3")}
-          </p>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-            {t("info.trustText4")}
-          </p>
-
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed font-semibold text-[#8D2032] mt-6 bg-[#f8f1e3] p-6 rounded-2xl border-l-4 border-[#8D2032]">
-            {t("info.trustCta")}
-          </p>
-        </div>
+        <p className="pt-12 md:pt-16 font-display text-3xl md:text-4xl font-extrabold leading-tight text-ink max-w-[32ch]">
+          {t("info.trustCta")}
+        </p>
       </div>
     </section>
   );
@@ -125,7 +69,7 @@ export default Info;
 
 //           {/* Right Text */}
 //           <div>
-//             <h2 className="text-2xl md:text-3xl font-bold text-[#8D2032] mb-4">
+//             <h2 className="text-2xl md:text-3xl font-bold text-ink mb-4">
 //               Welcome to Shri Ambika Niketan Trust
 //             </h2>
 //             <p className="text-sm md:text-base text-gray-800 leading-relaxed mb-4">
@@ -153,7 +97,7 @@ export default Info;
 //         <div className="grid md:grid-cols-2 gap-8 items-center mt-12 relative z-10">
 //           {/* Left Text */}
 //           <div>
-//             <h2 className="text-xl md:text-2xl font-bold text-center text-[#8D2032] mb-4">
+//             <h2 className="text-xl md:text-2xl font-bold text-center text-ink mb-4">
 //               How It All Started
 //             </h2>
 //             <p className="text-sm md:text-base text-gray-800 leading-relaxed mb-4">

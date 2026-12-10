@@ -4,59 +4,28 @@ import { useTranslation } from "react-i18next";
 const OurMission = () => {
   const { t } = useTranslation();
   return (
-    <section
-      className="relative text-white py-20 overflow-hidden"
-      style={{
-        backgroundColor: "#8D2032",
-      }}
-    >
-      {/* Mandala Decoration (desktop only) */}
-      <img
-        src="/mission and philosophy.png"
-        alt="Mandala Decoration"
-        className="absolute top-0 left-0 w-40 md:w-60 opacity-60 hidden md:block pointer-events-none select-none"
-      />
-
-      {/* Main Centered Box */}
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="flex flex-col md:flex-row items-center md:items-start justify-center gap-8 md:gap-12 p-6 bg-transparent rounded-lg">
-          {/* Red Dot - Top in mobile, Left in desktop */}
-          <div className="flex-shrink-0 order-1 md:order-none md:self-start">
-            <img
-              src="/big red dot.png"
-              alt="Red Circle"
-              className="w-12 sm:w-16 md:w-20 lg:w-24 mx-auto md:mx-0"
-            />
-          </div>
-
-          {/* Text Content */}
-          <div className="max-w-xl order-2 text-center md:text-left">
-            <h3 className="text-2xl md:text-3xl font-bold mb-6">
+    <section className="band-saffron py-16 md:py-24 overflow-hidden">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+        <div className=" grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-7 min-w-0">
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-8">
               {t("ourMission.title")}
-            </h3>
-            <p className="text-base md:text-lg leading-relaxed mb-6">
-              {t("ourMission.p1")}
-            </p>
-            <p className="text-base md:text-lg leading-relaxed mb-6">
-              {t("ourMission.p2")}
-            </p>
-            <p className="text-base md:text-lg leading-relaxed">
-              {t("ourMission.p3")}
-            </p>
+            </h2>
+            <div className="space-y-5 text-lg leading-relaxed text-paper/85 max-w-[60ch]">
+              <p>{t("ourMission.p1")}</p>
+              <p>{t("ourMission.p2")}</p>
+              <p>{t("ourMission.p3")}</p>
+            </div>
           </div>
 
-          {/* Right Image - Hidden on mobile, visible on md+ */}
-          <div className="flex-shrink-0 order-3 md:ml-8 hidden md:block">
+          <div className="lg:col-span-5 min-w-0 hidden md:flex justify-end">
             <img
               src="/amba mata hands.png"
               alt="Trishul and Hands"
-              className="w-40 sm:w-56 md:w-72 lg:w-[420px] mx-auto md:mx-0 object-contain"
-              style={{ marginTop: "-190px" }}
+              className="w-full max-w-[420px] object-contain"
             />
           </div>
         </div>
-
-
       </div>
     </section>
   );

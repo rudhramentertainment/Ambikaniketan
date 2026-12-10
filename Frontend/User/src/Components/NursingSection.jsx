@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import React from "react";
+import PhotoSlider from "./PhotoSlider";
 import { useTranslation } from "react-i18next";
 
 const NursingSection = () => {
@@ -11,81 +11,33 @@ const NursingSection = () => {
     "/Nursing/nursing05.jpg",
   ]; // ✅ Replace with actual nursing college images
 
-  const [current, setCurrent] = useState(0);
-
-  const prevSlide = () => {
-    setCurrent((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
-  };
-
-  const nextSlide = () => {
-    setCurrent((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-  };
-
   return (
-    <section
-      className="relative w-full min-h-screen flex items-center justify-center text-white overflow-hidden"
-      style={{
-        backgroundImage: "url('/Nursing/nursing00.jpg')", // ✅ Replace with your background image
-        backgroundSize: "cover",
-        backgroundRepeat: "no-repeat",
-        backgroundPosition: "center",
-      }}
-    >
-      {/* 🔥 Dark Overlay for better contrast */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70"></div>
-
-      <div className="relative container mx-auto px-6 md:px-12 z-10 flex flex-col md:flex-row items-center justify-between gap-10">
-        {/* Left Content */}
-        <div className="max-w-lg text-left">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">
+    <>
+    <PhotoSlider
+      className="bg-paper pt-10 md:pt-12 pb-12 md:pb-20"
+      heading={
+        <>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-ink leading-[1.02]">
             {t("nursingSection.title")}
-          </h2>
-          <p className="text-sm md:text-base leading-relaxed mb-6 opacity-90">
-            {t("nursingSection.desc")}
-          </p>
-          <button className="bg-[#5A2D34] hover:bg-[#421f25] transition px-6 py-3 rounded-lg text-white font-semibold shadow-lg">
+          </h1>
+          <button type="button" className="mt-8 inline-flex items-center min-h-12 px-7 btn-primary font-bold active:translate-y-px">
             {t("nursingSection.exploreBtn")}
           </button>
-        </div>
+        </>
+      }
+      slides={slides.map((src) => ({ src, alt: "Nursing College" }))}
+    />
 
-        {/* Right Carousel - Transparent Background */}
-        <div className="relative w-full md:w-1/2 max-w-lg rounded-2xl overflow-hidden shadow-lg">
-          <img
-            src={slides[current]}
-            alt="Nursing College"
-            className="w-full h-72 md:h-96 object-cover rounded-2xl"
-          />
-
-          {/* Left Arrow */}
-          <button
-            onClick={prevSlide}
-            className="absolute top-1/2 -translate-y-1/2 left-3 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full shadow-md"
-          >
-            <ChevronLeft size={24} />
-          </button>
-
-          {/* Right Arrow */}
-          <button
-            onClick={nextSlide}
-            className="absolute top-1/2 -translate-y-1/2 right-3 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full shadow-md"
-          >
-            <ChevronRight size={24} />
-          </button>
-
-          {/* Dots */}
-          <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2">
-            {slides.map((_, index) => (
-              <span
-                key={index}
-                onClick={() => setCurrent(index)}
-                className={`w-3 h-3 rounded-full cursor-pointer transition-all ${current === index ? "bg-white" : "bg-gray-500/70"
-                  }`}
-              ></span>
-            ))}
-          </div>
+    <section className="w-full bg-paper pb-16 md:pb-24">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+        <div className="border-t border-rule pt-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <p className="lg:col-start-6 lg:col-span-7 text-xl text-ink-2 leading-relaxed max-w-[65ch]">
+            {t("nursingSection.desc")}
+          </p>
         </div>
       </div>
     </section>
+    </>
   );
 };
 

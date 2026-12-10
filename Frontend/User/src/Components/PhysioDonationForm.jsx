@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { useLoader } from "../context/LoaderContext.jsx";
 import { useTranslation } from "react-i18next";
 
+import Select from "./Select";
 const PhysioDonationForm = () => {
     const { t } = useTranslation();
     const [showTerms, setShowTerms] = useState(false);
@@ -92,11 +93,10 @@ const PhysioDonationForm = () => {
         if (!donorName) return toast.error("Enter donor name.");
         if (!donorEmail || !isValidEmail(donorEmail)) return toast.error("Enter a valid email.");
         if (!donorPhone || !isValidPhone(donorPhone)) return toast.error("Enter a 10-digit mobile number.");
-        if (!want80G || !wantVisit || !wantUpdates) return toast.error("Please check all three certificates/updates boxes.");
 
         try {
             showLoader();
-            const payload = {
+            const payload = { want80G, wantVisit, wantUpdates,
                 amount, donorName, donorEmail, donorPhone, purpose,
                 notes: { sevaDate, dob }
             };
@@ -127,7 +127,7 @@ const PhysioDonationForm = () => {
                         hideLoader();
                     }
                 },
-                theme: { color: "#8D2032" },
+                theme: { color: "#1F6B3F" },
             };
             new window.Razorpay(options).open();
         } catch (err) {
@@ -153,18 +153,19 @@ const PhysioDonationForm = () => {
     };
 
     return (
-        <section id="physio-donation-form" className="w-full bg-white py-12 px-4">
-            <div className="max-w-3xl mx-auto bg-white p-6 sm:p-10 rounded-3xl border border-[#D9A7A7] shadow-lg">
+        <section id="physio-donation-form" className="w-full bg-paper-2 py-16 md:py-24 px-4 sm:px-6 lg:px-16">
+            <div className="mx-auto max-w-[1440px] grid gap-10 lg:gap-16 lg:grid-cols-12 items-start">
                 {/* Refined Header Design */}
-                <div className="text-center mb-10">
-                    <h2 className="text-3xl text-[#8D2032] font-bold mb-2 uppercase tracking-tight">
+                <div className="lg:col-span-4 min-w-0">
+                    <h2 className="text-3xl md:text-4xl text-ink font-extrabold mb-4">
                         {t("physioDonation.title")}
                     </h2>
-                    <p className="text-[#8D2032] font-medium opacity-100 italic">
+                    <p className="text-lg text-ink-2 italic max-w-[40ch]">
                         {t("physioDonation.subtitle")}
                     </p>
-                    <div className="w-20 h-1 bg-[#8D2032] mx-auto mt-4 rounded-full opacity-20"></div>
                 </div>
+
+                <div className="lg:col-span-8 min-w-0">
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                     <input
@@ -172,16 +173,17 @@ const PhysioDonationForm = () => {
                         value={amountTop}
                         onChange={(e) => setAmountTop(e.target.value)}
                         placeholder={t("donationForm.amountPlaceholder")}
-                        className="p-3 border border-[#D9A7A7] rounded-xl bg-white outline-none focus:ring-2 focus:ring-[#8D2032]/20"
+                        aria-label={t("donationForm.amountPlaceholder")}
+                        className="field text-base"
                     />
-                    <select
-                        className="p-3 border border-[#D9A7A7] rounded-xl bg-white outline-none focus:ring-2 focus:ring-[#8D2032]/20"
+                    <Select
+                        aria-label={t("donationForm.selectPurpose")}
                         value={dropdownPurpose}
                         onChange={(e) => setDropdownPurpose(e.target.value)}
                     >
                         <option value="">{t("donationForm.selectPurpose")}</option>
                         {dropdownOptions.map(p => <option key={p.key} value={p.key}>{p.label}</option>)}
-                    </select>
+                    </Select>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
@@ -190,32 +192,36 @@ const PhysioDonationForm = () => {
                         value={manualAnyAmount}
                         onChange={(e) => setManualAnyAmount(e.target.value)}
                         placeholder={t("donationForm.anyAmountPlaceholder")}
-                        className="p-3 border border-[#D9A7A7] rounded-xl bg-white outline-none"
+                        aria-label={t("donationForm.anyAmountPlaceholder")}
+                        className="field text-base"
                     />
                     <input
                         type="text"
                         value={manualPurposeAny}
                         onChange={(e) => setManualPurposeAny(e.target.value)}
                         placeholder={t("donationForm.purposePlaceholder")}
-                        className="p-3 border border-[#D9A7A7] rounded-xl bg-white outline-none"
+                        aria-label={t("donationForm.purposePlaceholder")}
+                        className="field text-base"
                     />
                 </div>
 
-                <h3 className="font-bold text-[#5A2D34] mb-4 text-lg">{t("donationForm.donorDetails")}</h3>
+                <h3 className="text-2xl font-extrabold text-ink mb-4">{t("donationForm.donorDetails")}</h3>
                 <div className="space-y-4 mb-8">
                     <input
                         type="text"
                         value={donorName}
                         onChange={(e) => setDonorName(e.target.value)}
                         placeholder={t("donationForm.donorName")}
-                        className="w-full p-3 border border-[#D9A7A7] rounded-xl bg-white outline-none"
+                        aria-label={t("donationForm.donorName")}
+                        className="field text-base"
                     />
                     <input
                         type="email"
                         value={donorEmail}
                         onChange={(e) => setDonorEmail(e.target.value)}
                         placeholder={t("donationForm.emailId")}
-                        className="w-full p-3 border border-[#D9A7A7] rounded-xl bg-white outline-none"
+                        aria-label={t("donationForm.emailId")}
+                        className="field text-base"
                     />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <input
@@ -223,64 +229,68 @@ const PhysioDonationForm = () => {
                             value={donorPhone}
                             onChange={(e) => setDonorPhone(e.target.value)}
                             placeholder={t("donationForm.mobileNumber")}
-                            className="w-full p-3 border border-[#D9A7A7] rounded-xl bg-white outline-none"
+                        aria-label={t("donationForm.mobileNumber")}
+                            className="field text-base"
                         />
                         <input
                             type="text"
                             value={sevaDate}
                             onChange={(e) => setSevaDate(e.target.value)}
                             placeholder="Seva Date (DD/MM/YYYY)"
-                            className="w-full p-3 border border-[#D9A7A7] rounded-xl bg-white outline-none"
+                            className="field text-base"
                         />
                     </div>
                 </div>
 
-                <div className="space-y-3 mb-8 text-[#5A2D34]">
+                <div className="space-y-1 mb-8 text-ink-2">
                     {[
                         { state: want80G, set: setWant80G, label: t("donationForm.receive80G") },
                         { state: wantVisit, set: setWantVisit, label: t("oldAgeDonation.visitFacility") || "I would like to visit the Facility" },
                         { state: wantUpdates, set: setWantUpdates, label: t("donationForm.receiveUpdates") }
                     ].map((cb, i) => (
-                        <label key={i} className="flex items-center space-x-3 cursor-pointer group">
+                        <label key={i} className="flex items-center gap-3 min-h-11 cursor-pointer group">
                             <input
                                 type="checkbox"
                                 checked={cb.state}
                                 onChange={(e) => cb.set(e.target.checked)}
-                                className="w-5 h-5 accent-[#8D2032]"
+                                className="w-5 h-5 accent-ink"
                             />
-                            <span className="group-hover:text-[#8D2032] transition-colors">{cb.label}</span>
+                            <span className="group-hover:text-ink">{cb.label}</span>
                         </label>
                     ))}
                 </div>
 
-                <p className="text-sm text-gray-600 mb-8 italic">
+                <p className="text-sm text-ink-2 mb-8">
                     {t("donationForm.termsConsentText")}{" "}
-                    <button onClick={() => setShowTerms(true)} className="underline text-[#8D2032]">
+                    <button type="button" onClick={() => setShowTerms(true)} className="underline underline-offset-4 decoration-1 text-ink hover:text-accent">
                         {t("donationForm.termsLink")}
                     </button>.
                 </p>
 
                 <button
+                    type="button"
                     onClick={handleDonate}
-                    className="w-full bg-[#8D2032] hover:bg-[#711928] text-white font-bold py-4 rounded-2xl shadow-lg transition-all transform hover:scale-[1.01]"
+                    className="w-full min-h-12 btn-primary font-bold text-lg active:translate-y-px"
                 >
                     {t("donationForm.donateNow")}
                 </button>
             </div>
+            </div>
 
             {showTerms && (
-                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[100] p-4">
-                    <div className="bg-white rounded-3xl max-w-2xl w-full p-8 shadow-2xl animate-in fade-in zoom-in duration-200">
-                        <h2 className="text-2xl font-bold text-[#8D2032] mb-6">{t("donationForm.termsTitle")}</h2>
-                        <div className="space-y-4 text-gray-700 max-h-[60vh] overflow-y-auto pr-2">
+                <div role="dialog" aria-modal="true" className="fixed inset-0 bg-ink/60 flex items-center justify-center z-[100] p-4">
+                    <div className="panel max-w-2xl w-full p-8">
+                        <h2 className="text-3xl font-extrabold text-ink mb-6">{t("donationForm.termsTitle")}</h2>
+                        <div className="space-y-4 text-ink-2 max-h-[60vh] overflow-y-auto pr-2">
                             <p>{t("donationForm.term1")}</p>
                             <p>{t("physioDonation.term2")}</p>
                             <p>{t("donationForm.term3")}</p>
                             <p>{t("donationForm.term4")}</p>
                         </div>
                         <button
+                            type="button"
                             onClick={() => setShowTerms(false)}
-                            className="mt-8 w-full bg-[#8D2032] text-white py-3 rounded-xl font-bold transition-opacity hover:opacity-90"
+                            className="mt-8 w-full min-h-12 btn-secondary"
                         >
                             {t("donationForm.closeBtn")}
                         </button>

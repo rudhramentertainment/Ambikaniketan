@@ -7,7 +7,7 @@ import HelpUs from "../Components/HelpUs";
 
 const Donation = () => {
     return (
-        <div className="flex flex-col min-h-screen">
+        <div className="flex flex-col min-h-svh">
             <Header />
             <HelpUs />
             <Footer />

@@ -229,11 +229,11 @@ const CharitableMediaGallery = () => {
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#8D2032]/10 text-[#8D2032] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ink/10 text-ink text-xs font-bold mb-3">
             <Image size={14} />
             {t("charitableGallery.badge") || "COMMUNITY SERVICE SHOWCASE"}
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#8D2032] tracking-tight mb-4">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-ink tracking-tight mb-4">
             {t("charitableGallery.title") || "Photos & Videos of Charitable Activities"}
           </h2>
           <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed">
@@ -248,10 +248,10 @@ const CharitableMediaGallery = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition duration-200 cursor-pointer ${
                 activeTab === tab.id
-                  ? "bg-[#8D2032] text-white shadow-md scale-105"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  ? "bg-accent text-accent-ink shadow-sm"
+                  : "bg-paper text-ink-2 border border-rule-2 hover:border-orange-300"
               }`}
             >
               {tab.label}
@@ -266,28 +266,28 @@ const CharitableMediaGallery = () => {
               <div
                 key={item.id}
                 onClick={() => openModal(item, idx)}
-                className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 cursor-pointer flex flex-col"
+                className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 cursor-pointer flex flex-col"
               >
                 <div className="relative h-56 sm:h-60 overflow-hidden bg-gray-100">
                   <img
                     src={item.src}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-500"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <span className="bg-white/90 text-[#8D2032] rounded-full p-3 shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                    <span className="bg-white/90 text-ink rounded-full p-3 shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform">
                       <Eye size={20} />
                     </span>
                   </div>
-                  <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-sm text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                  <div className="absolute top-3 left-3 bg-black/60 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
                     {item.facility}
                   </div>
                 </div>
 
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-sm font-bold text-gray-900 group-hover:text-[#8D2032] transition-colors mb-1">
+                    <h3 className="text-sm font-bold text-gray-900 group-hover:text-ink transition-colors mb-1">
                       {item.title}
                     </h3>
                     <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">
@@ -304,11 +304,7 @@ const CharitableMediaGallery = () => {
         {(activeTab === "videos" || activeTab === "all") && (
           <div className={`${activeTab === "all" ? "mt-16 pt-12 border-t border-gray-100" : ""}`}>
             <div className="text-center max-w-2xl mx-auto mb-8">
-              <div className="inline-flex items-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider mb-2">
-                <Video size={16} />
-                Video Documentation
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#8D2032]">
+              <h3 className="text-2xl sm:text-3xl font-bold text-ink">
                 {t("charitableGallery.videoHeading") || "Charitable & Humanitarian Work in Action"}
               </h3>
               <p className="text-xs sm:text-sm text-gray-600 mt-2">
@@ -326,7 +322,7 @@ const CharitableMediaGallery = () => {
                   <div className="relative w-full pb-[56.25%] bg-black">
                     <iframe
                       className="absolute inset-0 w-full h-full"
-                      src={`https://www.youtube.com/embed/${vid.youtubeId}`}
+                      src={`https://www.youtube-nocookie.com/embed/${vid.youtubeId}`}
                       title={vid.title}
                       frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -334,7 +330,7 @@ const CharitableMediaGallery = () => {
                     />
                   </div>
                   <div className="p-5">
-                    <span className="text-[11px] font-bold text-[#8D2032] bg-[#8D2032]/10 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[11px] font-bold text-ink bg-ink/10 px-2.5 py-0.5 rounded-full">
                       {vid.facility}
                     </span>
                     <h4 className="text-base font-bold text-gray-900 mt-2 mb-1">
@@ -348,7 +344,7 @@ const CharitableMediaGallery = () => {
               ))}
 
               {/* YouTube Channel link card */}
-              <div className="bg-gradient-to-br from-[#8D2032] to-[#691825] text-white rounded-3xl p-8 flex flex-col justify-between shadow-lg">
+              <div className="bg-gradient-to-br from-ink to-ink-2 text-white rounded-3xl p-8 flex flex-col justify-between shadow-lg">
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
                     <Video size={24} className="text-yellow-300" />
@@ -379,7 +375,7 @@ const CharitableMediaGallery = () => {
       {selectedMedia && (
         <div
           onClick={closeModal}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -422,17 +418,17 @@ const CharitableMediaGallery = () => {
             {/* Caption & Details */}
             <div className="p-6 bg-stone-900 text-white border-t border-white/10">
               <div className="flex items-center justify-between gap-4 mb-1">
-                <span className="text-xs font-bold text-yellow-300 uppercase tracking-wider">
+                <span className="text-xs font-bold text-yellow-300">
                   {selectedMedia.facility}
                 </span>
-                <span className="text-xs text-stone-400">
+                <span className="text-xs text-muted">
                   {selectedIndex + 1} of {filteredMedia.length}
                 </span>
               </div>
               <h3 className="text-lg font-bold text-white mb-2">
                 {selectedMedia.title}
               </h3>
-              <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-muted leading-relaxed">
                 {selectedMedia.caption}
               </p>
             </div>

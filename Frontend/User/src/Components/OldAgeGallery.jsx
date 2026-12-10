@@ -40,61 +40,51 @@ const OldAgeGallery = () => {
   }
 
   return (
-    <section className="bg-[#f9f0dc] py-12 px-4 sm:px-8 lg:px-16">
-      <h2 className="text-center text-xl md:text-2xl lg:text-3xl font-semibold text-red-900 mb-8">
-        Old Age Gallery
-      </h2>
+    <section className="bg-paper-2 py-16 md:py-24">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+        <div className=" mb-10 flex flex-wrap items-end justify-between gap-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-ink">Old Age Gallery</h2>
+          <div className="custom-pagination custom-swiper-pagination !w-auto"></div>
+        </div>
 
-      <div className="max-w-5xl mx-auto">
         <Swiper
           modules={[Pagination]}
           pagination={{ clickable: true, el: ".custom-pagination" }}
-          spaceBetween={20}
+          spaceBetween={24}
           className="w-full"
         >
           {photos.map((photo, index) => (
             <SwiperSlide key={photo._id || index}>
-              <div className="w-full flex flex-col items-center">
-
-                {/* ✅ Main Photo */}
-                <div className="w-full sm:w-3/4 md:w-2/3 lg:w-1/2 aspect-square mx-auto">
+              <div className="grid gap-6 lg:gap-10 lg:grid-cols-12 items-start">
+                <div className="lg:col-span-8 min-w-0 aspect-[3/2] bg-paper-3 overflow-hidden">
                   <img
                     src={`${BASE_URL}${photo.imageUrl}`}
                     alt={photo.title || `Old Age ${index + 1}`}
-                    className="w-full h-full object-cover rounded-lg shadow-lg"
+                    className="w-full h-full object-cover"
                   />
                 </div>
 
-                {/* ✅ 3 Thumbnails */}
-                <div className="grid grid-cols-3 gap-4 mt-4 w-full sm:w-3/4 md:w-2/3 lg:w-1/2">
-                  {photos
-                    .slice(index, index + 3)
-                    .map((thumb, thumbIndex) => (
-                      <div
-                        key={thumb._id || thumbIndex}
-                        className="aspect-square w-full"
-                      >
-                        <img
-                          src={`${BASE_URL}${thumb.imageUrl}`}
-                          alt={`Thumbnail ${thumbIndex + 1}`}
-                          className="w-full h-full object-cover rounded-lg shadow"
-                        />
-                      </div>
-                    ))}
+                <div className="lg:col-span-4 min-w-0">
+                  {photo.title && <h3 className="text-2xl font-extrabold text-ink">{photo.title}</h3>}
+                  {photo.description && <p className="mt-3 text-lg text-ink-2 leading-relaxed max-w-[50ch]">{photo.description}</p>}
+                  <div className="grid grid-cols-3 gap-3 mt-6">
+                    {photos
+                      .slice(index, index + 3)
+                      .map((thumb, thumbIndex) => (
+                        <div key={thumb._id || thumbIndex} className="aspect-square w-full bg-paper-3 overflow-hidden">
+                          <img
+                            src={`${BASE_URL}${thumb.imageUrl}`}
+                            alt={`Thumbnail ${thumbIndex + 1}`}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      ))}
+                  </div>
                 </div>
-
-                {/* ✅ Caption */}
-                <p className="mt-4 text-center text-gray-700 text-sm md:text-base">
-                  {photo.title} – {photo.description}
-                </p>
-
               </div>
             </SwiperSlide>
           ))}
         </Swiper>
-
-        {/* ✅ Pagination */}
-        <div className="custom-pagination flex justify-center mt-6"></div>
       </div>
     </section>
   );

@@ -4,30 +4,18 @@ import { useTranslation } from 'react-i18next'
 const AboutNursing = () => {
   const { t } = useTranslation();
   return (
-    <section
-      className="relative w-full  text-[#8D2032] px-4 sm:px-8 md:px-16 py-12 md:py-20"
-      style={{
-        backgroundImage: "url('/donationtexture.png')",
-        backgroundRepeat: "repeat",
-        backgroundSize: "contain",
-      }}
-    >
-      {/* Overlay for better text visibility */}
-      <div className="absolute inset-0 "></div>
-
-      <div className="relative max-w-5xl mx-auto text-center">
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-6">
-          {t("aboutNursing.title")}
-        </h2>
-        <p className="text-sm sm:text-base md:text-lg leading-relaxed text-justify">
-          {t("aboutNursing.p1")}
-        </p>
-        <p className="text-sm sm:text-base md:text-lg leading-relaxed text-justify mt-4">
-          {t("aboutNursing.p2")}
-        </p>
-        <p className="text-sm sm:text-base md:text-lg leading-relaxed text-justify mt-4">
-          {t("aboutNursing.p3")}
-        </p>
+    <section className="w-full bg-paper-2 py-16 md:py-24">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+        <div className=" grid gap-8 lg:gap-16 lg:grid-cols-12">
+          <h2 className="lg:col-span-4 text-3xl md:text-4xl font-extrabold text-ink">
+            {t("aboutNursing.title")}
+          </h2>
+          <div className="lg:col-span-8 space-y-5 text-lg text-ink-2 leading-relaxed max-w-[65ch]">
+            <p>{t("aboutNursing.p1")}</p>
+            <p>{t("aboutNursing.p2")}</p>
+            <p>{t("aboutNursing.p3")}</p>
+          </div>
+        </div>
       </div>
     </section>
   )

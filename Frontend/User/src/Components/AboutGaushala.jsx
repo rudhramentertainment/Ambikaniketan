@@ -18,25 +18,35 @@ const AboutGaushala = () => {
   };
 
   return (
-    <section className="w-full bg-white pb-16 px-4">
-      <div className="max-w-4xl mx-auto flex flex-col items-center">
-        <button
-          onClick={scrollToDonation}
-          className="bg-[#FF9100] hover:bg-[#E68200] text-white font-bold py-4 px-16 rounded-2xl text-xl shadow-md transition-all mb-12 uppercase tracking-wide"
-        >
-          {t("aboutGaushala.donateBtn")}
-        </button>
+    <>
+    <section className="w-full bg-paper pt-8 md:pt-10 pb-10">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+        <div className=" flex flex-wrap items-end justify-between gap-6">
+          <div className="min-w-0">
+            <h1 className="text-4xl md:text-5xl text-ink font-extrabold">
+              {t("aboutGaushala.title")}
+            </h1>
+            <p className="mt-3 text-xl text-ink-2 italic max-w-[60ch]">
+              {t("aboutGaushala.subtitle")}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={scrollToDonation}
+            className="inline-flex items-center justify-center min-h-12 px-10 btn-primary font-bold text-lg active:translate-y-px"
+          >
+            {t("aboutGaushala.donateBtn")}
+          </button>
+        </div>
+      </div>
+    </section>
+    <section className="w-full bg-paper pb-16 md:pb-24">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16 grid gap-10 lg:gap-16 lg:grid-cols-12 items-start">
 
         {/* Content Section */}
-        <div className="w-full text-[#5A2D34] text-left">
-          <h2 className="text-3xl text-[#8D2032] font-bold mb-2 uppercase tracking-tight">
-            {t("aboutGaushala.title")}
-          </h2>
-          <p className="text-lg text-[#8D2032] font-medium mb-6 italic opacity-90">
-            {t("aboutGaushala.subtitle")}
-          </p>
+        <div className="lg:col-start-5 lg:col-span-8 min-w-0 text-ink-2 text-left border-t border-rule pt-8">
 
-          <div className="space-y-5 text-base leading-relaxed opacity-95 mb-8">
+          <div className="space-y-5 text-lg leading-relaxed mb-10 max-w-[65ch]">
             <p>
               {t("aboutGaushala.p1")}
             </p>
@@ -47,7 +57,7 @@ const AboutGaushala = () => {
               {t("aboutGaushala.p3")}
             </p>
 
-            <h3 className="text-xl text-[#8D2032] font-bold pt-4">{t("aboutGaushala.visionTitle")}</h3>
+            <h3 className="text-2xl md:text-3xl text-ink font-extrabold pt-6">{t("aboutGaushala.visionTitle")}</h3>
             <p>
               {t("aboutGaushala.visionP1")}
             </p>
@@ -60,15 +70,15 @@ const AboutGaushala = () => {
           </div>
 
           {/* Stats Table */}
-          <div className="w-full border border-[#D9A7A7] rounded-sm overflow-hidden">
+          <div className="w-full max-w-[65ch] border-t border-b border-rule">
             <table className="w-full border-collapse">
               <tbody>
                 {stats.map((stat, index) => (
-                  <tr key={index} className="border-b border-[#D9A7A7] last:border-b-0">
-                    <td className="py-2 px-4 text-[#5A2D34] font-medium border-r border-[#D9A7A7] w-[65%] sm:w-[70%]">
+                  <tr key={index} className="border-b border-rule last:border-b-0">
+                    <td className="py-3 pr-4 text-ink-2 w-[65%] sm:w-[70%]">
                       {stat.label}
                     </td>
-                    <td className="py-2 px-4 text-[#5A2D34] text-center w-[35%] sm:w-[30%]">
+                    <td className="py-3 pl-4 text-ink font-bold text-right tabular-nums w-[35%] sm:w-[30%]">
                       {stat.value}
                     </td>
                   </tr>
@@ -79,6 +89,7 @@ const AboutGaushala = () => {
         </div>
       </div>
     </section>
+    </>
   );
 };
 

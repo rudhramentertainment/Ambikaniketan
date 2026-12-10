@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Plus, Minus } from "lucide-react";
 
 const VisitorsGuide = () => {
   const [openSection, setOpenSection] = useState("daily");
@@ -19,7 +20,7 @@ const VisitorsGuide = () => {
           <p>{t("visitorsGuide.eveningAarti")}</p>
           <p>{t("visitorsGuide.bhog")}</p>
           <p>{t("visitorsGuide.timings")}</p>
-          <p className="mt-4 italic text-sm text-gray-600 border-t pt-2">
+          <p className="mt-4 text-base text-muted border-t border-rule pt-3">
             {t("visitorsGuide.traditions")}
           </p>
         </div>
@@ -33,7 +34,7 @@ const VisitorsGuide = () => {
           <p>{t("visitorsGuide.railway")}</p>
           <p>{t("visitorsGuide.airport")}</p>
           <div className="mt-3">
-            <a href="https://www.google.com/maps?cid=11856937485652541577&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=IN&source=embed" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline font-medium">{t("visitorsGuide.mapLink")}</a>
+            <a href="https://www.google.com/maps?cid=11856937485652541577&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=IN&source=embed" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 font-bold text-ink underline underline-offset-4 decoration-1 hover:text-accent">{t("visitorsGuide.mapLink")}</a>
           </div>
         </div>
       )
@@ -42,9 +43,9 @@ const VisitorsGuide = () => {
       id: "accommodation",
       title: t("visitorsGuide.accommodation"),
       content: (
-        <div className="space-y-3 font-medium">
+        <div className="space-y-3">
           <p className="font-normal">{t("visitorsGuide.accDetails")}</p>
-          <div className="bg-[#f8f1e3]/50 p-4 rounded-xl border-l-4 border-[#8D2032]">
+          <div className="border-l-4 border-accent pl-4 tabular-nums">
             <p>{t("visitorsGuide.phone")}</p>
             <p>{t("visitorsGuide.email")}</p>
           </div>
@@ -57,14 +58,14 @@ const VisitorsGuide = () => {
       content: (
         <div className="space-y-3">
           <p>{t("visitorsGuide.heldOn")}</p>
-          <div className="font-bold text-[#8D2032] space-y-1">
+          <div className="font-bold text-ink space-y-1">
             <p>{t("visitorsGuide.poonam")}</p>
             <p>{t("visitorsGuide.saalgiri")}</p>
           </div>
           <p className="mt-4">{t("visitorsGuide.invite")}</p>
-          <div className="mt-6 p-4 bg-gray-50 rounded-xl border-t border-gray-100 italic text-sm">
+          <div className="mt-6 border-t border-rule pt-4 text-base">
             <p>{t("visitorsGuide.sponsor")}</p>
-            <p className="font-bold text-[#8D2032] mt-1">+91 261 2000900</p>
+            <p className="font-bold text-ink mt-1 tabular-nums">+91 261 2000900</p>
             <p>admin@santsurat.org</p>
           </div>
         </div>
@@ -73,73 +74,41 @@ const VisitorsGuide = () => {
   ];
 
   return (
-    <section className="relative bg-[#ffffff] py-16 md:py-20">
-      <div className="container mx-auto px-4 md:px-8 max-w-4xl">
-        {/* Title */}
-        <h2 className="text-3xl md:text-4xl font-bold text-[#8D2032] text-center mb-10">
-          {t("visitorsGuide.title")}
-        </h2>
+    <section className="bg-paper py-20 md:py-28">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+        <div className=" grid gap-10 lg:grid-cols-12">
+          <h2 className="lg:col-span-4 text-3xl md:text-4xl font-extrabold text-ink">
+            {t("visitorsGuide.title")}
+          </h2>
 
-        {/* Accordion Sections */}
-        <div className="space-y-4 mb-8">
-          {sections.map((section) => (
-            <div
-              key={section.id}
-              className="bg-[#f5e6d3] rounded-2xl shadow-md overflow-hidden transition-all duration-300"
-            >
-              {/* Accordion Header */}
-              <button
-                onClick={() => toggleSection(section.id)}
-                className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-[#f0dcc4] transition-colors duration-200"
-              >
-                <h3 className="text-base md:text-lg font-bold text-[#8D2032] uppercase tracking-wide">
-                  {section.title}
-                </h3>
-                <svg
-                  className={`w-6 h-6 text-[#8D2032] transform transition-transform duration-300 ${openSection === section.id ? "rotate-180" : ""
-                    }`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </button>
-
-              {/* Accordion Content */}
-              <div
-                className={`overflow-hidden transition-all duration-300 ${openSection === section.id ? "max-h-96" : "max-h-0"
-                  }`}
-              >
-                <div className="px-6 py-4 bg-white">
-                  <div className="text-sm md:text-base text-gray-700 leading-relaxed">
-                    {section.content}
-                  </div>
+          {/* Ruled rows; one open at a time */}
+          <div className="lg:col-span-8 border-t border-rule">
+            {sections.map((section) => {
+              const open = openSection === section.id;
+              return (
+                <div key={section.id} className="border-b border-rule">
+                  <h3 className="m-0">
+                    <button
+                      type="button"
+                      onClick={() => toggleSection(section.id)}
+                      aria-expanded={open}
+                      aria-controls={`vg-${section.id}`}
+                      className="w-full flex items-center justify-between gap-6 py-6 text-left text-2xl md:text-3xl font-extrabold text-ink hover:text-accent"
+                    >
+                      <span className="inline-block lowercase first-letter:uppercase">{section.title}</span>
+                      {open ? <Minus size={24} aria-hidden="true" className="flex-shrink-0" /> : <Plus size={24} aria-hidden="true" className="flex-shrink-0" />}
+                    </button>
+                  </h3>
+                  {open && (
+                    <div id={`vg-${section.id}`} className="pb-8 text-lg text-ink-2 leading-relaxed max-w-[62ch] font-body">
+                      {section.content}
+                    </div>
+                  )}
                 </div>
-              </div>
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
-
-        {/* 3D Interactive Google Map */}
-        {/* <div className="w-full rounded-2xl overflow-hidden shadow-xl">
-          <iframe
-            title="Temple Location - 3D View"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.3847!2d72.7905581!3d21.1783195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04ddcaef031f9%3A0xa48c4dd28c554089!2sShri%20Ambika%20Niketan%20Mandir!5e0!3m2!1sen!2sin!4v1705920000000!5m2!1sen!2sin"
-            width="100%"
-            height="400"
-            style={{ border: 0 }}
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="w-full"
-          ></iframe>
-        </div> */}
       </div>
     </section>
   );
@@ -154,7 +123,7 @@ export default VisitorsGuide;
 // const VisitorsGuide = () => {
 //   return (
 //     <section
-//       className="relative bg-[#8D2032] py-12 text-white"
+//       className="relative bg-ink py-12 text-white"
 //       style={{
 //         backgroundImage: `url('/ganesh ji.png')`,
 //         backgroundRepeat: "no-repeat",
@@ -235,8 +204,8 @@ export default VisitorsGuide;
 
 //           {/* Right Side Map (centered vertically) */}
 //           <div className="flex items-center justify-center">
-//             <div className="bg-[#f5d49c] shadow-lg rounded-md overflow-hidden w-full md:w-[90%]">
-//               <h3 className="text-center text-lg md:text-xl font-semibold text-[#8D2032] py-3">
+//             <div className="bg-accent-soft shadow-lg rounded-md overflow-hidden w-full md:w-[90%]">
+//               <h3 className="text-center text-lg md:text-xl font-semibold text-ink py-3">
 //                 Temple Map
 //               </h3>
 //               <iframe

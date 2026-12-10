@@ -1,21 +1,15 @@
-import React, { useState } from "react";
-import {
-  FaFacebook,
-  FaInstagram,
-  FaYoutube,
-  FaAngleDown,
-  FaAngleUp,
-} from "react-icons/fa";
-import { BsBroadcastPin } from "react-icons/bs";
-import { HiMenu } from "react-icons/hi";
-import { MdClose } from "react-icons/md";
+import React, { useEffect, useRef, useState } from "react";
+import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
+import { ChevronDown, Menu, X, Radio } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { TRUST_INFO } from "../config/trustInfo";
 
+import Select from "./Select";
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sevaOpen, setSevaOpen] = useState(false);
+  const sevaRef = useRef(null);
   const location = useLocation();
   const { t, i18n } = useTranslation();
 
@@ -48,170 +42,141 @@ const Header = () => {
     setSevaOpen(false);
   };
 
+  // Close menus on route change, outside click and Escape.
+  useEffect(closeAllMenus, [location.pathname]);
+  useEffect(() => {
+    const onDown = (e) => sevaRef.current && !sevaRef.current.contains(e.target) && setSevaOpen(false);
+    const onKey = (e) => e.key === "Escape" && closeAllMenus();
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const linkBase = "block px-4 py-3 lg:px-3 lg:py-2 text-[0.9375rem] font-medium whitespace-nowrap border-b border-rule lg:border-0 lg:rounded-lg hover:text-accent lg:hover:bg-orange-50";
+  const social = "inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-2 hover:bg-orange-50 hover:text-accent";
+
   return (
-    <header className="w-full">
-      {/* Top Official Trust Info Bar for Google & Compliance */}
-      <div className="w-full bg-[#6d1725] text-white/95 text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 border-b border-white/10">
-        <div className="container mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="flex items-center gap-1.5">
-              <span className="font-semibold text-yellow-300">{t("footer.regNumber") || "Reg No:"}</span>
-              <span className="font-mono bg-black/25 px-1.5 py-0.5 rounded font-medium">{TRUST_INFO.regNumber}</span>
+    <header className="w-full bg-paper text-ink">
+      {/* Official trust details, kept for Google and compliance */}
+      <div className="w-full band-saffron text-xs">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span>
+              <span className="text-white/75">{t("footer.regNumber") || "Reg No:"}</span>{" "}
+              <span className="tabular-nums">{TRUST_INFO.regNumber}</span>
             </span>
-            <span className="flex items-center gap-1.5">
-              <span className="font-semibold text-yellow-300">{t("header.panNumber") || "PAN:"}</span>
-              <span className="font-mono bg-black/25 px-1.5 py-0.5 rounded font-medium tracking-wide">{TRUST_INFO.panNumber}</span>
+            <span>
+              <span className="text-white/75">{t("header.panNumber") || "PAN:"}</span>{" "}
+              <span className="tabular-nums">{TRUST_INFO.panNumber}</span>
             </span>
-            <span className="flex items-center gap-1.5">
-              <span className="font-semibold text-yellow-300">{t("header.charityId") || "Charity ID:"}</span>
-              <span className="font-mono bg-black/25 px-1.5 py-0.5 rounded font-medium tracking-wide">{TRUST_INFO.charityId}</span>
+            <span>
+              <span className="text-white/75">{t("header.charityId") || "Charity ID:"}</span>{" "}
+              <span className="tabular-nums">{TRUST_INFO.charityId}</span>
             </span>
-            <a
-              href={`mailto:${TRUST_INFO.officialEmail}`}
-              className="flex items-center gap-1 hover:text-yellow-200 transition-colors"
-            >
-              <span className="font-semibold text-yellow-300">{t("header.officialEmail") || "Email:"}</span>
-              <span className="underline decoration-dotted">{TRUST_INFO.officialEmail}</span>
+            <a href={`mailto:${TRUST_INFO.officialEmail}`} className="hover:text-white hover:underline">
+              <span className="text-white/75">{t("header.officialEmail") || "Email:"}</span>{" "}
+              <span className="underline underline-offset-2">{TRUST_INFO.officialEmail}</span>
             </a>
           </div>
-          <div className="flex items-center gap-3 ml-auto text-[11px]">
-            <Link
-              to="/non-discrimination-policy"
-              className="hidden sm:inline-flex items-center text-yellow-200 hover:text-white underline font-medium"
-            >
-              {t("footer.nonDiscrimination") || "Non-Discrimination Policy"}
-            </Link>
-          </div>
+          <Link to="/non-discrimination-policy" className="hidden sm:inline underline underline-offset-2 hover:text-white hover:underline">
+            {t("footer.nonDiscrimination") || "Non-Discrimination Policy"}
+          </Link>
         </div>
       </div>
 
-      {/* Top strip */}
-      <div className="w-full relative flex flex-col items-center justify-center header-bg">
-        <Link to="/">
-          <img
-            src="/Ambikaniketanlogo.png"
-            alt="Logo"
-            className="h-16 w-16 mt-3 md:h-20 md:w-20"
-          />
-        </Link>
-        <img
-          src="/sau nu karo kalyan.png"
-          alt="Tagline"
-          className="h-5 mt-1 md:h-6"
-        />
-      </div>
+      {/* Masthead bar: the mark at the edge, the destinations, the live darshan */}
+      <nav aria-label="Main" className="relative z-50 bg-paper border-b border-rule shadow-sm">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16 flex items-center justify-between gap-4 min-h-[76px]">
+          <Link to="/" aria-label={t("footer.trustName") || "Shri Ambika Niketan Trust"} className="flex items-center gap-3 shrink-0 py-2">
+            <img src="/Ambikaniketanlogo.png" alt="" width="56" height="56" className="h-12 w-12 md:h-14 md:w-14" />
+            <img src="/sau nu karo kalyan.png" alt="" width="160" height="24" className="hidden sm:block h-5 md:h-6 w-auto" />
+          </Link>
 
-      {/* Navbar */}
-      <nav className="relative z-50 bg-gradient-to-r from-orange-500 via-orange-400 to-orange-400 text-white shadow-md">
-        <div className="container mx-auto flex items-center justify-between px-4 py-2">
-          {/* Menu */}
           <div
-            className={`flex-col md:flex-row md:flex ${menuOpen ? "flex" : "hidden"
-              } absolute md:static top-full left-0 w-full md:w-auto bg-orange-500 md:bg-transparent font-semibold md:space-x-5`}
+            className={`${menuOpen ? "flex" : "hidden"} lg:flex flex-col lg:flex-row lg:items-center absolute lg:static top-full left-0 w-full lg:w-auto bg-paper border-b border-rule shadow-lg lg:shadow-none lg:border-0 lg:gap-1`}
           >
-            {menuItems.map((item, i) => (
-              <React.Fragment key={i}>
-                {item.isDropdown ? (
-                  <div className="relative group">
-                    <button
-                      className={`w-full md:w-auto px-4 py-3 text-left hover:text-yellow-200 flex justify-between items-center border-b md:border-0 border-white/40 transition-colors ${isSevaActive ? "text-yellow-300 font-bold" : ""
-                        }`}
-                      onClick={handleToggleSeva}
-                    >
-                      {item.name}{" "}
-                      <span className="ml-2">
-                        {sevaOpen ? (
-                          <FaAngleUp className="text-white" />
-                        ) : (
-                          <FaAngleDown className="text-white" />
-                        )}
-                      </span>
-                    </button>
-
-                    {/* Dropdown (under navbar for desktop, indented for mobile) */}
-                    {sevaOpen && (
-                      <div className="bg-orange-500 md:absolute md:top-full md:left-0 md:w-56 border-t border-white md:rounded-b-lg md:shadow-lg">
-                        {sevaItems.map((sub, j) => (
-                          <Link
-                            key={j}
-                            to={sub.path}
-                            onClick={closeAllMenus}
-                            className={`block px-6 md:px-4 py-2 pl-10 hover:bg-orange-600 text-white border-b md:border-0 border-white/20 transition-colors ${location.pathname === sub.path ? "bg-orange-600 text-yellow-300 font-bold" : ""
-                              }`}
-                          >
-                            {sub.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <Link
-                    to={item.path}
-                    onClick={closeAllMenus}
-                    className={`px-4 py-3 block hover:text-yellow-200 border-b md:border-0 border-white/40 transition-colors ${location.pathname === item.path ? "text-yellow-300 font-bold underline underline-offset-4 decoration-2" : ""
-                      }`}
+            {menuItems.map((item, i) =>
+              item.isDropdown ? (
+                <div key={i} className="relative" ref={sevaRef}>
+                  <button
+                    type="button"
+                    aria-expanded={sevaOpen}
+                    aria-haspopup="true"
+                    onClick={handleToggleSeva}
+                    className={`${linkBase} w-full lg:w-auto flex items-center justify-between gap-1 ${isSevaActive ? "text-accent" : ""}`}
                   >
                     {item.name}
-                  </Link>
-                )}
-
-                {/* Divider Line Between Items (only desktop view) */}
-                {i !== menuItems.length - 1 && (
-                  <div className="hidden md:block w-px h-6 bg-white/50 self-center"></div>
-                )}
-              </React.Fragment>
-            ))}
+                    <ChevronDown size={16} aria-hidden="true" className={sevaOpen ? "rotate-180" : ""} />
+                  </button>
+                  {sevaOpen && (
+                    <div className="lg:absolute lg:top-full lg:left-0 lg:mt-2 lg:w-64 bg-paper lg:rounded-xl lg:border lg:border-rule lg:shadow-lg lg:p-1" style={{ zIndex: "var(--z-dropdown)" }}>
+                      {sevaItems.map((sub, j) => (
+                        <Link
+                          key={j}
+                          to={sub.path}
+                          onClick={closeAllMenus}
+                          aria-current={location.pathname === sub.path ? "page" : undefined}
+                          className={`block px-8 lg:px-3 py-2.5 lg:rounded-lg border-b border-rule last:border-0 lg:border-0 hover:bg-orange-50 hover:text-accent ${location.pathname === sub.path ? "text-accent" : ""}`}
+                        >
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  key={i}
+                  to={item.path}
+                  onClick={closeAllMenus}
+                  aria-current={location.pathname === item.path ? "page" : undefined}
+                  className={`${linkBase} ${location.pathname === item.path ? "text-accent lg:bg-orange-50" : ""}`}
+                >
+                  {item.name}
+                </Link>
+              )
+            )}
           </div>
 
-          {/* Right Section */}
-          <div className="flex items-center space-x-3">
-            {/* Language Selector */}
-            <select
+          <div className="flex items-center gap-1 sm:gap-2">
+            <label className="sr-only" htmlFor="site-language">{t("header.language") || "Language"}</label>
+            <Select size="sm" align="right"
+              id="site-language"
               onChange={handleLanguageChange}
-              value={i18n.language}
-              className="bg-white/10 text-white text-sm font-semibold rounded-md px-2 py-1 outline-none focus:ring-1 focus:ring-white"
+              value={(i18n.resolvedLanguage || i18n.language || "en").slice(0, 2)}
             >
-              <option value="en" className="text-black">English</option>
-              <option value="hi" className="text-black">हिन्दी</option>
-              <option value="gu" className="text-black">ગુજરાતી</option>
-            </select>
-
-            <span className="hidden lg:block font-semibold text-xs xl:text-sm bg-white/10 px-2.5 py-1 rounded">
-              {t("header.regNumber")} <span className="font-mono">{TRUST_INFO.regNumber}</span>
-            </span>
-            <Link to="/live">
-              <button className="flex items-center space-x-1 bg-red-600 px-3 py-1 rounded-md font-semibold text-sm hover:bg-red-700">
-                <BsBroadcastPin /> <span>{t("header.live")}</span>
-              </button>
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="gu">ગુજરાતી</option>
+            </Select>
+            <Link
+              to="/live"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-error px-3 text-sm font-bold text-paper hover:bg-red-700"
+            >
+              <Radio size={16} aria-hidden="true" /> <span>{t("header.live")}</span>
             </Link>
-            <a
-              href="https://www.instagram.com/shriambikaniketantrust"
-              target="_blank"
-              rel="noopener noreferrer"
+            <div className="hidden xl:flex items-center">
+              <a href="https://www.instagram.com/shriambikaniketantrust" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={social}>
+                <FaInstagram size={20} aria-hidden="true" />
+              </a>
+              <a href="https://www.facebook.com/shriambikaniketansurat" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={social}>
+                <FaFacebook size={20} aria-hidden="true" />
+              </a>
+              <a href="https://www.youtube.com/@ambikaniketansurat" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className={social}>
+                <FaYoutube size={20} aria-hidden="true" />
+              </a>
+            </div>
+            <button
+              type="button"
+              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-orange-50"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
             >
-              <FaInstagram className="text-xl cursor-pointer hover:text-pink-300" />
-            </a>
-            <a
-              href="https://www.facebook.com/shriambikaniketansurat"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaFacebook className="text-xl cursor-pointer hover:text-blue-300" />
-            </a>
-            <a
-              href="https://www.youtube.com/@ambikaniketansurat"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaYoutube className="text-xl cursor-pointer hover:text-red-400" />
-            </a>
-          </div>
-
-          {/* Mobile Toggle */}
-          <div className="md:hidden">
-            <button onClick={() => setMenuOpen((prev) => !prev)}>
-              {menuOpen ? <MdClose size={30} /> : <HiMenu size={28} />}
+              {menuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -221,4 +186,3 @@ const Header = () => {
 };
 
 export default Header;
-

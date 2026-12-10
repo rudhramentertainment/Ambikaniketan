@@ -4,32 +4,13 @@ import { useTranslation } from "react-i18next";
 const Management = () => {
   const { t } = useTranslation();
   return (
-    <section
-      className="relative py-20 overflow-hidden"
-    >
-      {/* Top Right Mandala */}
-      <img
-        src="/decoration 1.png"
-        alt="Mandala Decoration"
-        className="absolute top-0 right-0 w-40 md:w-60 opacity-80 pointer-events-none select-none"
-      />
-
-      {/* Bottom Left Mandala */}
-      <img
-        src="/decoration 2.png"
-        alt="Mandala Decoration"
-        className="absolute bottom-0 left-0 w-40 md:w-60 opacity-80 pointer-events-none select-none"
-      />
-
-      {/* Main Container */}
-      <div className="container mx-auto px-6 md:px-12 relative z-10 text-center">
-        {/* Heading */}
-        <h2 className="text-2xl md:text-4xl font-bold text-[#8D2032] mb-10">
+    <section className="bg-paper py-16 md:py-24">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+        <h2 className=" mb-10 text-3xl md:text-4xl font-extrabold text-ink">
           {t("management.title")}
         </h2>
 
-        {/* White Box with Proper Image Fit */}
-        <div className="bg-white w-full max-w-4xl h-56 md:h-72 mx-auto mb-10 shadow-lg rounded-lg overflow-hidden">
+        <div className="w-full aspect-[16/9] md:aspect-[21/9] mb-10 overflow-hidden rounded-2xl bg-paper-3">
           <img
             src="/trustee1.jpg"
             alt="Management"
@@ -37,20 +18,13 @@ const Management = () => {
           />
         </div>
 
-        {/* Text Content */}
-        <div className="max-w-4xl mx-auto text-left text-[#8D2032] space-y-6 text-base md:text-lg leading-relaxed">
-          <p>
-            {t("management.p1")}
-          </p>
-          <p>
-            {t("management.p2")}
-          </p>
-          <p>
-            {t("management.p3")}
-          </p>
-          <p>
-            {t("management.p4")}
-          </p>
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <div className="lg:col-start-5 lg:col-span-8 min-w-0 text-ink-2 space-y-5 text-lg leading-relaxed max-w-[65ch]">
+            <p>{t("management.p1")}</p>
+            <p>{t("management.p2")}</p>
+            <p>{t("management.p3")}</p>
+            <p>{t("management.p4")}</p>
+          </div>
         </div>
       </div>
     </section>

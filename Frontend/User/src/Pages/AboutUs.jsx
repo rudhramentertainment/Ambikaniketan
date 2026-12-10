@@ -16,20 +16,14 @@ const Aboutus = () => {
   return (
     <>
       <Header />
-      <section
-        className="relative bg-cover bg-center py-12"
-        style={{
-          backgroundImage: `url('/bg texture.png')`,
-          backgroundBlendMode: 'multiply',
-        }}
-      >
-        <div className="container mx-auto px-6 md:px-12 max-w-7xl">
-          <div className="grid md:grid-cols-2 gap-10 items-stretch">
+      <section className="bg-paper py-12 md:py-20">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
             {/* Left Side - YouTube Video (height matches text column) */}
-            <div className="w-full rounded-lg shadow-lg overflow-hidden min-h-[280px]">
+            <div className="lg:col-span-7 min-w-0 w-full overflow-hidden rounded-2xl min-h-[280px] bg-ink">
               <iframe
                 className="w-full h-full"
-                src="https://www.youtube.com/embed/ljM08Ljrhhs"
+                src="https://www.youtube-nocookie.com/embed/ljM08Ljrhhs"
                 title="Shri Ambika Niketan Temple – Pujya Bharti Maiya"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -39,35 +33,36 @@ const Aboutus = () => {
             </div>
 
             {/* Right Side – Pujya Bharti Maiya content */}
-            <div className="text-center md:text-left flex flex-col justify-center">
+            <div className="lg:col-span-5 min-w-0 text-left flex flex-col justify-center">
               {/* Gujarati Title Image */}
               <img
                 src="/sau nu karo kalyan.png"
                 alt="સૌનું કરો કલ્યાણ"
-                className="mx-auto md:mx-0 w-[220px] md:w-[280px] mb-3"
+                className="w-[220px] md:w-[280px] mb-6"
               />
 
-              <p className="text-[#8D2032] font-bold text-lg mb-3">{t("aboutPage.pujyaTitle")}</p>
-
-              <p className="text-[#8D2032] text-sm md:text-base leading-relaxed mb-4 text-justify">
-                {t("aboutUsPage.bm_p1")}
-              </p>
-              <p className="text-[#8D2032] text-sm md:text-base leading-relaxed mb-4 text-justify">
-                {t("aboutUsPage.bm_p2")}
-              </p>
-              <p className="text-[#8D2032] text-sm md:text-base leading-relaxed mb-6 text-justify">
-                {t("aboutUsPage.bm_p3")}
-              </p>
+              <h1 className="text-ink font-extrabold text-4xl md:text-5xl mb-4">{t("aboutPage.pujyaTitle")}</h1>
 
               {/* Donate Button */}
-              <div className="mt-4 flex justify-center md:justify-start">
+              <div className="mt-2">
                 <Link
                   to="/donation"
-                  className="bg-[#FF9100] text-white font-bold py-3 px-10 rounded-2xl shadow-md hover:bg-[#FF8000] transition-all duration-300 uppercase tracking-wider text-sm sm:text-base"
+                  className="inline-flex items-center min-h-12 px-10 btn-primary font-bold text-lg active:translate-y-px"
                 >
                   {t("aboutPage.donate")}
                 </Link>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="bg-paper pb-16 md:pb-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+          <div className="border-t border-rule pt-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
+            <div className="lg:col-start-6 lg:col-span-7 space-y-5 text-xl text-ink-2 leading-relaxed max-w-[65ch]">
+              <p>{t("aboutUsPage.bm_p1")}</p>
+              <p>{t("aboutUsPage.bm_p2")}</p>
+              <p>{t("aboutUsPage.bm_p3")}</p>
             </div>
           </div>
         </div>

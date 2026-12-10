@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Heart, ShieldCheck, ArrowRight, Sparkles, LayoutGrid, SlidersHorizontal } from "lucide-react";
+import { Heart, ShieldCheck, LayoutGrid, SlidersHorizontal, ChevronLeft, ChevronRight } from "lucide-react";
 
 const Seva = () => {
   const { t } = useTranslation();
@@ -109,14 +109,14 @@ const Seva = () => {
     return (
       <section className="relative py-12 bg-gray-50">
         <div className="container mx-auto px-4 sm:px-6 md:px-10 max-w-6xl">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 text-[#8D2032]">
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 text-ink">
             Heritage & Historical Seva
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {images.map((src, idx) => (
               <div
                 key={idx}
-                className="overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition transform hover:scale-[1.02] bg-white border border-gray-100"
+                className="overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition transform bg-white border border-gray-100"
               >
                 <img
                   src={src}
@@ -131,238 +131,159 @@ const Seva = () => {
     );
   }
 
-  return (
-    <section
-      className="relative py-16 md:py-24 bg-[#fdfbf7] overflow-hidden"
-      style={{
-        backgroundImage: `radial-gradient(circle, rgba(141, 32, 50, 0.04) 1px, transparent 1px)`,
-        backgroundSize: "28px 28px",
-      }}
-    >
-      <div className="container mx-auto px-4 sm:px-6 md:px-10 max-w-7xl relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#8D2032]/10 border border-[#8D2032]/20 text-[#8D2032] text-xs font-bold uppercase tracking-wider mb-3">
-            {/* <Sparkles size={14} /> */}
-            {t("charitableSection.badge") || "PUBLIC CHARITABLE SERVICES"}
-          </div>
+  const primaryBtn = "inline-flex items-center justify-center gap-2 min-h-11 px-5 btn-primary font-bold active:translate-y-px";
+  const textLink = "inline-flex items-center min-h-11 text-ink font-bold underline underline-offset-4 decoration-1 hover:text-accent";
+  const toggleBtn = (on) =>
+    `inline-flex items-center gap-2 min-h-11 px-4 whitespace-nowrap text-sm font-bold border ${
+      on ? "bg-accent text-accent-ink border-accent" : "bg-paper text-ink-2 border-rule-2 hover:border-orange-300 hover:text-ink"
+    }`;
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#8D2032] tracking-tight mb-4">
+  return (
+    <section className="bg-paper py-20 md:py-28">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+
+        {/* Section head: the rule, the heading left, the standfirst and the view switch right */}
+        <div className=" grid gap-6 lg:grid-cols-12 mb-12 md:mb-16">
+          <h2 className="lg:col-span-6 text-3xl md:text-4xl font-extrabold text-ink">
             {t("charitableSection.title") || "Charitable & Humanitarian Seva"}
           </h2>
-
-          <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed">
-            {t("charitableSection.subtitle") ||
-              "Shri Ambika Niketan Trust operates dedicated social welfare, healthcare, and educational institutions serving all citizens equally without any discrimination on grounds of religion, caste, gender, creed, or background."}
-          </p>
-
-          {/* Toggle View for User Experience */}
-          <div className="flex items-center justify-center gap-2 mt-6">
-            <button
-              onClick={() => setViewMode("grid")}
-              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
-                viewMode === "grid"
-                  ? "bg-[#8D2032] text-white shadow-md"
-                  : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
-              }`}
-            >
-              <LayoutGrid size={14} />
-              {t("charitableSection.allActivitiesGrid") || "All Activities (Grid)"}
-            </button>
-            <button
-              onClick={() => setViewMode("carousel")}
-              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
-                viewMode === "carousel"
-                  ? "bg-[#8D2032] text-white shadow-md"
-                  : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
-              }`}
-            >
-              <SlidersHorizontal size={14} />
-              {t("charitableSection.focusCarousel") || "Focus Carousel"}
-            </button>
+          <div className="lg:col-span-6 lg:pt-2">
+            <p className="text-lg text-ink-2 leading-relaxed max-w-[60ch]">
+              {t("charitableSection.subtitle") ||
+                "Shri Ambika Niketan Trust operates dedicated social welfare, healthcare, and educational institutions serving all citizens equally without any discrimination on grounds of religion, caste, gender, creed, or background."}
+            </p>
+            <div className="flex flex-wrap items-center gap-2 mt-6" role="group">
+              <button type="button" onClick={() => setViewMode("grid")} aria-pressed={viewMode === "grid"} className={toggleBtn(viewMode === "grid")}>
+                <LayoutGrid size={16} aria-hidden="true" />
+                {t("charitableSection.allActivitiesGrid") || "All Activities (Grid)"}
+              </button>
+              <button type="button" onClick={() => setViewMode("carousel")} aria-pressed={viewMode === "carousel"} className={toggleBtn(viewMode === "carousel")}>
+                <SlidersHorizontal size={16} aria-hidden="true" />
+                {t("charitableSection.focusCarousel") || "Focus Carousel"}
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* View 1: Comprehensive Grid (Displays all charitable activities clearly) */}
+        {/* View 1: every seva in a three-across index */}
         {viewMode === "grid" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
             {sevaItems.map((item) => (
-              <div
-                key={item.id}
-                className={`group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${
-                  item.isFeatured ? "ring-2 ring-[#8D2032]/20" : ""
-                }`}
-              >
-                <div>
-                  {/* Image container */}
-                  <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-gray-100">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
-                    
-                    {/* Badge */}
-                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-[#8D2032] text-xs font-bold px-3 py-1 rounded-full shadow-xs">
-                      {item.badge}
-                    </div>
-
-                    {/* Title overlay */}
-                    <div className="absolute bottom-3 left-4 right-4 text-white">
-                      <h3 className="text-xl font-bold leading-snug drop-shadow-sm">
-                        {item.title}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* Body Content */}
-                  <div className="p-6">
-                    {/* Non-discrimination inclusion tag */}
-                    <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200/60 text-[11px] font-semibold px-2.5 py-1 rounded-lg mb-3">
-                      <ShieldCheck size={13} className="text-emerald-600 flex-shrink-0" />
-                      <span>{item.inclusionTag}</span>
-                    </div>
-
-                    <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                      {item.description}
-                    </p>
-                  </div>
+              <article key={item.id} className="flex flex-col min-w-0">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-paper-3">
+                  <img src={item.image} alt={item.title} loading="lazy" className="w-full h-full object-cover" />
                 </div>
-
-                {/* Card Action Buttons */}
-                <div className="p-6 pt-0 flex items-center justify-between gap-3 border-t border-gray-50 mt-auto">
-                  <Link
-                    to={item.link}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#8D2032] text-[#8D2032] text-xs font-bold hover:bg-[#8D2032] hover:text-white transition-colors"
-                  >
-                    <span>{t("charitableSection.learnMore") || "Learn More"}</span>
-                    <ArrowRight size={14} />
-                  </Link>
-                  <Link
-                    to={item.donateLink}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#8D2032] text-white text-xs font-bold hover:bg-[#a32b3d] transition-colors shadow-sm"
-                  >
-                    <Heart size={14} />
+                <p className="mt-5 text-sm text-muted">{item.badge}</p>
+                <h3 className="mt-1 text-2xl font-extrabold text-ink leading-tight">
+                  {item.title}
+                </h3>
+                <p className="mt-3 flex items-start gap-2 text-sm text-accent">
+                  <ShieldCheck size={16} aria-hidden="true" className="mt-0.5 flex-shrink-0" />
+                  <span>{item.inclusionTag}</span>
+                </p>
+                <p className="mt-3 text-base text-ink-2 leading-relaxed">
+                  {item.description}
+                </p>
+                <div className="mt-auto pt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <Link to={item.donateLink} className={primaryBtn}>
+                    <Heart size={16} aria-hidden="true" />
                     <span>{t("charitableSection.supportBtn") || "Support"}</span>
                   </Link>
+                  <Link to={item.link} className={textLink}>
+                    {t("charitableSection.learnMore") || "Learn More"}
+                  </Link>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         )}
 
-        {/* View 2: Focus Carousel */}
+        {/* View 2: one seva at a time, photograph left, text right */}
         {viewMode === "carousel" && (
-          <div className="relative w-full max-w-[95%] md:max-w-[75%] mx-auto">
-            <div className="relative w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
-              <div className="w-full h-[260px] sm:h-[360px] md:h-[450px] overflow-hidden relative">
-                <img
-                  src={activeItem.image}
-                  alt={activeItem.title}
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                />
-                <div className="absolute top-4 left-4 bg-white/95 text-[#8D2032] font-bold text-xs px-3 py-1.5 rounded-full shadow-md">
-                  {activeItem.badge}
-                </div>
+          <div>
+            <article className="grid gap-8 lg:grid-cols-12 items-start">
+              <div className="lg:col-span-7 aspect-[4/3] w-full overflow-hidden rounded-2xl bg-paper-3">
+                <img src={activeItem.image} alt={activeItem.title} className="w-full h-full object-cover" />
               </div>
-
-              <div className="p-6 sm:p-8 md:p-10 text-center">
-                <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold px-3 py-1 rounded-full mb-3">
-                  <ShieldCheck size={14} className="text-emerald-600" />
-                  <span>{activeItem.inclusionTag}</span>
-                </div>
-
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#8D2032] mb-3">
+              <div className="lg:col-span-5 min-w-0">
+                <p className="text-sm text-muted">{activeItem.badge}</p>
+                <h3 className="mt-1 text-2xl md:text-3xl font-extrabold text-ink leading-tight">
                   {activeItem.title}
                 </h3>
-
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-2xl mx-auto mb-6">
+                <p className="mt-4 flex items-start gap-2 text-sm text-accent">
+                  <ShieldCheck size={16} aria-hidden="true" className="mt-0.5 flex-shrink-0" />
+                  <span>{activeItem.inclusionTag}</span>
+                </p>
+                <p className="mt-4 text-lg text-ink-2 leading-relaxed max-w-[60ch]">
                   {activeItem.description}
                 </p>
-
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <Link
-                    to={activeItem.link}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#8D2032] text-white rounded-full text-xs sm:text-sm font-semibold hover:bg-[#a32b3d] transition-colors shadow-md"
-                  >
-                    <span>{t("charitableSection.learnMore") || "Explore Details"}</span>
-                    <ArrowRight size={15} />
-                  </Link>
-                  <Link
-                    to={activeItem.donateLink}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-amber-500 text-white rounded-full text-xs sm:text-sm font-semibold hover:bg-amber-600 transition-colors shadow-md"
-                  >
-                    <Heart size={15} />
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <Link to={activeItem.donateLink} className={primaryBtn}>
+                    <Heart size={16} aria-hidden="true" />
                     <span>{t("charitableSection.supportSeva") || "Support Seva"}</span>
+                  </Link>
+                  <Link to={activeItem.link} className={textLink}>
+                    {t("charitableSection.learnMore") || "Explore Details"}
                   </Link>
                 </div>
               </div>
+            </article>
 
-              {/* Prev / Next Arrows */}
-              <button
-                onClick={prevSlide}
-                className="absolute left-3 top-1/3 -translate-y-1/2 z-20 w-11 h-11 flex items-center justify-center bg-black/40 backdrop-blur-md text-white rounded-full hover:bg-[#8D2032] transition-all"
-                aria-label="Previous"
-              >
-                ‹
+            {/* Previous, position, next */}
+            <div className="mt-10 border-t border-rule pt-6 flex items-center gap-4">
+              <button type="button" onClick={prevSlide} aria-label="Previous" className="slider-arrow">
+                <ChevronLeft size={20} aria-hidden="true" />
               </button>
-              <button
-                onClick={nextSlide}
-                className="absolute right-3 top-1/3 -translate-y-1/2 z-20 w-11 h-11 flex items-center justify-center bg-black/40 backdrop-blur-md text-white rounded-full hover:bg-[#8D2032] transition-all"
-                aria-label="Next"
-              >
-                ›
+              <button type="button" onClick={nextSlide} aria-label="Next" className="slider-arrow">
+                <ChevronRight size={20} aria-hidden="true" />
               </button>
-            </div>
-
-            {/* Pagination Dots */}
-            <div className="flex justify-center mt-6 space-x-2">
-              {sevaItems.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentIndex(idx)}
-                  className={`h-2.5 rounded-full transition-all duration-300 ${
-                    currentIndex === idx ? "bg-[#8D2032] w-8" : "bg-[#8D2032]/30 w-2.5"
-                  }`}
-                />
-              ))}
+              <div className="flex items-center gap-1">
+                {sevaItems.map((item, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setCurrentIndex(idx)}
+                    aria-label={item.title}
+                    aria-current={currentIndex === idx}
+                    className="group inline-flex h-11 w-9 items-center justify-center"
+                  >
+                    <span className="slider-dot" data-active={(currentIndex === idx) || undefined} />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         )}
 
-        {/* Non-Discrimination Commitment Banner */}
-        <div className="mt-14 bg-gradient-to-r from-[#8D2032] via-[#751625] to-[#5d111e] text-white rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10">
-          <div className="space-y-2 text-center md:text-left max-w-3xl">
-            <div className="inline-flex items-center gap-2 bg-yellow-300 text-stone-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-              <ShieldCheck size={14} />
-              {t("charitableSection.equalOpportunityGuarantee") || "Equal Opportunity Guarantee"}
-            </div>
-            <h4 className="text-xl sm:text-2xl font-bold">
+        {/* The trust's commitment, set as a closing statement on ink */}
+        <div className="mt-20 md:mt-28 band-saffron rounded-2xl px-6 py-10 sm:px-10 md:px-14 md:py-14 grid gap-8 lg:grid-cols-12 items-end">
+          <div className="lg:col-span-8">
+            <h3 className="text-2xl md:text-3xl font-extrabold text-paper leading-tight max-w-[24ch]">
               {t("charitableSection.servingHumanity") || "Serving Humanity Without Discrimination"}
-            </h4>
-            <p className="text-white/85 text-xs sm:text-sm leading-relaxed">
+            </h3>
+            <p className="mt-4 text-paper/85 text-base md:text-lg leading-relaxed max-w-[62ch]">
               {t("charitableSection.nonDiscriminationBanner") ||
                 "All our welfare services, medical treatments, senior care, education, and nutrition programs are provided unconditionally to every individual irrespective of religion, caste, creed, or background."}
             </p>
+            <p className="mt-4 flex items-center gap-2 text-sm text-white">
+              <ShieldCheck size={16} aria-hidden="true" />
+              {t("charitableSection.equalOpportunityGuarantee") || "Equal Opportunity Guarantee"}
+            </p>
           </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0 w-full md:w-auto">
+          <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-x-6 gap-y-3">
             <Link
               to="/non-discrimination-policy"
               onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })}
-              className="inline-flex items-center justify-center gap-2 bg-white text-[#8D2032] font-bold px-5 py-3 rounded-2xl hover:bg-yellow-50 transition text-xs sm:text-sm shadow-md"
+              className="inline-flex items-center justify-center min-h-11 px-5 rounded-[var(--radius-control)] bg-paper text-orange-800 font-bold shadow-sm hover:bg-orange-50"
             >
-              <span>{t("charitableSection.readPolicy") || "Read Trust Policy"}</span>
-              <ArrowRight size={15} />
+              {t("charitableSection.readPolicy") || "Read Trust Policy"}
             </Link>
             <Link
               to="/gallery"
               onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })}
-              className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/30 text-white font-bold px-5 py-3 rounded-2xl hover:bg-white/20 transition text-xs sm:text-sm"
+              className="inline-flex items-center min-h-11 text-paper font-bold underline underline-offset-4 decoration-1 hover:text-orange-100"
             >
-              <span>{t("charitableSection.viewAllMedia") || "Photos & Videos"}</span>
+              {t("charitableSection.viewAllMedia") || "Photos & Videos"}
             </Link>
           </div>
         </div>

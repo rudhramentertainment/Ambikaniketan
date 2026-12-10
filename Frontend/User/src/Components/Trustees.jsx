@@ -7,7 +7,6 @@ const Trustees = () => {
     <section
       className="relative text-black py-20 overflow-hidden"
       style={{
-        // backgroundColor: "#E6A318",
       }}
     >
       {/* Left Top Trishul Decoration */}
@@ -19,7 +18,7 @@ const Trustees = () => {
 
       {/* Main Container */}
       <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <h2 className="text-2xl md:text-4xl font-bold text-center mb-12 text-[#8D2032]">
+        <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-ink">
           {t("trustees.title")}
         </h2>
 
@@ -35,7 +34,7 @@ const Trustees = () => {
           </div>
 
           {/* Text */}
-          <div className="w-full md:w-2/3 text-base md:text-lg leading-relaxed text-[#8D2032]">
+          <div className="w-full md:w-2/3 text-base md:text-lg leading-relaxed text-ink">
             <p className="mb-4">
               {t("trustees.lorem")}
             </p>
@@ -57,7 +56,7 @@ const Trustees = () => {
           </div>
 
           {/* Text */}
-          <div className="w-full md:w-2/3 text-base md:text-lg leading-relaxed text-[#8D2032]">
+          <div className="w-full md:w-2/3 text-base md:text-lg leading-relaxed text-ink">
             <p className="mb-4">
               {t("trustees.lorem")}
             </p>

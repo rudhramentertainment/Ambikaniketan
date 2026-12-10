@@ -1,80 +1,143 @@
+/* Hallmark · direction: custom (by request, from the user's reference screenshots) · genre: modern-minimal · redesign: full, second pass
+ * look: saffron and white · one saffron action colour, white cards on a cool grey ground, rounded 10px controls and 16px cards, soft shadows · type: Plus Jakarta Sans heads, Inter body, Noto Sans for Hindi and Gujarati
+ * nav: white bar under a saffron utility strip (the dark-red tagline art stays legible on white) · page titles: saffron gradient bands · footer: cream, saffron marks · v2.0.0 */
+/* Hallmark · critique: consistency first: every button, card, field, slider control and dropdown draws from the component classes below, so the sixty legacy components share one system */
+/* Hallmark · copy: verbatim · every line of copy and every translation key is the trust's own and kept as written (one emoji removed from the donateNow label) */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
-/* Make slick dots visible on videos */
-.slick-dots {
-  bottom: 20px;
-}
-.slick-dots li button:before {
-  font-size: 12px;
-  color: white !important;
-}
-.slick-dots li.slick-active button:before {
-  color: #8D2032 !important;
+/* Tokens exposed to Tailwind. The legacy orange, amber, yellow and blue palettes map onto the saffron ramp,
+   red onto the error ramp and gray onto the neutrals, so every page draws from one palette. */
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-paper-2: var(--color-paper-2);
+  --color-paper-3: var(--color-paper-3);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-muted: var(--color-muted);
+  --color-rule: var(--color-rule);
+  --color-rule-2: var(--color-rule-2);
+  --color-accent: var(--color-accent);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-cream: var(--color-cream);
+  --color-cream-2: var(--color-cream-2);
+  --color-field: var(--color-field);
+  --color-error: var(--color-error);
+
+  --color-white: var(--color-paper);
+  --color-black: var(--color-ink);
+
+  --color-gray-50: var(--color-paper); --color-gray-100: var(--color-paper-2); --color-gray-200: var(--color-paper-3);
+  --color-gray-300: var(--color-rule); --color-gray-400: var(--color-rule-2); --color-gray-500: var(--color-n-500);
+  --color-gray-600: var(--color-muted); --color-gray-700: var(--color-n-700); --color-gray-800: var(--color-ink-2);
+  --color-gray-900: var(--color-n-900); --color-gray-950: var(--color-ink);
+  --color-stone-50: var(--color-paper); --color-stone-100: var(--color-paper-2); --color-stone-200: var(--color-paper-3);
+  --color-stone-300: var(--color-rule); --color-stone-500: var(--color-n-500); --color-stone-600: var(--color-muted);
+  --color-stone-700: var(--color-n-700); --color-stone-800: var(--color-ink-2); --color-stone-900: var(--color-n-900);
+
+  --color-orange-50: var(--color-a-50); --color-orange-100: var(--color-a-100); --color-orange-200: var(--color-a-200);
+  --color-orange-300: var(--color-a-300); --color-orange-400: var(--color-a-400); --color-orange-500: var(--color-a-500);
+  --color-orange-600: var(--color-accent); --color-orange-700: var(--color-a-700); --color-orange-800: var(--color-a-800); --color-orange-900: var(--color-a-900);
+  --color-amber-50: var(--color-a-50); --color-amber-100: var(--color-a-100); --color-amber-200: var(--color-a-200);
+  --color-amber-300: var(--color-a-300); --color-amber-400: var(--color-a-400); --color-amber-500: var(--color-a-500);
+  --color-amber-600: var(--color-accent); --color-amber-700: var(--color-a-700); --color-amber-800: var(--color-a-800); --color-amber-900: var(--color-a-900);
+  --color-yellow-50: var(--color-a-50); --color-yellow-100: var(--color-a-100); --color-yellow-200: var(--color-a-200);
+  --color-yellow-300: var(--color-a-300); --color-yellow-400: var(--color-a-300); --color-yellow-500: var(--color-a-400);
+  --color-yellow-600: var(--color-accent); --color-yellow-700: var(--color-a-700); --color-yellow-800: var(--color-a-800); --color-yellow-900: var(--color-a-900);
+  --color-blue-200: var(--color-a-200); --color-blue-300: var(--color-a-300); --color-blue-600: var(--color-accent);
+  --color-red-50: var(--color-e-50); --color-red-100: var(--color-e-100); --color-red-200: var(--color-e-100);
+  --color-red-400: var(--color-e-400); --color-red-500: var(--color-error); --color-red-600: var(--color-error);
+  --color-red-700: var(--color-e-700); --color-red-800: var(--color-e-700);
+  --color-rose-50: var(--color-e-50); --color-rose-100: var(--color-e-100); --color-rose-500: var(--color-error); --color-rose-600: var(--color-error);
+  --color-pink-500: var(--color-error);
+
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-body);
+  --font-display: var(--font-display);
+
+
 }
 
-/* Add this to your main CSS file (index.css or global.css) */
-.custom-swiper-pagination .swiper-pagination-bullet {
-  background-color: #8D2032 !important; /* your brand color */
-  width: 10px;
-  height: 10px;
-  opacity: 0.5;
-  transition: all 0.3s ease;
+/* Extra tokens the remap needs, all on the theme's own hues. */
+:root {
+  --color-n-500: #6B7280; --color-n-700: #374151; --color-n-900: #1F2937;
+  --color-a-50: #FFF7ED; --color-a-100: #FFEDD5; --color-a-200: #FED7AA; --color-a-300: #FDBA74; --color-a-400: #FB923C;
+  --color-a-500: #E4650F; --color-a-700: #B23E09; --color-a-800: #9A3412; --color-a-900: #7C2D12;
+  --color-accent-soft: var(--color-a-300);
+  --color-e-50: #FEF2F2; --color-e-100: #FEE2E2; --color-e-400: #F87171; --color-e-700: #B91C1C;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", "Noto Sans Devanagari", "Noto Sans Gujarati", ui-sans-serif, system-ui, sans-serif;
 }
 
-.custom-swiper-pagination .swiper-pagination-bullet-active {
-  opacity: 1;
-  transform: scale(1.2);
+@layer base {
+  h1, h2, h3, h4 { font-family: var(--font-display); font-synthesis: none; letter-spacing: var(--tracking-display); text-wrap: balance; }
+  h1, h2 { line-height: 1.15; }
+  h1, h2, h3 { max-width: none; }
+  p, li { text-wrap: pretty; }
+  a, button { transition-property: color, background-color, border-color, box-shadow, opacity, transform; transition-duration: var(--dur-short); transition-timing-function: var(--ease-out); }
 }
 
-
-@keyframes blink {
-  0%, 50%, 100% { opacity: 1; }
-  25%, 75% { opacity: 0; }
+/* One system for every page: buttons, cards, fields, chips, slider controls and the saffron band. */
+@layer components {
+  .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); border-radius: var(--radius-control); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; box-shadow: 0 1px 2px color-mix(in oklab, var(--color-accent) 30%, transparent); }
+  .btn-primary:hover { background: var(--color-accent-hover); }
+  .btn-primary:disabled { background: var(--color-a-300); box-shadow: none; }
+  .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); border-radius: var(--radius-control); background: var(--color-paper); color: var(--color-accent); border: 1.5px solid var(--color-accent); font-weight: 600; }
+  .btn-secondary:hover { background: var(--color-a-50); color: var(--color-accent-hover); }
+  .btn-soft { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); border-radius: var(--radius-control); background: var(--color-cream-2); color: var(--color-a-800); font-weight: 600; }
+  .btn-soft:hover { background: var(--color-a-200); }
+  .card { background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .panel { background: var(--color-paper); border-radius: 20px; box-shadow: var(--shadow-raised); }
+  .field { display: block; width: 100%; min-height: 48px; padding-inline: 16px; border-radius: var(--radius-control); border: 1px solid var(--color-field); background: var(--color-paper); color: var(--color-ink); font-size: 1rem; }
+  textarea.field { padding-block: 12px; }
+  .chip { border: 1px solid var(--color-rule-2); background: var(--color-paper); color: var(--color-ink-2); border-radius: var(--radius-control); }
+  .chip:hover { border-color: var(--color-a-300); color: var(--color-ink); }
+  .chip-active, .chip[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-a-50); color: var(--color-a-800); }
+  .slider-arrow { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-rule); box-shadow: var(--shadow-card); }
+  .slider-arrow:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+  .slider-dot { display: block; height: 8px; width: 8px; border-radius: var(--radius-pill); background: var(--color-rule-2); }
+  .group:hover .slider-dot:not([data-active]) { background: var(--color-muted); }
+  .slider-dot[data-active] { width: 24px; background: var(--color-accent); }
+  .band-saffron { background: linear-gradient(100deg, var(--color-a-700) 0%, var(--color-accent) 100%); color: var(--color-accent-ink); }
 }
 
-.blink {
-  animation: blink 1.2s infinite;
-}
+a.rounded-full, button.rounded-full, input.rounded-full, select.rounded-full { border-radius: var(--radius-pill); }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
+/* Hero scrims: the headline reads on any frame of the slider. */
+.poster-scrim { background: linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 78%, transparent) 0%, color-mix(in oklab, var(--color-ink) 45%, transparent) 45%, transparent 75%); }
+.poster-scrim-b { background: linear-gradient(0deg, color-mix(in oklab, var(--color-ink) 80%, transparent) 0%, transparent 70%); }
 
+/* Swiper and slick dots draw the same as .slider-dot. */
+.slick-dots { bottom: var(--space-lg); }
+.slick-dots li button:before { font-size: 12px; color: var(--color-paper) !important; }
+.slick-dots li.slick-active button:before { color: var(--color-a-300) !important; }
+.custom-swiper-pagination { display: flex; justify-content: center; align-items: center; gap: var(--space-xs); }
+.custom-swiper-pagination .swiper-pagination-bullet { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-rule-2); opacity: 1; margin: 0 !important; transition: background-color var(--dur-short) var(--ease-out); }
+.custom-swiper-pagination .swiper-pagination-bullet-active { width: 24px; background: var(--color-accent); }
 
-/* Add this anywhere in your main CSS file */
-.header-bg {
-  background-image: url('/bgheader.png');
-  background-size: cover;
-  background-position: center;
-}
+/* The live marker blinks a few beats, then holds. */
+@keyframes blink { 0%, 50%, 100% { opacity: 1; } 25%, 75% { opacity: 0.35; } }
+.blink { animation: blink 1.2s 4; }
 
-/* Change background for small screens */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.header-bg { background: var(--color-paper); }
 @media (max-width: 768px) {
-  .header-bg {
-    background-image: url('/navbackmobile.png');
-  }
-  #tagline{
-    font-size: small;
-  }
+  #tagline { font-size: var(--text-sm); }
+  .timeline div.mb-12 { margin-bottom: var(--space-xl) !important; }
 }
 
-@media (max-width: 768px) {
-  .timeline div.mb-12 {
-    margin-bottom: 2rem !important;
-  }
-}
+@keyframes growLine { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.timeline-line { transform-origin: top; animation: growLine 1.2s var(--ease-out) both; }
 
-@keyframes growLine {
-  from { height: 0; }
-  to { height: var(--final-height); }
-}
+/* Disabled controls: dimmed, not-allowed, with the native attribute doing the work. */
+:where(button, input, select, textarea):disabled { opacity: 0.55; cursor: not-allowed; }
 
-.timeline-line {
-  animation: growLine 1.5s ease-out forwards;
-}
-
-
+/* Form fields: a 3:1 edge against white, saffron on focus. Unlayered so it beats the legacy gray-200 borders. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"]), select, textarea) { border-color: var(--color-field); }
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"]), select, textarea):focus { border-color: var(--color-accent); outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 22%, transparent); }
+:where(input[type="checkbox"], input[type="radio"]) { accent-color: var(--color-accent); }

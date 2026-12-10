@@ -2,7 +2,7 @@ import React from 'react';
 import Header from './Components/Header';
 import Home from './Pages/Home';
 import { Toaster } from "react-hot-toast";
-import { BrowserRouter, Routes, Route, Router } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Router, Navigate } from "react-router-dom";
 import LanguageSelectorModal from './Components/LanguageSelectorModal';
 import Aboutus from './Pages/AboutUs';
 import Gallery from './Pages/Gallery';
@@ -58,6 +58,13 @@ function App() {
           <Route path='/donation-policy' element={<DonationPolicy />} />
           <Route path='/non-discrimination-policy' element={<NonDiscriminationPolicy />} />
           <Route path='/sitemap' element={<SiteMap />} />
+          {/* Common policy URLs that visitors and compliance scanners try */}
+          <Route path='/terms-and-conditions' element={<Navigate to='/terms' replace />} />
+          <Route path='/disclaimer' element={<Navigate to='/terms' replace />} />
+          <Route path='/refund-policy' element={<Navigate to='/donation-policy' replace />} />
+          <Route path='/cookie-policy' element={<Navigate to='/privacy' replace />} />
+          <Route path='/grievance' element={<Navigate to='/privacy#grievance' replace />} />
+          <Route path='/donate' element={<Navigate to='/donation' replace />} />
           {/* Catch-all route for 404 Not Found Page */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -23,7 +23,7 @@ export const LoaderProvider = ({ children }) => {
           {/* Replace the path below with your actual gif filename */}
           <img
             src="/loader.gif"
-            alt="Loading..."
+            alt="Loading…"
             className="w-24 h-24 object-contain animate-pulse"
           />
           <p className="text-yellow-300 mt-4 text-lg font-semibold">

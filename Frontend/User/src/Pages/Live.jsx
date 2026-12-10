@@ -15,20 +15,24 @@ const Live = () => {
   }, []);
 
   return (
-    <div className="relative w-full min-h-screen bg-white flex flex-col items-center justify-center overflow-hidden">
+    <div className="relative w-full min-h-svh bg-ink flex flex-col items-center justify-center overflow-hidden">
       {!isRotated && (
         <div className="absolute top-0 left-0 w-full p-4 z-50 flex items-center">
           <div className="flex flex-wrap gap-3 absolute left-4">
             <button
+              type="button"
               onClick={() => navigate("/")}
-              className="bg-[#8D2032] text-white px-4 py-2 rounded-md flex items-center gap-2 hover:bg-[#6b1826] transition-all font-semibold shadow-md cursor-pointer"
+              aria-label="Back to Home"
+              className="min-h-11 bg-paper text-ink px-4 flex items-center gap-2 hover:bg-paper-2 font-semibold cursor-pointer"
             >
               <FaArrowLeft />
               <span className="hidden sm:inline">Back to Home</span>
             </button>
             <button
+              type="button"
               onClick={() => setIsRotated(!isRotated)}
-              className="md:hidden bg-[#f97316] text-white px-4 py-2 rounded-md flex items-center gap-2 hover:bg-[#ea580c] transition-all font-semibold shadow-md cursor-pointer"
+              aria-label="Rotate Video"
+              className="md:hidden min-h-11 btn-primary px-4 flex items-center gap-2 font-semibold cursor-pointer"
             >
               <MdScreenRotation />
               <span className="hidden sm:inline">Rotate Video</span>
@@ -45,10 +49,10 @@ const Live = () => {
       )}
 
       <div
-        className={`relative flex items-center justify-center transition-all duration-300 ${
+        className={`relative flex items-center justify-center transition duration-300 ${
           isRotated
-            ? "fixed z-40 bg-black"
-            : "w-full aspect-video md:w-[70%] md:h-[70vh] md:aspect-auto mt-20 md:mt-0 p-1 md:p-2 bg-gradient-to-r from-[#8D2032] via-[#f97316] to-[#8D2032] rounded-xl"
+            ? "fixed z-40 bg-ink"
+            : "w-full aspect-video md:w-[70%] md:h-[70vh] md:aspect-auto mt-20 md:mt-0 border border-paper/20"
         }`}
         style={
           isRotated

@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
+import { MapPin, Phone, Mail, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { TRUST_INFO } from "../config/trustInfo";
 import { SOCIALS } from "./Header";
 import SubscribeCard from "./ui/SubscribeCard";
@@ -104,6 +104,15 @@ const Footer = () => {
             <li className="flex gap-3">
               <Mail size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
               <a href={`mailto:${TRUST_INFO.officialEmail}`} className="break-all hover:text-white">{TRUST_INFO.officialEmail}</a>
+            </li>
+            {/* DPDP: published Grievance Officer contact */}
+            <li className="flex gap-3">
+              <ShieldCheck size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+              <span>
+                <Link to="/privacy#grievance" className="block font-semibold text-white hover:text-brand">{t("footer.grievanceOfficer")}</Link>
+                {TRUST_INFO.grievanceOfficer.name && <span className="block">{TRUST_INFO.grievanceOfficer.name}</span>}
+                <a href={`mailto:${TRUST_INFO.grievanceOfficer.email}`} className="break-all hover:text-white">{TRUST_INFO.grievanceOfficer.email}</a>
+              </span>
             </li>
           </ul>
         </div>

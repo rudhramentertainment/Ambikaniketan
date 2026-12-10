@@ -37,6 +37,13 @@ const DonationSchema = new mongoose.Schema(
       trim: true,
       maxlength: [200, "Purpose cannot exceed 200 characters"],
     },
+    // DPDP S.6: record of what the donor chose, and when
+    consent: {
+      want80G: { type: Boolean, default: false },
+      wantVisit: { type: Boolean, default: false },
+      wantUpdates: { type: Boolean, default: false },
+      givenAt: { type: Date, default: Date.now },
+    },
     localStatus: {
       type: String,
       enum: [

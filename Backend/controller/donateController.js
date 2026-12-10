@@ -14,7 +14,7 @@ export const createOrder = async (req, res) => {
     if (!errors.isEmpty())
       return res.status(400).json({ errors: errors.array() });
 
-    const { amount, donorName, donorEmail, donorPhone, purpose } = req.body;
+    const { amount, donorName, donorEmail, donorPhone, purpose, want80G, wantVisit, wantUpdates } = req.body;
     const amountPaise = Math.round(Number(amount) * 100);
 
     //! create a internal(pending) donation first
@@ -45,6 +45,7 @@ export const createOrder = async (req, res) => {
       donorEmail,
       donorPhone,
       purpose,
+      consent: { want80G: want80G === true, wantVisit: wantVisit === true, wantUpdates: wantUpdates === true },
       localStatus: "created",
       razorpay: { orderId: order.id },
     });

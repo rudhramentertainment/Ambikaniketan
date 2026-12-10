@@ -4,13 +4,16 @@ import { MapPin, Mail, Phone, CalendarClock } from "lucide-react";
 import Header from "../Header";
 import Footer from "../Footer";
 import PageHero from "./PageHero";
+import { TRUST_INFO } from "../../config/trustInfo";
 
 // Shared layout for the Terms, Privacy and Donation policy pages (locale namespace `policyPages.<ns>`).
-// Sections 1-7 are the body; section 8 ("contact") becomes the closing card.
-const PolicyLayout = ({ ns }) => {
+// Default (Terms, Donation): sections 1..7 are the body and section 8 ("contact") is the closing card.
+// grievance (Privacy): all `sections` are the body and the closing card is the DPDP Grievance Officer block.
+const PolicyLayout = ({ ns, sections = 8, grievance = false }) => {
   const { t } = useTranslation();
   const k = (key) => t(`policyPages.${ns}.${key}`);
-  const body = [1, 2, 3, 4, 5, 6, 7];
+  const body = Array.from({ length: grievance ? sections : sections - 1 }, (_, i) => i + 1);
+  const go = TRUST_INFO.grievanceOfficer;
 
   return (
     <>
@@ -35,14 +38,19 @@ const PolicyLayout = ({ ns }) => {
               </div>
             </article>
 
-            <section className="mt-6 rounded-[20px] bg-ink p-6 text-white sm:p-10">
-              <h2 className="text-xl font-extrabold !text-white">{k("section8Title")}</h2>
-              <p className="mt-3 leading-relaxed text-white/75">{k("section8Text")}</p>
+            <section id={grievance ? "grievance" : undefined} className="mt-6 scroll-mt-28 rounded-[20px] bg-ink p-6 text-white sm:p-10">
+              <h2 className="text-xl font-extrabold !text-white">{k(grievance ? "grievanceTitle" : `section${sections}Title`)}</h2>
+              <p className="mt-3 leading-relaxed text-white/75">{k(grievance ? "grievanceText" : `section${sections}Text`)}</p>
+              {grievance && go.name && <p className="mt-4 text-lg font-bold">{go.name}</p>}
               <ul className="mt-6 space-y-3 text-[15px] text-white/85">
                 <li className="flex gap-3"><MapPin size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />{k("contactAddress")}</li>
-                <li className="flex gap-3"><Mail size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />{k("contactEmail")}</li>
+                <li className="flex gap-3">
+                  <Mail size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+                  {grievance ? <a href={`mailto:${go.email}`} className="underline underline-offset-4">{go.email}</a> : k("contactEmail")}
+                </li>
                 <li className="flex gap-3"><Phone size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />{k("contactPhone")}</li>
               </ul>
+              {grievance && <p className="mt-6 leading-relaxed text-white/75">{k("boardText")}</p>}
             </section>
           </div>
         </div>

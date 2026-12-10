@@ -42,21 +42,15 @@ app.use(cookieParser());
 
 //security middlewares
 
-// app.use(
-//   helmet({
-//     contentSecurityPolicy: {
-//       directives: {
-//         defaultSrc: ["'self'"],
-//         scriptSrc: ["'self'"],
-//         styleSrc: ["'self'", "'unsafe-inline'"], // allow inline styles
-//         imgSrc: ["'self'", "data:"],
-//         connectSrc: ["'self'", process.env.FRONTEND_URL],
-//         mediaSrc: ["'self'", "http://localhost:8000"], // ✅ allow video streaming
-//         frameSrc: ["'self'"],
-//       },
-//     },
-//   })
-// );
+// CSP off: this is a JSON/media API, CSP only matters on the HTML site.
+// Cross-origin resource policy so the frontend domain can still load /uploads images and videos.
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+    xFrameOptions: false, // Live page embeds /camera/ from this domain in an iframe
+  })
+);
 
 // app.use(mongoSanitize({
 //     replaceWith: '_', // replaces unsafe characters instead of deleting query object

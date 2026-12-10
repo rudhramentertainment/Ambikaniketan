@@ -13,6 +13,12 @@ export const TRUST_INFO = {
   address: "Parle Point, Athwalines, Dumas Road, Surat-395007, Gujarat, India",
   mapUrl: "https://www.google.com/maps?cid=11856937485652541577",
   whatsapp: "916356211188", // same number as phoneSecondary, digits only for wa.me links
+  // DPDP S.8(9)/(10): published Grievance Officer. TODO: fill in the appointed person's name.
+  grievanceOfficer: {
+    name: "",
+    email: "ambikaniketantrust@gmail.com",
+    phone: "+91 261 2226600",
+  },
   googleNonProfitStatement:
     "Shri Ambika Niketan Trust operates all its charitable, educational, healthcare, and social welfare institutions unconditionally for the benefit of all citizens, without any discrimination based on religion, caste, creed, gender, race, or socioeconomic background."
 };

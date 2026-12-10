@@ -28,14 +28,13 @@ const loadRazorpayScript = () =>
 const isValidEmail = (email) => /^\S+@\S+\.\S+$/.test(email);
 const isValidPhone = (phone) => /^[0-9]{10}$/.test(phone);
 
-export const validateDonation = ({ purpose, amount, name, email, phone, agree }) => {
+export const validateDonation = ({ purpose, amount, name, email, phone }) => {
   const e = {};
   if (!purpose) e.purpose = "errPurpose";
   if (!Number.isFinite(amount) || amount < 1) e.amount = "errAmount";
   if (name.trim().length < 2) e.name = "errName";
   if (!isValidEmail(email.trim())) e.email = "errEmail";
   if (!isValidPhone(phone)) e.phone = "errPhone";
-  if (!agree) e.agree = "errAgree";
   return e;
 };
 
@@ -62,7 +61,8 @@ const SevaDonationForm = ({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [sevaDate, setSevaDate] = useState("");
-  const [agree, setAgree] = useState(false);
+  const [wantVisit, setWantVisit] = useState(false);
+  const [wantUpdates, setWantUpdates] = useState(false);
   const [errors, setErrors] = useState({});
   const [showTerms, setShowTerms] = useState(false);
 
@@ -88,7 +88,7 @@ const SevaDonationForm = ({
     e.preventDefault();
     if (comingSoon) return toast.error(t("ui.form.comingSoonToast"));
 
-    const found = validateDonation({ purpose, amount: numericAmount, name, email, phone, agree });
+    const found = validateDonation({ purpose, amount: numericAmount, name, email, phone });
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
@@ -105,6 +105,9 @@ const SevaDonationForm = ({
         donorEmail: email.trim(),
         donorPhone: phone,
         purpose,
+        // DPDP: the donor's optional choices (backend stores them in Donation.consent with a timestamp)
+        wantVisit,
+        wantUpdates,
         ...(withSevaDate && { notes: { sevaDate, dob: "" } }),
       };
       const createRes = await api.post("/donate/create-order", payload);
@@ -279,25 +282,27 @@ const SevaDonationForm = ({
               )}
             </div>
 
-            <div className="mt-6">
-              <label className="flex cursor-pointer items-start gap-3 text-sm text-body">
-                <input
-                  type="checkbox"
-                  data-field="agree"
-                  checked={agree}
-                  onChange={(e) => (setAgree(e.target.checked), clear("agree"))}
-                  className="mt-0.5 h-5 w-5 shrink-0 accent-brand"
-                  {...fieldProps("agree")}
-                />
-                <span>
-                  {t("ui.form.agree")}{" "}
-                  <button type="button" onClick={() => setShowTerms(true)} className="font-semibold text-brand-dark underline underline-offset-2">
-                    {t("donationForm.termsLink")}
-                  </button>
-                </span>
-              </label>
-              {err("agree") && <p id={`${id}-agree-err`} className="field-error">{err("agree")}</p>}
+            {/* DPDP: optional choices, saved with the donation (Donation.consent) */}
+            <div className="mt-6 space-y-3">
+              {[
+                { checked: wantVisit, set: setWantVisit, label: t("donationForm.visitFacility") },
+                { checked: wantUpdates, set: setWantUpdates, label: t("donationForm.receiveUpdates") },
+              ].map((c) => (
+                <label key={c.label} className="flex cursor-pointer items-start gap-3 text-sm text-body">
+                  <input type="checkbox" checked={c.checked} onChange={(e) => c.set(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-brand" />
+                  <span>{c.label}</span>
+                </label>
+              ))}
             </div>
+
+            {/* DPDP: why we collect the data, shown before the donor continues */}
+            <p className="mt-5 text-sm leading-relaxed text-muted">
+              {t("donationForm.termsConsentText")}{" "}
+              <button type="button" onClick={() => setShowTerms(true)} className="font-semibold text-brand-dark underline underline-offset-2">
+                {t("donationForm.termsLink")}
+              </button>
+              .
+            </p>
 
             {(purpose || numericAmount > 0) && (
               <div className="mt-6 flex items-center justify-between gap-4 rounded-xl bg-blush px-4 py-3">

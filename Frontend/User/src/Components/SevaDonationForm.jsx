@@ -330,7 +330,7 @@ const SevaDonationForm = ({
               </button>
             </div>
             {/* term3 (80G) intentionally not shown: the site makes no tax-exemption claim. */}
-            <ol className="mt-5 max-h-[60vh] list-decimal space-y-3 overflow-y-auto pl-5 text-[15px] leading-relaxed text-body">
+            <ol className="mt-5 max-h-[60vh] list-decimal space-y-3 overflow-y-auto pl-5 text-base leading-relaxed text-body">
               {["donationForm.term1", termKey, "donationForm.term4"].map((k) => (
                 <li key={k}>{t(k).replace(/^\d+\.\s*/, "")}</li>
               ))}

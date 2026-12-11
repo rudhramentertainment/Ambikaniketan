@@ -94,7 +94,7 @@ const LanguageMenu = ({ className = "inline-flex", up = false }) => {
                     tabIndex={i === active ? 0 : -1}
                     onClick={() => choose(l.code)}
                     onMouseEnter={() => setActive(i)}
-                    className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[15px] font-semibold outline-none transition-colors ${selected ? "bg-blush text-brand-dark" : "text-ink"} ${i === active && !selected ? "bg-canvas" : ""} focus-visible:ring-2 focus-visible:ring-brand/40`}
+                    className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-base font-semibold outline-none transition-colors ${selected ? "bg-blush text-brand-dark" : "text-ink"} ${i === active && !selected ? "bg-canvas" : ""} focus-visible:ring-2 focus-visible:ring-brand/40`}
                   >
                     <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm font-bold ${selected ? "bg-brand text-white" : "bg-canvas text-ink"}`} aria-hidden="true">
                       {l.glyph}

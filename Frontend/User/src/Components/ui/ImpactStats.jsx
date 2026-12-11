@@ -4,7 +4,7 @@ import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 
 // Every figure below is quoted from the trust's own seva-page copy (locales); do not add invented ones.
-const STATS = [
+export const STATS = [
   { value: 1969, key: "year", plain: true },
   { value: 75, suffix: "+", key: "elders" },
   { value: 10000, suffix: "+", key: "eyePatients" },

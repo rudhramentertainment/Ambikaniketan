@@ -87,7 +87,7 @@ const NonDiscriminationPolicy = () => {
                   <article key={item.title} className="card p-6">
                     <p className="chip-maroon"><ShieldCheck size={13} aria-hidden="true" /> {item.tag}</p>
                     <h3 className="mt-3 text-lg font-extrabold">{item.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-body">{item.desc}</p>
+                    <p className="mt-2 text-base leading-relaxed text-body">{item.desc}</p>
                   </article>
                 ))}
               </div>

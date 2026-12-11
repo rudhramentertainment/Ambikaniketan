@@ -6,6 +6,9 @@ import { useLocation } from "react-router-dom";
  * the window resets immediately to the top of the viewport instead of preserving
  * the prior page's scroll position.
  */
+// Reload always opens at the top, so the announcement bar above the sticky header is in view.
+if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
 

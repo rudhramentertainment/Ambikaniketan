@@ -5,6 +5,7 @@ import { ChevronDown, Menu, X, Radio, Mail } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
 import { TRUST_INFO } from "../config/trustInfo";
 import LanguageMenu from "./ui/LanguageMenu";
+import { motion, useReducedMotion } from "motion/react";
 
 export const SOCIALS = [
   { href: "https://www.instagram.com/shriambikaniketantrust", label: "Instagram", Icon: FaInstagram },
@@ -60,8 +61,26 @@ const Header = () => {
     return () => document.removeEventListener("mousedown", onDown);
   }, [sevaOpen]);
 
+  // One pill slides to the hovered item and settles back on the current page when the pointer leaves.
+  const [hovered, setHovered] = useState(null);
+  const activeKey = isSevaActive ? "seva" : ["/contact", "/live", ...links.map((l) => l.path)].find((p) => location.pathname === p || (p !== "/" && location.pathname.startsWith(p)));
+  const pillKey = hovered ?? activeKey;
+  const reduce = useReducedMotion();
+  // a plain function, not a component, so the pill is not remounted on every render
+  const pill = (k) =>
+    pillKey === k ? (
+      <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-canvas" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }} aria-hidden="true" />
+    ) : null;
+  // Same sliding pill inside the Seva dropdown; it rests on the current seva page, if any.
+  const [subHovered, setSubHovered] = useState(null);
+  const subKey = subHovered ?? sevaItems.find((s) => location.pathname.startsWith(s.path))?.path;
+  const subPill = (k) =>
+    subKey === k ? (
+      <motion.span layoutId="nav-sub-pill" className={`absolute inset-0 -z-10 rounded-xl ${subHovered ? "bg-canvas" : "bg-blush"}`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 36 }} aria-hidden="true" />
+    ) : null;
+  const navItem = (k) => ({ onMouseEnter: () => setHovered(k), onFocus: () => setHovered(k) });
   const navCls = ({ isActive }) =>
-    `relative whitespace-nowrap px-3 py-2 text-[15px] font-semibold transition-colors rounded-full ${isActive ? "text-ink bg-canvas" : "text-body hover:text-ink"}`;
+    `relative isolate whitespace-nowrap px-3 py-2 text-base font-semibold transition-colors rounded-full ${isActive ? "text-ink" : "text-body hover:text-ink"}`;
 
 
   return (
@@ -72,12 +91,12 @@ const Header = () => {
 
       {/* Announcement / compliance bar */}
       <div className="bg-maroon text-[12px] text-white/80">
-        <div className="container-site flex h-9 items-center justify-between gap-4">
+        <div className="container-site flex h-9 items-center justify-center gap-4 md:justify-between">
           <div className="no-scrollbar flex min-w-0 items-center gap-4 overflow-x-auto whitespace-nowrap">
             <span>
               <span className="text-white/70">{t("footer.regNumber")}</span> <span className="font-semibold text-white">{TRUST_INFO.regNumber}</span>
             </span>
-            <span>
+            <span className="hidden sm:inline">
               <span className="text-white/70">{t("header.panNumber")}</span> <span className="font-semibold text-white">{TRUST_INFO.panNumber}</span>
             </span>
             <span>
@@ -106,20 +125,20 @@ const Header = () => {
           <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={t("footer.trustName")}>
             <img src="/Ambikaniketanlogo.png" alt="" className="h-11 w-11 shrink-0 object-contain md:h-12 md:w-12" />
             <span className="min-w-0 leading-tight lg:hidden xl:block">
-              <span className="block truncate text-[15px] font-extrabold tracking-tight text-ink sm:text-base">Shri Ambika Niketan Trust</span>
+              <span className="block truncate text-base font-extrabold tracking-tight text-ink sm:text-base">Shri Ambika Niketan Trust</span>
               <span className="block text-xs font-semibold text-maroon">સૌનું કરો કલ્યાણ</span>
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setHovered(null)} onBlur={() => setHovered(null)}>
             {links.map((l) => (
-              <NavLink key={l.path} to={l.path} end className={navCls}>{l.name}</NavLink>
+              <NavLink key={l.path} to={l.path} end className={navCls} {...navItem(l.path)}>{pill(l.path)}{l.name}</NavLink>
             ))}
             <div
               ref={sevaRef}
               className="relative"
-              onMouseEnter={() => setSevaOpen(true)}
+              onMouseEnter={() => { setSevaOpen(true); setHovered("seva"); }}
               onMouseLeave={() => setSevaOpen(false)}
             >
               <button
@@ -127,21 +146,26 @@ const Header = () => {
                 aria-expanded={sevaOpen}
                 aria-controls="seva-menu"
                 onClick={() => setSevaOpen((p) => !p)}
-                className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-semibold transition-colors ${isSevaActive ? "bg-canvas text-ink" : "text-body hover:text-ink"}`}
+                onFocus={() => setHovered("seva")}
+                className={`relative isolate flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-base font-semibold transition-colors ${isSevaActive ? "text-ink" : "text-body hover:text-ink"}`}
               >
+                {pill("seva")}
                 {t("header.seva")}
                 <ChevronDown size={16} className={`transition-transform ${sevaOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
               <div className={`absolute top-full left-1/2 w-64 -translate-x-1/2 pt-2 ${sevaOpen ? "block" : "hidden"}`}>
-                <ul id="seva-menu" className="card p-2">
+                <ul id="seva-menu" className="card p-2" onMouseLeave={() => setSubHovered(null)} onBlur={() => setSubHovered(null)}>
                   {sevaItems.map((s) => (
                     <li key={s.path}>
                       <NavLink
                         to={s.path}
+                        onMouseEnter={() => setSubHovered(s.path)}
+                        onFocus={() => setSubHovered(s.path)}
                         className={({ isActive }) =>
-                          `block rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${isActive ? "bg-blush text-brand-dark" : "text-body hover:bg-canvas hover:text-ink"}`
+                          `relative isolate block rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${isActive ? "text-brand-dark" : "text-body hover:text-ink"}`
                         }
                       >
+                        {subPill(s.path)}
                         {s.name}
                       </NavLink>
                     </li>
@@ -149,8 +173,9 @@ const Header = () => {
                 </ul>
               </div>
             </div>
-            <NavLink to="/contact" className={navCls}>{t("header.contactUs")}</NavLink>
-            <NavLink to="/live" className={navCls}>
+            <NavLink to="/contact" className={navCls} {...navItem("/contact")}>{pill("/contact")}{t("header.contactUs")}</NavLink>
+            <NavLink to="/live" className={navCls} {...navItem("/live")}>
+              {pill("/live")}
               <span className="inline-flex items-center gap-1.5">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
@@ -218,7 +243,7 @@ const Header = () => {
               <ul className="mb-2 ml-4 border-l-2 border-line pl-2">
                 {sevaItems.map((s) => (
                   <li key={s.path}>
-                    <NavLink to={s.path} className={({ isActive }) => `block rounded-xl px-4 py-3 text-[15px] font-medium ${isActive ? "bg-blush text-brand-dark" : "text-body"}`}>
+                    <NavLink to={s.path} className={({ isActive }) => `block rounded-xl px-4 py-3 text-base font-medium ${isActive ? "bg-blush text-brand-dark" : "text-body"}`}>
                       {s.name}
                     </NavLink>
                   </li>
@@ -238,7 +263,7 @@ const Header = () => {
               <LanguageMenu up />
               <div className="flex gap-2">
                 {SOCIALS.map(({ href, label, Icon }) => (
-                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid h-10 w-10 place-items-center rounded-full bg-canvas text-ink hover:bg-blush">
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid h-11 w-11 place-items-center rounded-full bg-canvas text-ink hover:bg-blush">
                     <Icon size={15} />
                   </a>
                 ))}

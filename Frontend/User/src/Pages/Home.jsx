@@ -4,10 +4,10 @@ import ImageCarousel from "../Components/ImageCarousel";
 import VisitorsGuide from "../Components/VisitorsGuide";
 import Events from "../Components/Events";
 import Seva from "../Components/Seva";
-import HelpUs from "../Components/HelpUs";
+import DonateBand from "../Components/ui/DonateBand";
 import Footer from "../Components/Footer";
 import VideoCarousel from "../Components/VideoCarousel";
-import ImpactStats from "../Components/ui/ImpactStats";
+import ImpactBar from "../Components/ui/ImpactBar";
 
 const Home = () => {
     return (
@@ -16,8 +16,8 @@ const Home = () => {
             <main>
                 <VideoCarousel />
                 <Seva />
-                <ImpactStats />
-                <HelpUs />
+                <ImpactBar />
+                <DonateBand />
                 <ImageCarousel />
                 <Events />
                 <VisitorsGuide />

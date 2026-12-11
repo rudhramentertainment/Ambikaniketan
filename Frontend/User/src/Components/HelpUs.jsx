@@ -203,7 +203,7 @@ const HelpUs = ({ showHeading = true }) => {
         <div className={`${showHeading ? "mt-12" : ""} grid overflow-hidden rounded-[24px] shadow-[var(--shadow-lift)] lg:grid-cols-[1fr_1.05fr]`}>
           {/* LEFT: seva cards */}
           <div className="bg-ink p-6 text-white sm:p-10">
-            <h3 id="seva-pick" className="text-sm font-bold tracking-[0.14em] uppercase !text-brand">{t("helpUs.selectSeva")}</h3>
+            <h3 id="seva-pick" className="text-sm font-semibold !text-brand">{t("helpUs.selectSeva")}</h3>
             <div role="radiogroup" aria-labelledby="seva-pick" className="mt-5 grid gap-3">
               {sevaList.map((seva) => {
                 const isActive = formData.purpose === seva.value;
@@ -220,7 +220,7 @@ const HelpUs = ({ showHeading = true }) => {
                       <seva.Icon />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[15px] font-bold">{seva.title}</span>
+                      <span className="block text-base font-bold">{seva.title}</span>
                       <span className={`mt-0.5 block text-xs leading-snug ${isActive ? "text-muted" : "text-white/60"}`}>{seva.desc}</span>
                     </span>
                     <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${isActive ? "border-brand bg-brand" : "border-white/40"}`} aria-hidden="true">
@@ -285,7 +285,7 @@ const HelpUs = ({ showHeading = true }) => {
                       setSelectedAmount(amt);
                       setCustomAmount("");
                     }}
-                    className={`h-12 rounded-xl border text-[15px] font-bold transition-colors ${selectedAmount === amt ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"}`}
+                    className={`h-12 rounded-xl border text-base font-bold transition-colors ${selectedAmount === amt ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"}`}
                   >
                     ₹{Number(amt).toLocaleString("en-IN")}
                   </button>
@@ -294,7 +294,7 @@ const HelpUs = ({ showHeading = true }) => {
                   type="button"
                   aria-pressed={!selectedAmount}
                   onClick={() => setSelectedAmount("")}
-                  className={`h-12 rounded-xl border text-[15px] font-bold transition-colors ${!selectedAmount ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"}`}
+                  className={`h-12 rounded-xl border text-base font-bold transition-colors ${!selectedAmount ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"}`}
                 >
                   {t("helpUs.other")}
                 </button>

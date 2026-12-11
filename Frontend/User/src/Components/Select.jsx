@@ -101,7 +101,7 @@ const Select = ({ value, defaultValue, onChange, children, id, size = "md", alig
                 onMouseEnter={() => setActive(i)}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => choose(i)}
-                className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-xl px-3 font-medium transition-colors ${size === "sm" ? "text-sm" : "text-[15px]"} ${isSel ? "bg-blush font-semibold text-brand-dark" : i === active ? "bg-canvas text-ink" : o.value === "" ? "text-muted" : "text-ink"}`}
+                className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-xl px-3 font-medium transition-colors ${size === "sm" ? "text-sm" : "text-base"} ${isSel ? "bg-blush font-semibold text-brand-dark" : i === active ? "bg-canvas text-ink" : o.value === "" ? "text-muted" : "text-ink"}`}
               >
                 <span>{o.label}</span>
                 {isSel && <Check size={16} aria-hidden="true" className="shrink-0 text-brand" />}

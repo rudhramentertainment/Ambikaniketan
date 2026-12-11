@@ -1,13 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { HeartHandshake, ShieldCheck } from "lucide-react";
-import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { ArrowRight, HeartHandshake, ShieldCheck } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
 import Reveal from "./ui/Reveal";
 import { PHOTOS } from "../config/photos";
-import CampaignProgress from "./ui/CampaignProgress";
 
 export const useSevaItems = () => {
   const { t } = useTranslation();
@@ -22,46 +19,25 @@ export const useSevaItems = () => {
   ];
 };
 
-// Campaign-style seva card: photo with category badge, title, progress bar, goal/raised/donors, share + donate.
+// Homepage seva card: photo, title, two lines, one link to the seva page (progress and sharing live there).
+// Phones get a compact row so six cards stay short.
 export const SevaCard = ({ item }) => {
   const { t } = useTranslation();
-  const pageUrl = encodeURIComponent(`${window.location.origin}${item.link}`);
-  const shares = [
-    { label: "Facebook", Icon: FaFacebookF, href: `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}` },
-    { label: "LinkedIn", Icon: FaLinkedinIn, href: `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}` },
-    { label: "X", Icon: FaXTwitter, href: `https://twitter.com/intent/tweet?url=${pageUrl}&text=${encodeURIComponent(item.title)}` },
-  ];
-
   return (
-    <article className="group flex h-full flex-col rounded-[24px] bg-white p-4 shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-lift)] sm:p-5">
-      <Link to={item.link} className="relative block aspect-[16/10] overflow-hidden rounded-[18px] bg-line" tabIndex={-1} aria-hidden="true">
-        <img src={item.photo.src} srcSet={item.photo.srcSet} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        <span className="absolute top-0 right-0 rounded-bl-2xl rounded-tr-[18px] bg-brand px-4 py-2 text-sm font-bold text-white">{item.badge}</span>
-      </Link>
-
-      <h3 className="mt-5 text-xl leading-snug font-bold tracking-tight sm:text-[1.35rem]">
-        <Link to={item.link} className="hover:text-brand-dark">{item.title}</Link>
-      </h3>
-
-      <CampaignProgress id={item.id} title={item.title} className="mt-5" />
-
-      <div className="flex-1" />
-      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5">
-        {shares.map(({ label, Icon, href }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${t("ui.campaign.shareOn")} ${label}`}
-            className="grid h-11 w-11 place-items-center rounded-xl border border-line text-ink transition-colors hover:border-ink"
-          >
-            <Icon size={17} aria-hidden="true" />
-          </a>
-        ))}
-        <Link to={item.donateLink} className="btn btn-primary min-w-36 flex-1 px-5">
-          {t("ui.donateNow")}
-        </Link>
+    <article className="group relative flex h-full gap-4 rounded-[20px] bg-white p-3 shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-lift)] sm:flex-col sm:gap-0 sm:p-4">
+      <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-[14px] bg-line sm:aspect-[16/10] sm:w-full">
+        <img src={item.photo.src} srcSet={item.photo.srcSet} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 96px" alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <span className="absolute top-0 right-0 hidden rounded-bl-2xl bg-brand px-3 py-1.5 text-sm font-bold text-white sm:block">{item.badge}</span>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col sm:px-1 sm:pt-5">
+        <h3 className="text-lg leading-snug font-bold tracking-tight sm:text-xl">
+          {/* the whole card is the link target */}
+          <Link to={item.link} className="after:absolute after:inset-0 after:rounded-[20px] hover:text-brand-dark">{item.title}</Link>
+        </h3>
+        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted sm:mt-2 sm:text-base">{item.desc}</p>
+        <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-bold text-brand-dark sm:pt-5" aria-hidden="true">
+          {t("charitableSection.learnMore")} <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+        </span>
       </div>
     </article>
   );
@@ -92,7 +68,7 @@ const Seva = () => {
           </div>
         </Reveal>
 
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {items.map((item, k) => (
             <Reveal key={item.id} delay={(k % 3) * 0.08} className="h-full">
               <SevaCard item={item} />
@@ -100,16 +76,25 @@ const Seva = () => {
           ))}
         </div>
 
-        {/* Non-discrimination commitment */}
-        <Reveal className="mt-12 flex flex-col gap-6 rounded-[24px] bg-ink p-6 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-brand uppercase">
-              <ShieldCheck size={16} aria-hidden="true" /> {t("charitableSection.equalOpportunityGuarantee")}
-            </p>
-            <h3 className="mt-3 text-xl font-extrabold !text-white sm:text-2xl">{t("charitableSection.servingHumanity")}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-white/70 sm:text-[15px]">{t("charitableSection.nonDiscriminationBanner")}</p>
-          </div>
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+        {/* Non-discrimination commitment: solid brand card, stepped squares bleeding off both edges. */}
+        <Reveal className="relative isolate mt-12 flex flex-col items-center overflow-hidden rounded-[24px] bg-brand-dark px-6 py-12 text-center text-white sm:px-16 sm:py-16">
+          {["left-0 -translate-x-1/2", "right-0 translate-x-1/2"].map((side) => (
+            <div key={side} className={`pointer-events-none absolute top-1/2 -z-10 -translate-y-1/2 scale-[0.55] sm:scale-100 ${side}`} aria-hidden="true">
+              {[300, 256, 212, 168, 124, 80].map((size) => (
+                <span
+                  key={size}
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-lg bg-white/[0.08]"
+                  style={{ width: size, height: size }}
+                />
+              ))}
+            </div>
+          ))}
+          <p className="inline-flex items-center gap-2 text-sm font-semibold text-white/90">
+            <ShieldCheck size={16} aria-hidden="true" /> {t("charitableSection.equalOpportunityGuarantee")}
+          </p>
+          <h3 className="mt-3 text-2xl font-extrabold !text-white sm:text-4xl">{t("charitableSection.servingHumanity")}</h3>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-white/90">{t("charitableSection.nonDiscriminationBanner")}</p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link to="/non-discrimination-policy" className="btn btn-light">{t("charitableSection.readPolicy")}</Link>
             <Link to="/gallery" className="btn btn-ghost-light">{t("charitableSection.viewAllMedia")}</Link>
           </div>

@@ -18,10 +18,10 @@ const Title = ({ children }) => <h3 className="text-lg font-bold lowercase first
 
 const Contact = ({ phone, email }) => (
   <div className="mt-4 flex flex-wrap gap-2">
-    <a href={`tel:${phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink">
+    <a href={`tel:${phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-semibold min-h-11 text-ink transition-colors hover:border-ink">
       <Phone size={15} aria-hidden="true" className="text-brand" /> {phone}
     </a>
-    <a href={`mailto:${email}`} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink">
+    <a href={`mailto:${email}`} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-semibold min-h-11 text-ink transition-colors hover:border-ink">
       <Mail size={15} aria-hidden="true" className="shrink-0 text-brand" /> <span className="break-all">{email}</span>
     </a>
   </div>
@@ -32,7 +32,7 @@ const Row = ({ Icon, children, delay }) => (
     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blush text-brand-dark">
       <Icon size={22} aria-hidden="true" />
     </span>
-    <div className="min-w-0 flex-1 text-[15px] leading-relaxed text-body">{children}</div>
+    <div className="min-w-0 flex-1 text-base leading-relaxed text-body">{children}</div>
   </Reveal>
 );
 
@@ -83,11 +83,11 @@ const VisitorsGuide = () => {
                 {travel.map(([label, value]) => (
                   <div key={label} className="rounded-2xl bg-canvas p-4">
                     <p className="text-sm text-muted">{label}</p>
-                    <p className="mt-1 font-bold text-ink">{value}</p>
+                    <p className="mt-1 font-bold text-ink lowercase first-letter:uppercase">{value}</p>
                   </div>
                 ))}
               </div>
-              <a href={TRUST_INFO.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 font-bold text-brand-dark hover:underline">
+              <a href={TRUST_INFO.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-1 font-bold text-brand-dark hover:underline">
                 {t("visitorsGuide.mapLink")} <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </Row>

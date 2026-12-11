@@ -80,7 +80,7 @@ const SiteMap = () => {
                   <ul className="mt-4 space-y-1">
                     {links.map((l) => (
                       <li key={l.path}>
-                        <Link to={l.path} className="group flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[15px] text-body hover:bg-canvas hover:text-ink">
+                        <Link to={l.path} className="group flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-base text-body hover:bg-canvas hover:text-ink">
                           {l.name}
                           <ArrowRight size={15} className="opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                         </Link>

@@ -68,29 +68,32 @@ const Mandala = ({ className }) => (
     transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
     aria-hidden="true"
   >
-    <g fill="none" stroke="currentColor" strokeWidth="0.6">
-      {[96, 78, 40, 22].map((r) => (
+    {/* Layered so nothing crosses: each petal ring sits between two circles, and the inner
+        petals are offset half a step so their tips meet the outer petals' shared bases. */}
+    <g fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinejoin="round">
+      {[96, 92, 84, 52, 30, 18].map((r) => (
         <circle key={r} r={r} />
       ))}
+      {Array.from({ length: 32 }, (_, k) => (
+        <circle key={`d${k}`} r="1.3" cy="-88" transform={`rotate(${k * 11.25})`} />
+      ))}
       {Array.from({ length: 16 }, (_, k) => (
-        <ellipse key={`p${k}`} rx="12" ry="34" cy="-58" transform={`rotate(${k * 22.5})`} />
+        <path key={`o${k}`} d="M-10.14 -51Q-9 -72 0 -84Q9 -72 10.14 -51" transform={`rotate(${k * 22.5})`} />
       ))}
-      {Array.from({ length: 12 }, (_, k) => (
-        <circle key={`d${k}`} r="5" cy="-88" transform={`rotate(${k * 30 + 15})`} />
+      {Array.from({ length: 16 }, (_, k) => (
+        <path key={`i${k}`} d="M-5.85 -29.42Q-5 -42 0 -52Q5 -42 5.85 -29.42" transform={`rotate(${k * 22.5 + 11.25})`} />
       ))}
+      {Array.from({ length: 8 }, (_, k) => (
+        <path key={`c${k}`} d="M-4.6 -6.4Q-4 -13 0 -18Q4 -13 4.6 -6.4" transform={`rotate(${k * 45})`} />
+      ))}
+      <circle r="3" />
     </g>
   </motion.svg>
 );
 
-const Lotus = () => (
-  <svg viewBox="0 0 40 28" className="h-7 w-10" aria-hidden="true">
-    <g fill="none" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round">
-      <path d="M20 26C14 20 14 9 20 2c6 7 6 18 0 24z" />
-      <path d="M20 26c-6-2-12-8-13-16 6 1 11 7 13 16z" />
-      <path d="M20 26c6-2 12-8 13-16-6 1-11 7-13 16z" />
-    </g>
-  </svg>
-);
+// One decaying swing that comes to rest; replayed on hover.
+const SWING = [0, -8, 7, -5, 3, -1.5, 0];
+
 
 const VideoCarousel = () => {
   const { t } = useTranslation();
@@ -103,41 +106,34 @@ const VideoCarousel = () => {
 
   return (
     <section className="bg-canvas px-2 pt-2 sm:px-3 sm:pt-3" aria-labelledby="hero-title">
-      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#6d1725] via-maroon to-brand px-3 pb-3 sm:px-6 sm:pb-6 lg:px-10 lg:pb-8">
-        {/* decorative rosettes on the frame */}
-        <span className="absolute top-[86px] left-[3%] hidden h-6 w-6 rounded-full border border-white/40 md:block" aria-hidden="true" />
-        <span className="absolute top-[86px] right-[3%] hidden h-6 w-6 rounded-full border border-white/40 md:block" aria-hidden="true" />
+      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#6d1725] via-maroon to-brand px-3 pb-3 sm:px-6 sm:pb-6 lg:px-11 lg:pb-11">
 
         {/* One white shape: its scalloped top is cut with a mask, so the mandalas run right up to the arch. */}
         <div className="relative [--arch-h:110px] sm:[--arch-h:130px] md:[--arch-h:150px]">
-          {/* faint outline just above the white edge */}
-          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-[var(--arch-h)] w-full" aria-hidden="true">
-            <path d={archPath(-9)} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-          </svg>
-
           <div className="relative overflow-hidden rounded-b-[22px] bg-white" style={ARCH_MASK}>
             <Mandala className="-right-40 -bottom-48 h-[680px] w-[680px] lg:top-[40px] lg:right-[-120px] lg:bottom-auto lg:h-[760px] lg:w-[760px]" />
             <Mandala className="-bottom-56 -left-48 hidden h-[520px] w-[520px] lg:block" />
 
-            <div className="relative grid items-center gap-10 px-5 pt-[calc(var(--arch-h)+0.5rem)] pb-10 sm:px-10 md:pb-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:px-14 lg:pb-16 xl:px-20">
+            <div className="relative grid items-center gap-10 px-5 pt-[calc(var(--arch-h)+0.5rem)] pb-10 sm:px-10 md:pb-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-8 lg:px-14 lg:pb-16 xl:px-20">
             <div>
-              <motion.p {...item(0)} className="text-lg font-bold text-brand-dark md:text-xl">|| સૌનું કરો કલ્યાણ ||</motion.p>
-              <motion.h1 {...item(1)} id="hero-title" className="mt-4 text-[2.2rem] leading-[1.08] font-extrabold tracking-tight sm:text-5xl xl:text-[3.6rem]">
+              <motion.p {...item(0)} lang="gu" className="text-lg font-bold text-brand-dark md:text-xl">|| સૌનું કરો કલ્યાણ ||</motion.p>
+              <motion.p {...item(0)} className="mt-1.5 text-sm font-medium text-muted">{t("ui.heroEyebrow")}</motion.p>
+              <motion.h1 {...item(1)} id="hero-title" className="mt-4 text-[2.2rem] leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-5xl xl:text-[3.5rem]">
                 <span className="block text-ink">{t("ui.hero.line1")}</span>
                 <span className="block text-brand">{t("ui.hero.line2")}</span>
               </motion.h1>
               <motion.p {...item(2)} className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
                 {t("ui.heroText")}
               </motion.p>
-              <motion.div {...item(3)} className="mt-8 flex flex-wrap gap-3">
-                <Link to="/donation" className="btn btn-primary btn-lg">
+              <motion.div {...item(3)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link to="/donation" className="btn btn-primary btn-lg w-full sm:w-auto">
                   {t("ui.donateNow")}
                 </Link>
-                <a href="#seva" className="btn btn-outline h-14 rounded-xl px-8 text-base">
+                <a href="#seva" className="btn btn-outline h-14 w-full rounded-xl px-8 text-base sm:w-auto">
                   {t("ui.exploreSeva")} <ArrowRight size={18} aria-hidden="true" />
                 </a>
               </motion.div>
-              <motion.ul {...item(4)} className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-body">
+              <motion.ul {...item(4)} className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-base text-body">
                 {checks.map((c) => (
                   <li key={c} className="flex items-center gap-2">
                     <Check size={18} className="shrink-0 text-brand" aria-hidden="true" /> {c}
@@ -148,45 +144,39 @@ const VideoCarousel = () => {
 
             {/* temple-arch photo with floating badge */}
             <motion.div
-              className="relative order-first mx-auto mt-3 w-full max-w-[300px] lg:order-none lg:mt-0 sm:max-w-[400px] lg:max-w-[430px]"
+              className="relative mx-auto mt-4 w-full max-w-[300px] sm:max-w-[400px] lg:mt-0 lg:max-w-[340px] xl:max-w-[370px]"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
             >
-              <div className="absolute -inset-3 rounded-t-full rounded-b-[24px] border border-maroon/25 sm:-inset-4" aria-hidden="true" />
+              <div className="absolute -inset-3 rounded-t-full rounded-b-[24px] border-[1.5px] border-gold sm:-inset-5" aria-hidden="true" />
               <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[20px] bg-ink">
                 <img
                   src="/photos/hero/maa-ambika-1080.webp"
                   srcSet="/photos/hero/maa-ambika-1080.webp 1080w, /photos/hero/maa-ambika-1920.webp 1920w"
-                  sizes="(min-width: 1024px) 430px, 90vw"
+                  sizes="(min-width: 1024px) 370px, 90vw"
                   alt="Maa Ambika at Shri Ambika Niketan Temple"
                   className="h-full w-full object-cover object-[50%_30%]"
                 />
               </div>
-              <motion.div
-                className="absolute -bottom-5 -left-4 rounded-2xl bg-white px-5 py-3 text-center shadow-[var(--shadow-lift)] sm:-left-8"
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-              >
+              <div className="absolute bottom-[12%] -left-4 rounded-2xl bg-white px-5 py-3 text-center shadow-[var(--shadow-lift)] sm:-left-12">
                 <p className="text-3xl font-extrabold text-ink">1969</p>
                 <p className="text-xs font-medium text-muted">{t("ui.hero.statLabel")}</p>
-              </motion.div>
+              </div>
             </motion.div>
             </div>
           </div>
 
-          {/* top layer, above the white shape: lotus + bells (all the same size and string length) */}
+          {/* top layer, above the white shape: bells (all the same size and string length) */}
           <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[var(--arch-h)]" aria-hidden="true">
-            <div className="absolute -top-0.5 left-1/2 -translate-x-1/2 md:top-0">
-              <Lotus />
-            </div>
             {cusps.slice(1, -1).map((c, k) => (
               <motion.div
                 key={c.x}
-                className={`absolute flex -translate-x-1/2 flex-col items-center ${k % 2 ? "hidden md:flex" : ""}`}
+                className={`pointer-events-auto absolute flex -translate-x-1/2 flex-col items-center ${k % 2 ? "hidden md:flex" : ""}`}
                 style={{ left: `${(c.x / W) * 100}%`, top: `${(c.y / H) * 100}%`, transformOrigin: "50% 0%" }}
-                animate={{ rotate: [-7, 7, -7] }}
-                transition={{ duration: 2.6 + (k % 3) * 0.4, repeat: Infinity, ease: "easeInOut", delay: k * 0.25 }}
+                animate={{ rotate: SWING }}
+                transition={{ duration: 3, ease: "easeInOut", delay: 0.4 + k * 0.15 }}
+                whileHover={{ rotate: SWING, transition: { duration: 1.6, ease: "easeInOut" } }}
               >
                 <span className="h-6 w-px bg-[#B07A1F] md:h-9" />
                 <Bell />
@@ -195,6 +185,7 @@ const VideoCarousel = () => {
           </div>
         </div>
       </div>
+
     </section>
   );
 };

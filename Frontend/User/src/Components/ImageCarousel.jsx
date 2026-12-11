@@ -14,7 +14,7 @@ const ImageCarousel = () => {
     <section className="section bg-canvas" aria-labelledby="temple-gallery-title">
       <div className="container-site">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading align="left" eyebrow={t("ui.galleryEyebrow")} title={<span id="temple-gallery-title" className="capitalize">{t("imageCarousel.title").toLowerCase()}</span>} />
+          <SectionHeading align="left" eyebrow={t("ui.galleryEyebrow")} title={<span id="temple-gallery-title">{t("imageCarousel.title")}</span>} />
           <Link to="/gallery" className="btn btn-outline self-start md:self-auto">
             {t("header.gallery")} <ArrowRight size={18} aria-hidden="true" />
           </Link>

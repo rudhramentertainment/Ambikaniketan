@@ -32,7 +32,7 @@ const PolicyLayout = ({ ns, sections = 8, grievance = false }) => {
                 {body.map((n) => (
                   <section key={n}>
                     <h2 className="text-xl font-extrabold tracking-tight">{k(`section${n}Title`)}</h2>
-                    <p className="mt-3 text-[15px] leading-[1.8] text-body md:text-base">{k(`section${n}Text`)}</p>
+                    <p className="mt-3 text-base leading-[1.8] text-body md:text-base">{k(`section${n}Text`)}</p>
                   </section>
                 ))}
               </div>
@@ -42,7 +42,7 @@ const PolicyLayout = ({ ns, sections = 8, grievance = false }) => {
               <h2 className="text-xl font-extrabold !text-white">{k(grievance ? "grievanceTitle" : `section${sections}Title`)}</h2>
               <p className="mt-3 leading-relaxed text-white/75">{k(grievance ? "grievanceText" : `section${sections}Text`)}</p>
               {grievance && go.name && <p className="mt-4 text-lg font-bold">{go.name}</p>}
-              <ul className="mt-6 space-y-3 text-[15px] text-white/85">
+              <ul className="mt-6 space-y-3 text-base text-white/85">
                 <li className="flex gap-3"><MapPin size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />{k("contactAddress")}</li>
                 <li className="flex gap-3">
                   <Mail size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />

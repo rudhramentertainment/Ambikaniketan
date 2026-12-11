@@ -77,7 +77,7 @@ const Contact = () => {
           {/* Info */}
           <div className="bg-ink p-6 text-white sm:p-10">
             <h2 className="text-2xl font-extrabold !text-white">{t("contactPage.trustName")}</h2>
-            <ul className="mt-8 space-y-6 text-[15px]">
+            <ul className="mt-8 space-y-6 text-base">
               <li className="flex gap-4">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-brand"><MapPin size={20} aria-hidden="true" /></span>
                 <div>

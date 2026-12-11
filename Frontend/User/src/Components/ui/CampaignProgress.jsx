@@ -37,8 +37,8 @@ const CampaignProgress = ({ id, title, className = "" }) => {
               <Icon size={16} aria-hidden="true" />
             </span>
             <div className="flex min-w-0 flex-col-reverse">
-              <dt className="truncate text-[13px] text-muted">{label}</dt>
-              <dd className="text-[15px] font-extrabold text-ink tabular-nums">{value}</dd>
+              <dt className="truncate text-sm text-muted">{label}</dt>
+              <dd className="text-base font-extrabold text-ink tabular-nums">{value}</dd>
             </div>
           </div>
         ))}

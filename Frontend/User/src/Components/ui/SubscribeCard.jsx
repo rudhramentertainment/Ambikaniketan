@@ -39,7 +39,7 @@ const SubscribeCard = () => {
             <p className="mt-3 text-[19px] leading-snug font-semibold text-white/95">{t("ui.subscribe.text")}</p>
             <div className="mx-auto mt-7 flex max-w-xl items-center gap-3 rounded-2xl bg-white p-2 pl-4 shadow-[0_12px_30px_rgba(0,0,0,0.15)] md:mx-0 md:pl-5">
               <FaYoutube size={24} className="shrink-0 text-[#FF0000]" aria-hidden="true" />
-              <span className="min-w-0 flex-1 truncate text-left text-[15px] text-muted">@ambikaniketansurat</span>
+              <span className="min-w-0 flex-1 truncate text-left text-base text-muted">@ambikaniketansurat</span>
               <a href={`${CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm shrink-0 rounded-xl px-5 md:h-12 md:px-7">
                 {t("ui.subscribe.button")}
               </a>

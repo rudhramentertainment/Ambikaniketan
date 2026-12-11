@@ -34,7 +34,7 @@ const SevaNeeds = ({ stats, expTitle, expenses, requirements }) => {
             <dl className="mt-4 divide-y divide-line">
               {requirements.map((r) => (
                 <div key={r.name} className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="text-[15px] text-body">{r.name}</dt>
+                  <dt className="text-base text-body">{r.name}</dt>
                   <dd className="text-right font-extrabold text-ink">{r.amount}</dd>
                 </div>
               ))}

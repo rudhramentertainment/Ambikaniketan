@@ -8,7 +8,7 @@ import SubscribeCard from "./ui/SubscribeCard";
 
 const FootLink = ({ to, children }) => (
   <li>
-    <Link to={to} className="inline-block py-1 text-[15px] text-white/65 transition-colors hover:text-white">{children}</Link>
+    <Link to={to} className="inline-block py-2.5 text-base text-white/65 md:py-1 transition-colors hover:text-white">{children}</Link>
   </li>
 );
 
@@ -27,15 +27,15 @@ const Footer = () => {
             <img src="/Ambikaniketanlogo.png" alt="" className="h-12 w-12 rounded-full bg-white object-contain p-0.5" />
             <span id="footer-title" className="text-lg leading-tight font-extrabold">Shri Ambika Niketan Trust</span>
           </Link>
-          <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/65">{t("footer.tagline")}</p>
+          <p className="mt-5 max-w-sm text-base leading-relaxed text-white/65">{t("footer.tagline")}</p>
           <div className="mt-6 flex gap-2">
             {SOCIALS.map(({ href, label, Icon }) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand">
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand">
                 <Icon size={15} />
               </a>
             ))}
           </div>
-          <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
+          <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
             <dt className="text-white/50">{t("footer.regNumber")}</dt>
             <dd className="font-semibold">{TRUST_INFO.regNumber}</dd>
             <dt className="text-white/50">{t("footer.panNumber")}</dt>
@@ -84,12 +84,12 @@ const Footer = () => {
         {/* Contact */}
         <div>
           <h3 className="text-lg font-extrabold tracking-tight !text-white md:text-xl">{t("ui.footer.contact")}</h3>
-          <ul className="mt-5 space-y-4 text-[15px] text-white/65">
+          <ul className="mt-5 space-y-4 text-base text-white/65">
             <li className="flex gap-3">
               <MapPin size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
               <span>
                 <span className="block">{TRUST_INFO.address}</span>
-                <a href={TRUST_INFO.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 py-0.5 font-semibold text-white hover:text-brand">
+                <a href={TRUST_INFO.mapUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-2.5 font-semibold text-white hover:text-brand md:mt-1 md:py-0.5">
                   {t("ui.footer.getDirections")} <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </span>
@@ -97,21 +97,21 @@ const Footer = () => {
             <li className="flex gap-3">
               <Phone size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
               <span className="flex flex-col">
-                <a href={tel(TRUST_INFO.phonePrimary)} className="hover:text-white">{TRUST_INFO.phonePrimary}</a>
-                <a href={tel(TRUST_INFO.phoneSecondary)} className="hover:text-white">{TRUST_INFO.phoneSecondary}</a>
+                <a href={tel(TRUST_INFO.phonePrimary)} className="py-2.5 hover:text-white md:py-0">{TRUST_INFO.phonePrimary}</a>
+                <a href={tel(TRUST_INFO.phoneSecondary)} className="py-2.5 hover:text-white md:py-0">{TRUST_INFO.phoneSecondary}</a>
               </span>
             </li>
             <li className="flex gap-3">
               <Mail size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
-              <a href={`mailto:${TRUST_INFO.officialEmail}`} className="break-all hover:text-white">{TRUST_INFO.officialEmail}</a>
+              <a href={`mailto:${TRUST_INFO.officialEmail}`} className="block break-all py-2.5 hover:text-white md:py-0">{TRUST_INFO.officialEmail}</a>
             </li>
             {/* DPDP: published Grievance Officer contact */}
             <li className="flex gap-3">
               <ShieldCheck size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
               <span>
-                <Link to="/privacy#grievance" className="block py-0.5 font-semibold text-white hover:text-brand">{t("footer.grievanceOfficer")}</Link>
+                <Link to="/privacy#grievance" className="block py-2.5 font-semibold text-white hover:text-brand md:py-0.5">{t("footer.grievanceOfficer")}</Link>
                 {TRUST_INFO.grievanceOfficer.name && <span className="block">{TRUST_INFO.grievanceOfficer.name}</span>}
-                <a href={`mailto:${TRUST_INFO.grievanceOfficer.email}`} className="break-all hover:text-white">{TRUST_INFO.grievanceOfficer.email}</a>
+                <a href={`mailto:${TRUST_INFO.grievanceOfficer.email}`} className="block break-all py-2.5 hover:text-white md:py-0">{TRUST_INFO.grievanceOfficer.email}</a>
               </span>
             </li>
           </ul>
@@ -119,7 +119,7 @@ const Footer = () => {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-site flex flex-col gap-2 py-6 text-[13px] text-white/50 md:flex-row md:items-center md:justify-between">
+        <div className="container-site flex flex-col gap-2 py-6 text-sm text-white/50 md:flex-row md:items-center md:justify-between">
           <p>
             {t("footer.copyright")} {t("footer.allRightsReserved")}
           </p>

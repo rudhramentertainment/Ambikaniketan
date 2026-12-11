@@ -60,7 +60,7 @@
     "grievanceOfficer": "Grievance Officer (Data Protection)"
   },
   "helpUs": {
-    "heading": "Help Us To Help Others",
+    "heading": "Help us to help others",
     "subText": "Shri Ambika Niketan Trust believes that meaningful change begins with collective compassion. Your support enables us to serve with dignity, care, and responsibility — reaching those who need it the most. Select a seva below and be a part of this journey of giving.",
     "selectSeva": "Select a Seva to Support",
     "templeSeva": "Temple Seva",
@@ -140,7 +140,7 @@
     "pujyaTitle": "Pujya Bharti Maiya"
   },
   "events": {
-    "title": "Upcoming Events",
+    "title": "Upcoming events",
     "noEvents": "No upcoming events available"
   },
   "gallery": {
@@ -153,7 +153,7 @@
     "visitorsGuide": "VISITOR'S GUIDE"
   },
   "visitorsGuide": {
-    "title": "Visitors' Guide",
+    "title": "Visitors' guide",
     "dailyActivity": "DAILY TEMPLE ACTIVITY",
     "morningAarti": "Morning aarti time :- 7 AM",
     "eveningAarti": "Evening aarti time :- 7 PM",
@@ -531,7 +531,7 @@
     "pujyaTitle": "Pujya Bharti Maiya"
   },
   "imageCarousel": {
-    "title": "TEMPLE GALLERY"
+    "title": "Temple gallery"
   },
   "notFound": {
     "badge": "404",
@@ -674,7 +674,7 @@
   },
   "charitableSection": {
     "badge": "PUBLIC CHARITABLE SERVICES",
-    "title": "Charitable & Humanitarian Seva",
+    "title": "Charitable and humanitarian seva",
     "subtitle": "Shri Ambika Niketan Trust operates dedicated social welfare, healthcare, and educational institutions serving all citizens equally without any discrimination on grounds of religion, caste, gender, creed, or background.",
     "nonDiscriminationBanner": "Serving Humanity Without Discrimination: All our welfare services, medical treatments, senior care, education, and nutrition programs are provided unconditionally to every individual irrespective of faith or social status.",
     "learnMore": "Explore Activity",
@@ -682,8 +682,8 @@
     "viewAllMedia": "View Photos & Videos",
     "allActivitiesGrid": "All Activities (Grid)",
     "focusCarousel": "Focus Carousel",
-    "equalOpportunityGuarantee": "Equal Opportunity Guarantee",
-    "servingHumanity": "Serving Humanity Without Discrimination",
+    "equalOpportunityGuarantee": "Equal opportunity guarantee",
+    "servingHumanity": "Serving humanity without discrimination",
     "readPolicy": "Read Trust Policy",
     "supportBtn": "Support",
     "cards": {

@@ -271,7 +271,7 @@ const CharitableMediaGallery = () => {
                   </span>
                 </span>
                 <span className="block p-4">
-                  <span className="block text-[15px] font-bold text-ink">{item.title}</span>
+                  <span className="block text-base font-bold text-ink">{item.title}</span>
                   <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted">{item.caption}</span>
                 </span>
               </button>

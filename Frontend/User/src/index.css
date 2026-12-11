@@ -11,10 +11,11 @@
   --color-canvas: #F7F7F7;       /* page background */
   --color-blush: #FDE8E9;        /* light accent */
   --color-body: #333333;
-  --color-muted: #777777;
+  --color-muted: #6B6B6B;   /* 5.3:1 on white (AA) */
   --color-line: #E7E7E7;
   --color-maroon: #8D2032;       /* devotional accent: labels/text on light backgrounds */
   --color-cream: #FBF6EC;
+  --color-gold: #C9A24A;         /* brass: bells, hero arch border */
 
   --radius-card: 20px;
   --shadow-card: 0 1px 2px rgb(25 25 25 / 0.04), 0 8px 24px rgb(25 25 25 / 0.06);
@@ -75,7 +76,7 @@
     @apply py-16 md:py-24;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-dark;
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-brand-dark;
   }
   .h-display {
     @apply text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl;
@@ -87,14 +88,14 @@
     @apply text-base leading-relaxed text-muted md:text-lg;
   }
   .prose-seva {
-    @apply space-y-4 text-[15px] leading-[1.75] text-body md:text-base;
+    @apply space-y-4 text-base leading-[1.75] text-body md:text-base;
   }
   .prose-seva strong {
     @apply font-semibold text-ink;
   }
 
   .btn {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-[15px] font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-200 select-none disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-base font-bold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-200 select-none disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-sm {
     @apply h-10 px-4 text-sm;
@@ -137,7 +138,7 @@
     @apply mb-1.5 block text-sm font-semibold text-ink;
   }
   .field {
-    @apply h-12 w-full rounded-xl border border-line bg-white px-4 text-[15px] text-ink transition-colors outline-none placeholder:text-[#9a9a9a] focus:border-ink focus:ring-4 focus:ring-brand/15;
+    @apply h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-ink transition-colors outline-none placeholder:text-[#9a9a9a] focus:border-ink focus:ring-4 focus:ring-brand/15;
   }
   textarea.field {
     @apply h-auto py-3;

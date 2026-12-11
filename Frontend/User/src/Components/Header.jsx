@@ -69,14 +69,14 @@ const Header = () => {
   // a plain function, not a component, so the pill is not remounted on every render
   const pill = (k) =>
     pillKey === k ? (
-      <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-canvas" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }} aria-hidden="true" />
+      <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-ink/[0.04]" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }} aria-hidden="true" />
     ) : null;
   // Same sliding pill inside the Seva dropdown; it rests on the current seva page, if any.
   const [subHovered, setSubHovered] = useState(null);
   const subKey = subHovered ?? sevaItems.find((s) => location.pathname.startsWith(s.path))?.path;
   const subPill = (k) =>
     subKey === k ? (
-      <motion.span layoutId="nav-sub-pill" className={`absolute inset-0 -z-10 rounded-xl ${subHovered ? "bg-canvas" : "bg-blush"}`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 36 }} aria-hidden="true" />
+      <motion.span layoutId="nav-sub-pill" className={`absolute inset-0 -z-10 rounded-xl ${subHovered ? "bg-ink/[0.04]" : "bg-blush"}`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 36 }} aria-hidden="true" />
     ) : null;
   const navItem = (k) => ({ onMouseEnter: () => setHovered(k), onFocus: () => setHovered(k) });
   const navCls = ({ isActive }) =>

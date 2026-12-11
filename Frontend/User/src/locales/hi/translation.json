@@ -772,6 +772,8 @@
   },
   "ui": {
     "donateNow": "अभी दान करें",
+    "donateMonthly": "मासिक दान करें",
+    "taxBenefit": "कर लाभ",
     "exploreSeva": "हमारी सेवाएँ देखें",
     "openMenu": "मेनू खोलें",
     "closeMenu": "मेनू बंद करें",

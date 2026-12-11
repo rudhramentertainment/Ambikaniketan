@@ -772,6 +772,8 @@
   },
   "ui": {
     "donateNow": "હમણાં દાન કરો",
+    "donateMonthly": "માસિક દાન કરો",
+    "taxBenefit": "કર લાભ",
     "exploreSeva": "અમારી સેવાઓ જુઓ",
     "openMenu": "મેનુ ખોલો",
     "closeMenu": "મેનુ બંધ કરો",

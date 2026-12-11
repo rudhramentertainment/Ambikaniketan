@@ -772,6 +772,8 @@
   },
   "ui": {
     "donateNow": "Donate Now",
+    "donateMonthly": "Donate Monthly",
+    "taxBenefit": "Tax Benefit",
     "exploreSeva": "Explore Our Seva",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",

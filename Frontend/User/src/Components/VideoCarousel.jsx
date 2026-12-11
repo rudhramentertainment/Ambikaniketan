@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { motion } from "motion/react";
-import { ArrowRight, Check, Volume2, VolumeX } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Check } from "lucide-react";
 import { EASE } from "./ui/Reveal";
 import { ringBell, isBellMuted, setBellMuted } from "../utils/bellSound";
 
@@ -60,19 +60,16 @@ const Bell = () => (
   </svg>
 );
 
-// Playback speed per bell, rising left to right, so each bell rings at its own pitch.
-const RATES = [0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2];
-
 // Rings and gives an extra swing on mouse hover or tap (click, so touch counts as the page "activation"
 // browsers need before playing sound). The 0.5 s cooldown stops a back-and-forth sweep turning into noise.
-const HangingBell = ({ rate }) => {
+const HangingBell = () => {
   const [hits, setHits] = React.useState(0);
   const last = React.useRef(0);
   const ring = () => {
     const now = performance.now();
     if (now - last.current < 500) return;
     last.current = now;
-    ringBell(rate);
+    ringBell();
     setHits((h) => h + 1);
   };
   return (
@@ -85,34 +82,67 @@ const HangingBell = ({ rate }) => {
       onPointerEnter={(e) => e.pointerType === "mouse" && ring()}
       onClick={ring}
     >
-      <span className="h-6 w-px bg-[#B07A1F] md:h-9" />
+      <span className="h-2 w-px bg-[#B07A1F]" />
       <Bell />
     </motion.div>
   );
 };
 
-// On/off for the bell sound. Turning it on plays one ring, so the visitor hears that it works
-// (and the click itself unlocks audio in the browser).
+// On/off for the bell sound, icon only, in the maroon corner above the last scallop (next to the bells it controls).
+// Motion: the sound waves draw in when turned on and the cross draws in when muted; every real ring
+// sends a ripple out of the button, so the visitor sees which control the sound belongs to.
+// Turning it on plays one ring (the click also unlocks audio in the browser).
+const SPEAKER = "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z";
 const SoundToggle = () => {
   const { t } = useTranslation();
+  const reduce = useReducedMotion();
   const [muted, setMuted] = React.useState(isBellMuted);
+  const [rings, setRings] = React.useState(0);
+  React.useEffect(() => {
+    const onRing = () => setRings((r) => r + 1);
+    window.addEventListener("bellring", onRing);
+    return () => window.removeEventListener("bellring", onRing);
+  }, []);
   const toggle = () => {
     setBellMuted(!muted);
     setMuted(!muted);
     if (muted) ringBell();
   };
-  const Icon = muted ? VolumeX : Volume2;
+  const draw = (show, delay = 0) => ({
+    initial: false,
+    animate: { pathLength: show ? 1 : 0, opacity: show ? 1 : 0 },
+    transition: reduce ? { duration: 0 } : { duration: 0.22, delay: show ? delay : 0, ease: "easeOut" },
+  });
   return (
-    <button
+    <motion.button
       type="button"
       onClick={toggle}
       aria-pressed={!muted}
       aria-label={t("ui.bellSound")}
       title={t("ui.bellSound")}
-      className="absolute top-[calc(var(--arch-h)+0.5rem)] right-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-ink/80 text-white shadow-lg backdrop-blur transition-colors hover:bg-ink sm:right-5"
+      whileTap={reduce ? undefined : { scale: 0.9 }}
+      className="absolute top-1.5 right-0 z-20 grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-colors after:absolute after:-inset-1 after:content-[''] hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:top-2 sm:right-1 md:h-10 md:w-10"
     >
-      <Icon size={20} aria-hidden="true" />
-    </button>
+      {rings > 0 && !reduce && (
+        <motion.span
+          key={rings}
+          className="pointer-events-none absolute inset-0 rounded-full border border-white/60"
+          initial={{ scale: 1, opacity: 0.7 }}
+          animate={{ scale: 1.7, opacity: 0 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          aria-hidden="true"
+        />
+      )}
+      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] md:h-5 md:w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={SPEAKER} />
+        <motion.g key={rings} animate={rings && !reduce ? { x: [0, 1.5, 0] } : undefined} transition={{ duration: 0.5, ease: "easeOut" }}>
+          <motion.path d="M16 9a5 5 0 0 1 0 6" {...draw(!muted)} />
+          <motion.path d="M19.364 18.364a9 9 0 0 0 0-12.728" {...draw(!muted, 0.08)} />
+        </motion.g>
+        <motion.path d="M22 9l-6 6" {...draw(muted)} />
+        <motion.path d="M16 9l6 6" {...draw(muted, 0.06)} />
+      </svg>
+    </motion.button>
   );
 };
 
@@ -168,9 +198,7 @@ const VideoCarousel = () => {
         {/* One white shape: its scalloped top is cut with a mask, so the mandalas run right up to the arch. */}
         <div className="relative [--arch-h:110px] sm:[--arch-h:130px] md:[--arch-h:150px]">
           <div className="relative overflow-hidden rounded-b-[22px] bg-white" style={ARCH_MASK}>
-            <Mandala className="-right-40 -bottom-48 h-[680px] w-[680px] lg:top-[40px] lg:right-[-120px] lg:bottom-auto lg:h-[760px] lg:w-[760px]" />
-            <Mandala className="-bottom-56 -left-48 hidden h-[520px] w-[520px] lg:block" />
-            <SoundToggle />
+            <Mandala className="-bottom-48 -left-40 hidden h-[420px] w-[420px] lg:block" />
 
             <div className="relative grid items-center gap-10 px-5 pt-[calc(var(--arch-h)+0.5rem)] pb-10 sm:px-10 md:pb-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-8 lg:px-14 lg:pb-16 xl:px-20">
             <div>
@@ -202,11 +230,15 @@ const VideoCarousel = () => {
 
             {/* temple-arch photo with floating badge */}
             <motion.div
-              className="relative mx-auto mt-4 w-full max-w-[300px] sm:max-w-[400px] lg:mt-0 lg:max-w-[340px] xl:max-w-[370px]"
+              className="relative mx-auto mt-4 w-full max-w-[260px] sm:max-w-[340px] lg:mt-0 lg:max-w-[290px] xl:max-w-[310px]"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
             >
+              {/* zero-size anchor at the photo's centre keeps the mandala centred on it */}
+              <div className="absolute top-1/2 left-1/2" aria-hidden="true">
+                <Mandala className="-top-[280px] -left-[280px] h-[560px] w-[560px] lg:-top-[300px] lg:-left-[300px] lg:h-[600px] lg:w-[600px]" />
+              </div>
               <div className="absolute -inset-3 rounded-t-full rounded-b-[24px] border-[1.5px] border-gold sm:-inset-5" aria-hidden="true" />
               <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[20px] bg-ink">
                 <img
@@ -225,6 +257,8 @@ const VideoCarousel = () => {
             </div>
           </div>
 
+          <SoundToggle />
+
           {/* top layer, above the white shape: bells (all the same size and string length) */}
           <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[var(--arch-h)]" aria-hidden="true">
             {cusps.slice(1, -1).map((c, k) => (
@@ -236,7 +270,7 @@ const VideoCarousel = () => {
                 transition={{ duration: 3, ease: "easeInOut", delay: 0.4 + k * 0.15 }}
                 whileHover={{ rotate: SWING, transition: { duration: 1.6, ease: "easeInOut" } }}
               >
-                <HangingBell rate={RATES[k % RATES.length]} />
+                <HangingBell />
               </motion.div>
             ))}
           </div>

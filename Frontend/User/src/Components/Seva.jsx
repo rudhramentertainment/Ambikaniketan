@@ -1,43 +1,48 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, HeartHandshake, ShieldCheck } from "lucide-react";
+import { HeartHandshake, ShieldCheck } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
 import Reveal from "./ui/Reveal";
 import { PHOTOS } from "../config/photos";
+import CampaignProgress from "./ui/CampaignProgress";
 
 export const useSevaItems = () => {
   const { t } = useTranslation();
   const c = (k) => t(`charitableSection.cards.${k}`);
   return [
-    { id: "oldAgeHome", title: t("sevaCards.oldAgeHome"), photo: PHOTOS.oldage[0], badge: c("oldAgeBadge"), tag: c("oldAgeTag"), desc: c("oldAgeDesc"), link: "/oldagehome", donateLink: "/oldagehomedonation" },
-    { id: "eyeHospital", title: t("sevaCards.eyeHospital"), photo: PHOTOS.eye[0], badge: c("eyeBadge"), tag: c("eyeTag"), desc: c("eyeDesc"), link: "/eyehospital", donateLink: "/eyehospitaldonation" },
-    { id: "physiotherapy", title: t("sevaCards.physiotherapy"), photo: PHOTOS.physio[1], badge: c("physioBadge"), tag: c("physioTag"), desc: c("physioDesc"), link: "/physiotherapy", donateLink: "/physiotherapydonation" },
-    { id: "gaushala", title: t("sevaCards.gaushala"), photo: PHOTOS.gaushala[1], badge: c("gaushalaBadge"), tag: c("gaushalaTag"), desc: c("gaushalaDesc"), link: "/gaushala", donateLink: "/gaushaladonation" },
-    { id: "school", title: t("sevaCards.school"), photo: PHOTOS.school[4], badge: c("schoolBadge"), tag: c("schoolTag"), desc: c("schoolDesc"), link: "/school", donateLink: "/schooldonation" },
-    { id: "nursing", title: t("sevaCards.nursing"), photo: PHOTOS.nursing[3], badge: c("nursingBadge"), tag: c("nursingTag"), desc: c("nursingDesc"), link: "/nursinghospital", donateLink: "/nursinghospitaldonation" },
+    { id: "oldAgeHome", title: t("sevaCards.oldAgeHome"), photo: PHOTOS.oldage[0], tag: c("oldAgeTag"), desc: c("oldAgeDesc"), link: "/oldagehome", donateLink: "/oldagehomedonation" },
+    { id: "eyeHospital", title: t("sevaCards.eyeHospital"), photo: PHOTOS.eye[0], tag: c("eyeTag"), desc: c("eyeDesc"), link: "/eyehospital", donateLink: "/eyehospitaldonation" },
+    { id: "physiotherapy", title: t("sevaCards.physiotherapy"), photo: PHOTOS.physio[1], tag: c("physioTag"), desc: c("physioDesc"), link: "/physiotherapy", donateLink: "/physiotherapydonation" },
+    { id: "gaushala", title: t("sevaCards.gaushala"), photo: PHOTOS.gaushala[1], tag: c("gaushalaTag"), desc: c("gaushalaDesc"), link: "/gaushala", donateLink: "/gaushaladonation" },
+    { id: "school", title: t("sevaCards.school"), photo: PHOTOS.school[4], tag: c("schoolTag"), desc: c("schoolDesc"), link: "/school", donateLink: "/schooldonation" },
+    { id: "nursing", title: t("sevaCards.nursing"), photo: PHOTOS.nursing[3], tag: c("nursingTag"), desc: c("nursingDesc"), link: "/nursinghospital", donateLink: "/nursinghospitaldonation" },
   ];
 };
 
-// Homepage seva card: photo, title, two lines, one link to the seva page (progress and sharing live there).
-// Phones get a compact row so six cards stay short.
+// Homepage seva card: photo, title, two lines, campaign progress (goal / raised / donors), Donate Monthly and Donate Now; the rest of the card links to the seva page.
 export const SevaCard = ({ item }) => {
   const { t } = useTranslation();
   return (
-    <article className="group relative flex h-full gap-4 rounded-[20px] bg-white p-3 shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-lift)] sm:flex-col sm:gap-0 sm:p-4">
-      <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-[14px] bg-line sm:aspect-[16/10] sm:w-full">
-        <img src={item.photo.src} srcSet={item.photo.srcSet} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 96px" alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        <span className="absolute top-0 right-0 hidden rounded-bl-2xl bg-brand px-3 py-1.5 text-sm font-bold text-white sm:block">{item.badge}</span>
+    <article className="group relative flex h-full flex-col rounded-[20px] bg-white p-3 shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-lift)] sm:p-4">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-line">
+        <img src={item.photo.src} srcSet={item.photo.srcSet} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <span className="absolute top-0 right-0 flex items-center gap-1.5 rounded-bl-2xl bg-brand px-3 py-1.5 text-sm font-bold text-white"><ShieldCheck size={16} aria-hidden="true" />{t("ui.taxBenefit")}</span>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col sm:px-1 sm:pt-5">
+      <div className="flex min-w-0 flex-1 flex-col px-1 pt-5">
         <h3 className="text-lg leading-snug font-bold tracking-tight sm:text-xl">
           {/* the whole card is the link target */}
           <Link to={item.link} className="after:absolute after:inset-0 after:rounded-[20px] hover:text-brand-dark">{item.title}</Link>
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted sm:mt-2 sm:text-base">{item.desc}</p>
-        <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-bold text-brand-dark sm:pt-5" aria-hidden="true">
-          {t("charitableSection.learnMore")} <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
-        </span>
+        <p className="mt-2 line-clamp-2 text-base leading-relaxed text-muted">{item.desc}</p>
+        <CampaignProgress id={item.id} title={item.title} className="mt-5" />
+        <div className="min-h-5 flex-1" />
+        {/* z-10 lifts the buttons above the card-wide link */}
+        <div className="relative z-10 mt-auto flex gap-3 border-t border-line pt-4">
+          {/* shortcut: the donation pages have no monthly option yet, so ?plan=monthly is ignored; wire it up when recurring payments exist */}
+          <Link to={`${item.donateLink}?plan=monthly`} className="btn btn-dark btn-sm h-11 flex-1 px-3">{t("ui.donateMonthly")}</Link>
+          <Link to={item.donateLink} className="btn btn-primary btn-sm h-11 flex-1 px-3">{t("ui.donateNow")}</Link>
+        </div>
       </div>
     </article>
   );
@@ -68,7 +73,7 @@ const Seva = () => {
           </div>
         </Reveal>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {items.map((item, k) => (
             <Reveal key={item.id} delay={(k % 3) * 0.08} className="h-full">
               <SevaCard item={item} />

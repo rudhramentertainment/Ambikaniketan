@@ -2,8 +2,9 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Volume2, VolumeX } from "lucide-react";
 import { EASE } from "./ui/Reveal";
+import { ringBell, isBellMuted, setBellMuted } from "../utils/bellSound";
 
 // Home hero: temple-arch frame (scalloped top, swinging bells, rotating mandalas), copy left, Maa Ambika photo right.
 // Name kept from the old video carousel so Home's imports stay put.
@@ -58,6 +59,62 @@ const Bell = () => (
     <circle cx="12" cy="27.4" r="2" fill="#9A6414" />
   </svg>
 );
+
+// Playback speed per bell, rising left to right, so each bell rings at its own pitch.
+const RATES = [0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2];
+
+// Rings and gives an extra swing on mouse hover or tap (click, so touch counts as the page "activation"
+// browsers need before playing sound). The 0.5 s cooldown stops a back-and-forth sweep turning into noise.
+const HangingBell = ({ rate }) => {
+  const [hits, setHits] = React.useState(0);
+  const last = React.useRef(0);
+  const ring = () => {
+    const now = performance.now();
+    if (now - last.current < 500) return;
+    last.current = now;
+    ringBell(rate);
+    setHits((h) => h + 1);
+  };
+  return (
+    <motion.div
+      key={hits}
+      className="pointer-events-auto relative flex cursor-pointer flex-col items-center after:absolute after:-inset-x-3 after:-inset-y-1 after:content-['']"
+      style={{ transformOrigin: "50% 0%" }}
+      animate={hits ? { rotate: [0, 20, -15, 9, -4, 0] } : undefined}
+      transition={{ duration: 1.1, ease: "easeOut" }}
+      onPointerEnter={(e) => e.pointerType === "mouse" && ring()}
+      onClick={ring}
+    >
+      <span className="h-6 w-px bg-[#B07A1F] md:h-9" />
+      <Bell />
+    </motion.div>
+  );
+};
+
+// On/off for the bell sound. Turning it on plays one ring, so the visitor hears that it works
+// (and the click itself unlocks audio in the browser).
+const SoundToggle = () => {
+  const { t } = useTranslation();
+  const [muted, setMuted] = React.useState(isBellMuted);
+  const toggle = () => {
+    setBellMuted(!muted);
+    setMuted(!muted);
+    if (muted) ringBell();
+  };
+  const Icon = muted ? VolumeX : Volume2;
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={!muted}
+      aria-label={t("ui.bellSound")}
+      title={t("ui.bellSound")}
+      className="absolute top-[calc(var(--arch-h)+0.5rem)] right-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-ink/80 text-white shadow-lg backdrop-blur transition-colors hover:bg-ink sm:right-5"
+    >
+      <Icon size={20} aria-hidden="true" />
+    </button>
+  );
+};
 
 // Faint line mandala: petals + rings, rotated very slowly.
 const Mandala = ({ className }) => (
@@ -118,6 +175,7 @@ const VideoCarousel = () => {
           <div className="relative overflow-hidden rounded-b-[22px] bg-white" style={ARCH_MASK}>
             <Mandala className="-right-40 -bottom-48 h-[680px] w-[680px] lg:top-[40px] lg:right-[-120px] lg:bottom-auto lg:h-[760px] lg:w-[760px]" />
             <Mandala className="-bottom-56 -left-48 hidden h-[520px] w-[520px] lg:block" />
+            <SoundToggle />
 
             <div className="relative grid items-center gap-10 px-5 pt-[calc(var(--arch-h)+0.5rem)] pb-10 sm:px-10 md:pb-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:px-14 lg:pb-16 xl:px-20">
             <div>
@@ -188,8 +246,7 @@ const VideoCarousel = () => {
                 animate={{ rotate: [-7, 7, -7] }}
                 transition={{ duration: 2.6 + (k % 3) * 0.4, repeat: Infinity, ease: "easeInOut", delay: k * 0.25 }}
               >
-                <span className="h-6 w-px bg-[#B07A1F] md:h-9" />
-                <Bell />
+                <HangingBell rate={RATES[k % RATES.length]} />
               </motion.div>
             ))}
           </div>

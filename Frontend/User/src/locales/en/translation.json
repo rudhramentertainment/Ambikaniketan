@@ -851,7 +851,14 @@
       "errFix": "Please correct the highlighted fields.",
       "comingSoon": "Online donations for this seva will open soon. Until then, please contact the trust office to contribute.",
       "comingSoonToast": "Donation will start soon!",
-      "orderError": "Could not start the payment. Please try again."
+      "orderError": "Could not start the payment. Please try again.",
+      "service": "Service",
+      "serviceAny": "Any need of this seva",
+      "want80G": "I want an 80G receipt",
+      "pan": "PAN number",
+      "address": "Address",
+      "errPan": "Enter a valid PAN, for example ABCDE1234F",
+      "errAddress": "Enter your address"
     },
     "seva": {
       "atAGlance": "At a glance",
@@ -888,6 +895,11 @@
     },
     "visionHeading": "A world where every family receives divine grace, dignity and care",
     "missionHeading": "Serving humanity in every form, with love, compassion and devotion",
-    "bellSound": "Bell sound"
+    "bellSound": "Bell sound",
+    "templeServices": {
+      "aarti": "Daily aarti",
+      "bhog": "Bhog offering",
+      "upkeep": "Temple upkeep"
+    }
   }
 }

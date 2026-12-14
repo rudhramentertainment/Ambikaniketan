@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import api from "../api";
 import toast from "react-hot-toast";
 import { ShieldCheck, HeartHandshake, Lock } from "lucide-react";
@@ -8,42 +8,12 @@ import { useLoader } from "../context/LoaderContext";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { goToDonationSuccess, goToDonationFailed } from "../utils/donationResult.js";
-
-// ─── SVG Icons ──────────────────────────────────────────────────────────────
-const TempleIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-    <path d="M3 21h18M6 21V10M18 21V10M12 3l9 7H3l9-7zM10 21v-5h4v5" />
-  </svg>
-);
-
-const OldAgeIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-    <circle cx="12" cy="5" r="2" />
-    <path d="M12 7v6M9 21l1.5-4h3L15 21M9 13l-2 4M15 13l2 4" />
-    <path d="M7 21h10" />
-  </svg>
-);
-
-const EyeIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-    <path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z" />
-    <circle cx="12" cy="12" r="3" />
-  </svg>
-);
-
-const GaushalaIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-    <path d="M3 17c0-3 2-5 5-5l1-4h6l1 4c3 0 5 2 5 5v1H3v-1z" />
-    <path d="M8 8c0-2 1-4 4-4s4 2 4 4" />
-    <path d="M10 17v3M14 17v3" />
-  </svg>
-);
-
-const PhysioIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-    <path d="M4 12h4l3-8 4 16 3-8h4" />
-  </svg>
-);
+import { motion, AnimatePresence } from "motion/react";
+import { PHOTOS } from "../config/photos";
+import { eyePresets } from "./EyeHospitalDonationForm";
+import { gaushalaPresets } from "./GaushalaDonationForm";
+import { oldAgePresets } from "./OldAgeDonationForm";
+import { physioPresets } from "./PhysioDonationForm";
 
 const HelpUs = ({ showHeading = true }) => {
   const { t } = useTranslation();
@@ -55,36 +25,37 @@ const HelpUs = ({ showHeading = true }) => {
       value: "Temple Donation",
       title: t("helpUs.templeSeva"),
       desc: t("helpUs.templeDesc"),
-      Icon: TempleIcon,
-      accent: "#F04452",
+      photo: PHOTOS.mandir[0],
+      // temple has no fixed amounts; these are the activities named in ui.templeSevaDesc
+      services: ["aarti", "bhog", "upkeep"].map((k) => ({ key: k === "aarti" ? "Daily Aarti" : k === "bhog" ? "Bhog" : "Temple Upkeep", label: t(`ui.templeServices.${k}`) })),
     },
     {
       value: "Old Age Home",
       title: t("helpUs.oldAgeHome"),
       desc: t("helpUs.oldAgeDesc"),
-      Icon: OldAgeIcon,
-      accent: "#FF9100",
+      photo: PHOTOS.oldage[1],
+      services: oldAgePresets(t),
     },
     {
       value: "Healthcare",
       title: t("helpUs.eyeHospital"),
       desc: t("helpUs.eyeDesc"),
-      Icon: EyeIcon,
-      accent: "#F04452",
+      photo: PHOTOS.eye[2],
+      services: eyePresets(t),
     },
     {
       value: "Gaushala",
       title: t("helpUs.gaushala"),
       desc: t("helpUs.gaushalaDesc"),
-      Icon: GaushalaIcon,
-      accent: "#FF9100",
+      photo: PHOTOS.gaushala[0],
+      services: gaushalaPresets(t),
     },
     {
       value: "Physiotherapy",
       title: t("helpUs.physiotherapy"),
       desc: t("helpUs.physioDesc"),
-      Icon: PhysioIcon,
-      accent: "#F04452",
+      photo: PHOTOS.physio[0],
+      services: physioPresets(t),
     },
   ];
   const [formData, setFormData] = useState({
@@ -92,29 +63,49 @@ const HelpUs = ({ showHeading = true }) => {
     email: "",
     mobile: "",
     purpose: "Temple Donation",
+    want80G: false,
+    pan: "",
+    address: "",
   });
+  const [errors80G, setErrors80G] = useState({});
+  const set80G = (k, v) => (setFormData((prev) => ({ ...prev, [k]: v })), setErrors80G((e) => ({ ...e, [k]: undefined })));
 
+  const [service, setService] = useState("");
+  const activeSeva = sevaList.find((s) => s.value === formData.purpose);
+  const services = activeSeva?.services || [];
+  // Sent to the backend as one purpose string, e.g. "Gaushala - Feed a cow for a week"
+  const fullPurpose = service ? `${formData.purpose} - ${service}` : formData.purpose;
   const [showPopup, setShowPopup] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const amounts = ["101", "201", "501", "1001", "5001"];
-  const formRef = useRef(null);
   const { showLoader, hideLoader } = useLoader();
   const navigate = useNavigate();
 
-  // When a seva card is clicked, update the purpose and scroll to form on mobile
-  const handleSevaSelect = (value) => {
+  const setPurpose = (value) => {
     setFormData((prev) => ({ ...prev, purpose: value }));
-    // Auto-scroll to form on mobile (below lg breakpoint = < 1024px)
-    if (window.innerWidth < 1024 && formRef.current) {
-      setTimeout(() => {
-        formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 80);
-    }
+    setService("");
+  };
+
+  // A service with a set cost fills in that amount; the donor can still change it.
+  const pickService = (key) => {
+    setService(key);
+    const amt = services.find((s) => s.key === key)?.amount;
+    if (!amt) return;
+    if (amounts.includes(String(amt))) (setSelectedAmount(String(amt)), setCustomAmount(""));
+    else (setSelectedAmount(""), setCustomAmount(String(amt)));
   };
 
   // ─── Handlers — unchanged ────────────────────────────────────────────────
   const handleDonate = () => {
+    // 80G receipt is optional; once asked for, PAN and address are required
+    if (formData.want80G) {
+      const e = {};
+      if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(formData.pan)) e.pan = "errPan";
+      if (!formData.address.trim()) e.address = "errAddress";
+      setErrors80G(e);
+      if (Object.keys(e).length) return document.getElementById(`hu-${Object.keys(e)[0]}`)?.focus();
+    }
     showLoader();
     toast.error("🚫 Donation will start soon!");
     hideLoader();
@@ -129,7 +120,9 @@ const HelpUs = ({ showHeading = true }) => {
         donorName: formData.name,
         donorEmail: formData.email,
         donorPhone: formData.mobile,
-        purpose: formData.purpose,
+        purpose: fullPurpose,
+        want80G: formData.want80G,
+        ...(formData.want80G && { donorPan: formData.pan, donorAddress: formData.address.trim() }),
       });
 
       if (!orderResponse.data.success) throw new Error("Order creation failed");
@@ -142,7 +135,7 @@ const HelpUs = ({ showHeading = true }) => {
         amount: finalAmount * 100,
         currency: "INR",
         name: "Shri Ambika Niketan Trust",
-        description: formData.purpose,
+        description: fullPurpose,
         order_id: orderId,
         handler: async function (response) {
           setLoading(true);
@@ -166,7 +159,7 @@ const HelpUs = ({ showHeading = true }) => {
           email: formData.email,
           contact: formData.mobile,
         },
-        notes: { purpose: formData.purpose },
+        notes: { purpose: fullPurpose },
         theme: { color: "#F37254" },
       };
 
@@ -182,7 +175,9 @@ const HelpUs = ({ showHeading = true }) => {
     }
   };
 
-  const purposeTitle = sevaList.find((s) => s.value === formData.purpose)?.title || formData.purpose;
+  const purposeTitle = activeSeva?.title || t("helpUs.generalSeva");
+  // "General Seva" (dropdown only) has no card, so it shows the temple photo
+  const photo = activeSeva?.photo || PHOTOS.mandir[1];
   const total = customAmount || selectedAmount;
 
   return (
@@ -201,36 +196,27 @@ const HelpUs = ({ showHeading = true }) => {
         {showHeading && <SectionHeading eyebrow={t("ui.donateEyebrow")} title={<span id="donate-title">{t("helpUs.heading")}</span>} lead={t("helpUs.subText")} />}
 
         <div className={`${showHeading ? "mt-12" : ""} grid overflow-hidden rounded-[24px] shadow-[var(--shadow-lift)] lg:grid-cols-[1fr_1.05fr]`}>
-          {/* LEFT: seva cards */}
-          <div className="bg-ink p-6 text-white sm:p-10">
-            <h3 id="seva-pick" className="text-sm font-semibold !text-brand">{t("helpUs.selectSeva")}</h3>
-            <div role="radiogroup" aria-labelledby="seva-pick" className="mt-5 grid gap-3">
-              {sevaList.map((seva) => {
-                const isActive = formData.purpose === seva.value;
-                return (
-                  <button
-                    key={seva.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={isActive}
-                    onClick={() => handleSevaSelect(seva.value)}
-                    className={`flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-colors ${isActive ? "border-white bg-white text-ink" : "border-white/15 bg-white/5 text-white hover:border-white/40"}`}
-                  >
-                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${isActive ? "bg-blush text-brand-dark" : "bg-white/10 text-brand"}`}>
-                      <seva.Icon />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-base font-bold">{seva.title}</span>
-                      <span className={`mt-0.5 block text-xs leading-snug ${isActive ? "text-muted" : "text-white/60"}`}>{seva.desc}</span>
-                    </span>
-                    <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${isActive ? "border-brand bg-brand" : "border-white/40"}`} aria-hidden="true">
-                      {isActive && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="mt-6 flex items-start gap-3 rounded-2xl bg-white/5 p-4 text-sm text-white/70">
+          {/* LEFT: photo of the chosen seva (changes with "Donate For") */}
+          <div className="relative isolate flex min-h-[360px] flex-col justify-end overflow-hidden bg-ink p-6 text-white sm:min-h-[440px] sm:p-10">
+            <AnimatePresence initial={false}>
+              <motion.img
+                key={formData.purpose}
+                src={photo.src}
+                srcSet={photo.srcSet}
+                sizes="(min-width: 1024px) 600px, 100vw"
+                alt={photo.alt}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4 }}
+                className="absolute inset-0 -z-20 h-full w-full object-cover"
+              />
+            </AnimatePresence>
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+            <p className="text-sm font-semibold !text-brand">{t("helpUs.donatingFor")}</p>
+            <p className="mt-1 text-2xl font-extrabold tracking-tight !text-white sm:text-3xl">{purposeTitle}</p>
+            {activeSeva?.desc && <p className="mt-2 max-w-md text-sm leading-relaxed text-white/75">{activeSeva.desc}</p>}
+            <div className="mt-6 flex items-start gap-3 rounded-2xl bg-ink/60 p-4 text-sm text-white/75 backdrop-blur-sm">
               <ShieldCheck size={20} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
               <p>
                 <strong className="text-white">{t("ui.form.secureTitle")}.</strong> {t("ui.form.secureText")}
@@ -239,7 +225,7 @@ const HelpUs = ({ showHeading = true }) => {
           </div>
 
           {/* RIGHT: form */}
-          <div ref={formRef} className="scroll-mt-24 bg-white p-6 sm:p-10">
+          <div className="bg-white p-6 sm:p-10">
             <h3 className="text-2xl font-extrabold tracking-tight">{t("helpUs.makeDonation")}</h3>
             <p className="mt-1 text-sm text-muted">
               {t("helpUs.donatingFor")} <span className="font-semibold text-ink">{purposeTitle}</span>
@@ -261,7 +247,7 @@ const HelpUs = ({ showHeading = true }) => {
               <div className="sm:col-span-2">
                 <label id="hu-purpose-label" htmlFor="hu-purpose" className="label">{t("helpUs.donateFor")}</label>
                 <div className="relative">
-                  <Select id="hu-purpose" aria-labelledby="hu-purpose-label" value={formData.purpose} onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}>
+                  <Select id="hu-purpose" aria-labelledby="hu-purpose-label" value={formData.purpose} onChange={(e) => setPurpose(e.target.value)}>
                     <option value="Temple Donation">{t("helpUs.templeDonation")}</option>
                     <option value="Healthcare">{t("helpUs.healthcare")}</option>
                     <option value="Old Age Home">{t("helpUs.oldAgeHome")}</option>
@@ -271,6 +257,38 @@ const HelpUs = ({ showHeading = true }) => {
                   </Select>
                 </div>
               </div>
+              {services.length > 0 && (
+                <div className="sm:col-span-2">
+                  <label id="hu-service-label" htmlFor="hu-service" className="label">{t("ui.form.service")}</label>
+                  <Select key={formData.purpose} id="hu-service" aria-labelledby="hu-service-label" value={service} onChange={(e) => pickService(e.target.value)}>
+                    <option value="">{t("ui.form.serviceAny")}</option>
+                    {services.map((s) => (
+                      <option key={s.key} value={s.key}>{s.amount ? `${s.label} · ₹${s.amount.toLocaleString("en-IN")}` : s.label}</option>
+                    ))}
+                  </Select>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-5 rounded-xl border border-line p-4">
+              <label className="flex cursor-pointer items-center gap-3 text-sm font-semibold text-ink">
+                <input type="checkbox" className="h-5 w-5 shrink-0 accent-brand" checked={formData.want80G} onChange={(e) => set80G("want80G", e.target.checked)} />
+                <span>{t("ui.form.want80G")} <span className="font-normal text-muted">({t("ui.form.optional")})</span></span>
+              </label>
+              {formData.want80G && (
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="hu-pan" className="label">{t("ui.form.pan")} <span className="text-brand" aria-hidden="true">*</span></label>
+                    <input id="hu-pan" type="text" required maxLength={10} autoCapitalize="characters" spellCheck={false} placeholder="ABCDE1234F" className="field uppercase" value={formData.pan} onChange={(e) => set80G("pan", e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))} aria-invalid={errors80G.pan ? "true" : undefined} aria-describedby={errors80G.pan ? "hu-pan-err" : undefined} />
+                    {errors80G.pan && <p id="hu-pan-err" className="field-error">{t(`ui.form.${errors80G.pan}`)}</p>}
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label htmlFor="hu-address" className="label">{t("ui.form.address")} <span className="text-brand" aria-hidden="true">*</span></label>
+                    <textarea id="hu-address" required rows={2} maxLength={300} autoComplete="street-address" className="field h-auto py-3" value={formData.address} onChange={(e) => set80G("address", e.target.value)} aria-invalid={errors80G.address ? "true" : undefined} aria-describedby={errors80G.address ? "hu-address-err" : undefined} />
+                    {errors80G.address && <p id="hu-address-err" className="field-error">{t(`ui.form.${errors80G.address}`)}</p>}
+                  </div>
+                </div>
+              )}
             </div>
 
             <fieldset className="mt-5">
@@ -339,7 +357,7 @@ const HelpUs = ({ showHeading = true }) => {
           <div role="dialog" aria-modal="true" aria-labelledby="hu-popup-title" className="card w-full max-w-md p-6">
             <h3 id="hu-popup-title" className="mb-4 text-xl font-extrabold">{t("helpUs.donationDetails")}</h3>
             <p className="mb-2"><strong>{t("helpUs.amount")}</strong> ₹{total}</p>
-            <p className="mb-4"><strong>{t("helpUs.purpose")}</strong> {formData.purpose}</p>
+            <p className="mb-4"><strong>{t("helpUs.purpose")}</strong> {fullPurpose}</p>
             <input type="text" aria-label={t("helpUs.donorName")} placeholder={t("helpUs.donorName")} className="field mb-3" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} />
             <input type="email" aria-label={t("helpUs.emailId")} placeholder={t("helpUs.emailId")} className="field mb-3" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
             <input type="text" aria-label={t("helpUs.mobile")} placeholder={t("helpUs.mobile")} className="field mb-3" value={formData.mobile} onChange={(e) => setFormData({ ...formData, mobile: e.target.value })} />

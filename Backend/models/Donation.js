@@ -44,6 +44,11 @@ const DonationSchema = new mongoose.Schema(
       wantUpdates: { type: Boolean, default: false },
       givenAt: { type: Date, default: Date.now },
     },
+    // Only filled when the donor asks for an 80G receipt
+    taxDetails: {
+      pan: { type: String, trim: true, uppercase: true, match: [/^[A-Z]{5}[0-9]{4}[A-Z]$/, "Invalid PAN"] },
+      address: { type: String, trim: true, maxlength: [300, "Address cannot exceed 300 characters"] },
+    },
     localStatus: {
       type: String,
       enum: [

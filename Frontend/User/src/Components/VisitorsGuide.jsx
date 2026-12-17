@@ -60,7 +60,7 @@ const VisitorsGuide = () => {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[5fr_7fr]">
           {/* temple timings on the sanctum photo: the sharp photo melts into a blurred copy of itself, which carries the text */}
-          <Reveal as="article" className="relative isolate flex min-h-[600px] flex-col justify-end overflow-hidden rounded-[24px] bg-[#5c3420] p-5 text-white sm:p-8">
+          <Reveal as="article" className="relative isolate flex min-h-[37.5rem] flex-col justify-end overflow-hidden rounded-[24px] bg-[#5c3420] p-5 text-white sm:p-8">
             <img src="/photos/hero/sanctum-1920.webp" alt="" loading="lazy" className="absolute inset-x-0 -top-[12%] -z-10 h-[140%] w-full scale-x-125 object-cover blur-2xl brightness-[0.58] saturate-125" />
             <img
               src="/photos/hero/sanctum-1920.webp"
@@ -78,7 +78,7 @@ const VisitorsGuide = () => {
               {schedule.map(([label, value]) => (
                 <div key={label} className="flex flex-col-reverse justify-end">
                   <dt className="text-sm text-white/85">{label}</dt>
-                  <dd className="text-[15px] font-bold whitespace-nowrap sm:text-lg">{value}</dd>
+                  <dd className="text-[0.9375rem] font-bold whitespace-nowrap sm:text-lg">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -92,7 +92,7 @@ const VisitorsGuide = () => {
               src={`https://maps.google.com/maps?${mapView}&hl=${lang}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="block min-h-[320px] w-full flex-1 border-0 bg-line"
+              className="block min-h-[20rem] w-full flex-1 border-0 bg-line"
             />
             <div className="p-5 sm:p-8">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

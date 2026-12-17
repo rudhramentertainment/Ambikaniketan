@@ -37,7 +37,7 @@ const Aboutus = () => {
               />
             </div>
             <div>
-              <img src="/sau nu karo kalyan.png" alt="સૌનું કરો કલ્યાણ" className="mb-4 w-[220px] md:w-[260px]" />
+              <img src="/sau nu karo kalyan.png" alt="સૌનું કરો કલ્યાણ" className="mb-4 w-[13.75rem] md:w-[16.25rem]" />
               <h2 className="h-section">{t("aboutPage.pujyaTitle")}</h2>
               <div className="prose-seva mt-5">
                 <p>{t("aboutUsPage.bm_p1")}</p>

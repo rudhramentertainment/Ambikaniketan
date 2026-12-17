@@ -192,7 +192,7 @@ const Contact = () => {
             src={`https://maps.google.com/maps?saddr=${encodeURIComponent(fromLocation)}&daddr=${DEST}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="block h-[360px] w-full border-0 md:h-[460px]"
+            className="block h-[22.5rem] w-full border-0 md:h-[28.75rem]"
           />
         </div>
       </div>

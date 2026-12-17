@@ -20,8 +20,8 @@ const DonateBand = () => {
     // No padding of its own: the grey sections around it already space it. Events (white) is the exception.
     <section className="bg-canvas has-[+[aria-labelledby=events-title]]:pb-16 md:has-[+[aria-labelledby=events-title]]:pb-24" aria-labelledby="donate-title">
       <Reveal className="container-site">
-        <div className="relative isolate flex flex-col overflow-hidden rounded-[24px] bg-[#1a0f0d] p-5 pt-[250px] text-white sm:p-8 sm:pt-[270px] lg:min-h-[440px] lg:justify-between lg:p-10">
-          <img src="/photos/donate-band.webp" alt="" loading="lazy" className="absolute inset-x-0 top-0 -z-10 h-[400px] w-full object-cover object-[67%_0] sm:h-[430px] lg:h-full lg:object-[50%_22%]" />
+        <div className="relative isolate flex flex-col overflow-hidden rounded-[24px] bg-[#1a0f0d] p-5 pt-[15.625rem] text-white sm:p-8 sm:pt-[16.875rem] lg:min-h-[27.5rem] lg:justify-between lg:p-10">
+          <img src="/photos/donate-band.webp" alt="" loading="lazy" className="absolute inset-x-0 top-0 -z-10 h-[25rem] w-full object-cover object-[67%_0] sm:h-[26.875rem] lg:h-full lg:object-[50%_22%]" />
           {/* dark behind the text only: from below on phones, from the left and below on desktop */}
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent_170px,rgb(26_15_13/0.75)_270px,#1a0f0d_380px)] lg:bg-[linear-gradient(to_top,rgb(26_15_13/0.8),transparent_45%),linear-gradient(to_right,rgb(26_15_13/0.8),rgb(26_15_13/0.55)_35%,transparent_60%)]" />
 

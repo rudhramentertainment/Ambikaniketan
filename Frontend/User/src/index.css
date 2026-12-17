@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* a phone held sideways */
+@custom-variant phone-wide (@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse));
+
 /* ── Design tokens ─────────────────────────────────────────────── */
 @theme {
   --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
@@ -27,8 +30,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px; /* sticky header */
+    scroll-padding-top: 5.5rem; /* sticky header */
     -webkit-text-size-adjust: 100%;
+  }
+  /* Above 1920px (TVs, 4K monitors) everything sized in rem grows with the screen; the vh cap keeps
+     ultrawide screens from getting a hero taller than the window. */
+  @media (min-width: 1921px) {
+    html {
+      font-size: max(100%, min(0.8333vw, 1.6vh));
+    }
   }
   body {
     @apply bg-canvas text-body font-sans antialiased;
@@ -79,6 +89,10 @@
 @layer components {
   .container-site {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  /* navbar and home hero: same side padding, but as wide as the screen */
+  .container-wide {
+    @apply w-full px-4 sm:px-6 lg:px-8;
   }
   .section {
     @apply py-16 md:py-24;

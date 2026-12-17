@@ -64,9 +64,9 @@ const LanguageMenu = ({ className = "inline-flex", up = false }) => {
         onKeyDown={(e) => (e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), openMenu())}
         className={`flex h-10 items-center gap-2 rounded-full border bg-white pr-3 pl-3 text-sm font-semibold text-ink transition-colors ${open ? "border-ink" : "border-line hover:border-ink/30"}`}
       >
-        <Globe size={16} className="text-muted" aria-hidden="true" />
+        <Globe size="1rem" className="text-muted" aria-hidden="true" />
         {current.label}
-        <ChevronDown size={14} className={`text-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        <ChevronDown size="0.875rem" className={`text-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
 
       <AnimatePresence>
@@ -100,7 +100,7 @@ const LanguageMenu = ({ className = "inline-flex", up = false }) => {
                       {l.glyph}
                     </span>
                     <span className="flex-1">{l.label}</span>
-                    {selected && <Check size={16} className="text-brand" aria-hidden="true" />}
+                    {selected && <Check size="1rem" className="text-brand" aria-hidden="true" />}
                   </button>
                 </li>
               );

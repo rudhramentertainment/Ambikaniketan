@@ -199,7 +199,7 @@ const HelpUs = ({ showHeading = true }) => {
 
         <div className={`${showHeading ? "mt-12" : ""} grid overflow-hidden rounded-[24px] shadow-[var(--shadow-lift)] lg:grid-cols-[1fr_1.05fr]`}>
           {/* LEFT: photo of the chosen seva (changes with "Donate For") */}
-          <div className="relative isolate flex min-h-[360px] flex-col justify-end overflow-hidden bg-ink p-6 text-white sm:min-h-[440px] sm:p-10">
+          <div className="relative isolate flex min-h-[22.5rem] flex-col justify-end overflow-hidden bg-ink p-6 text-white sm:min-h-[27.5rem] sm:p-10">
             <AnimatePresence initial={false}>
               <motion.img
                 key={formData.purpose}

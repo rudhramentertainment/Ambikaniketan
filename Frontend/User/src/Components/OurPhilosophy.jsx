@@ -5,7 +5,7 @@ const OurPhilosophy = () => {
   const { t } = useTranslation();
   return (
     <section className="bg-paper-2 text-ink py-16 md:py-24 overflow-hidden">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-16">
         <div className=" grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-4 min-w-0 flex lg:justify-start">
             <img

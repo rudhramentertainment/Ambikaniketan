@@ -59,7 +59,14 @@ const Seva = () => {
 
         {/* Temple seva: featured */}
         <Reveal as="article" className="card mt-12 grid overflow-hidden md:grid-cols-2">
-          <img src={PHOTOS.mandir[0].src} srcSet={PHOTOS.mandir[0].srcSet} sizes="(min-width: 768px) 50vw, 100vw" alt="" loading="lazy" className="aspect-[4/3] h-full w-full object-cover md:aspect-auto" />
+          <img
+            src="/photos/hero/drone-1080.webp"
+            srcSet="/photos/hero/drone-1080.webp 1080w, /photos/hero/drone-1920.webp 1920w"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            alt=""
+            loading="lazy"
+            className="aspect-[4/3] h-full w-full object-cover object-[42%_50%] md:aspect-auto"
+          />
           <div className="flex flex-col justify-center p-6 sm:p-10">
             <span className="self-start rounded-full bg-maroon/10 px-3 py-1 text-xs font-bold text-maroon">{t("ui.templeBadge")}</span>
             <h3 className="mt-4 text-2xl font-extrabold tracking-tight md:text-3xl">{t("ui.templeSeva")}</h3>

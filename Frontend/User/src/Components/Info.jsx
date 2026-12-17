@@ -14,7 +14,7 @@ const Info = () => {
       <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal className="relative pb-10 sm:pr-10">
           <img src="/bgtemple.png" alt={t("info.templeTitle")} className="aspect-[4/3] w-full rounded-[24px] object-cover shadow-[var(--shadow-lift)]" loading="lazy" />
-          <figure className="absolute right-0 bottom-0 w-[44%] max-w-[240px] overflow-hidden rounded-[20px] border-4 border-white bg-white shadow-[var(--shadow-lift)]">
+          <figure className="absolute right-0 bottom-0 w-[44%] max-w-[15rem] overflow-hidden rounded-[20px] border-4 border-white bg-white shadow-[var(--shadow-lift)]">
             <img src="/bhartimaiya.png" alt={t("info.bhartiTitle")} className="aspect-[4/5] w-full object-cover object-top" loading="lazy" />
           </figure>
           <div className="absolute top-5 left-5 rounded-2xl bg-white/95 px-4 py-3 shadow-[var(--shadow-card)]">

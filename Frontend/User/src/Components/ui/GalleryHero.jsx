@@ -41,7 +41,7 @@ const GalleryHero = () => {
     // Fills the screen below the 109px header. --r also shrinks with screen height: 500px is the header, text,
     // button and padding; 0.53 is how much of --r the photo strip takes up. Spare height goes around the strip.
     <section
-      className="flex min-h-[calc(100svh-109px)] flex-col justify-between overflow-hidden bg-cream pb-7 [--r:clamp(320px,min(80vw+180px,(100svh-500px)/0.53),1000px)] lg:[--r:clamp(320px,min(48vw,(100svh-500px)/0.53),1000px)]"
+      className="flex min-h-[calc(100svh-6.8125rem)] flex-col justify-between overflow-hidden bg-cream pb-7 [--r:clamp(20rem,min(80vw+11.25rem,(100svh-31.25rem)/0.53),62.5rem)] lg:[--r:clamp(20rem,min(48vw,(100svh-31.25rem)/0.53),62.5rem)]"
       aria-labelledby="gallery-hero-title"
     >
       <div className="container-site relative pt-6">

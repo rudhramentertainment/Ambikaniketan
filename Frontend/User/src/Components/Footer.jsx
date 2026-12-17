@@ -43,7 +43,7 @@ const Footer = () => {
             <dt className="text-white/50">{t("footer.charityId")}</dt>
             <dd className="font-semibold">{TRUST_INFO.charityId}</dd>
           </dl>
-          <p className="mt-2 text-[12px] text-white/45">{TRUST_INFO.regAct}</p>
+          <p className="mt-2 text-[0.75rem] text-white/45">{TRUST_INFO.regAct}</p>
         </div>
 
         {/* Quick links */}

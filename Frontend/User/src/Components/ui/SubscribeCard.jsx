@@ -22,7 +22,7 @@ const SubscribeCard = () => {
           <HandHeart size={34} className="absolute top-[16%] right-[8%] rotate-12 text-maroon" aria-hidden="true" />
 
           {/* cut-out photo standing on the card and rising above its top; the shadow keeps the red kurta apart from the coral */}
-          <div className="relative mx-auto -mt-24 w-full max-w-72 sm:max-w-80 md:absolute md:-top-24 md:bottom-4 md:left-[4%] md:mt-0 md:w-[34%] md:max-w-[440px]">
+          <div className="relative mx-auto -mt-24 w-full max-w-72 sm:max-w-80 md:absolute md:-top-24 md:bottom-4 md:left-[4%] md:mt-0 md:w-[34%] md:max-w-[27.5rem]">
             <img
               src="/photos/school/subscribe-school-cutout-900.webp"
               alt=""
@@ -36,7 +36,7 @@ const SubscribeCard = () => {
             <h2 id="subscribe-title" className="text-[1.75rem] leading-tight font-extrabold tracking-tight !text-white sm:text-4xl lg:text-[2.6rem]">
               {t("ui.subscribe.title")}
             </h2>
-            <p className="mt-3 text-[19px] leading-snug font-semibold text-white/95">{t("ui.subscribe.text")}</p>
+            <p className="mt-3 text-[1.1875rem] leading-snug font-semibold text-white/95">{t("ui.subscribe.text")}</p>
             <div className="mx-auto mt-7 flex max-w-xl items-center gap-3 rounded-2xl bg-white p-2 pl-4 shadow-[0_12px_30px_rgba(0,0,0,0.15)] md:mx-0 md:pl-5">
               <FaYoutube size={24} className="shrink-0 text-[#FF0000]" aria-hidden="true" />
               <span className="min-w-0 flex-1 truncate text-left text-base text-muted">@ambikaniketansurat</span>

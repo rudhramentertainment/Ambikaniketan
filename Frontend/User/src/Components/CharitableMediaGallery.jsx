@@ -236,7 +236,7 @@ const CharitableMediaGallery = () => {
   });
 
   return (
-    <section className="section bg-white">
+    <section id="gallery-media" className="section bg-white">
       <div className="container-site">
         {/* Filter tabs: one scrollable row on phones */}
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" role="tablist">
@@ -265,7 +265,7 @@ const CharitableMediaGallery = () => {
               >
                 <span className="relative block aspect-[4/3] w-full overflow-hidden bg-line">
                   <img src={item.src} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-ink">{item.facility}</span>
+                  <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-1 text-[0.6875rem] font-bold text-ink">{item.facility}</span>
                   <span className="absolute right-3 bottom-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">
                     <Eye size={16} />
                   </span>

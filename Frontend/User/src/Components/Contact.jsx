@@ -8,7 +8,7 @@ import { TRUST_INFO } from "../config/trustInfo";
 import { SOCIALS } from "./Header";
 import Select from "./Select";
 
-const DEST = "Shri+Ambika+Niketan+Mandir,+Parle+Point,+Athwalines,+Surat,+Gujarat";
+const DEST = TRUST_INFO.mapQuery;
 
 const Contact = () => {
   const { t } = useTranslation();
@@ -192,7 +192,7 @@ const Contact = () => {
             src={`https://maps.google.com/maps?saddr=${encodeURIComponent(fromLocation)}&daddr=${DEST}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="block h-[360px] w-full border-0 md:h-[460px]"
+            className="block h-[22.5rem] w-full border-0 md:h-[28.75rem]"
           />
         </div>
       </div>

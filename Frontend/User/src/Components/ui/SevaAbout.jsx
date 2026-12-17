@@ -13,7 +13,7 @@ const SevaAbout = ({ title, subtitle, blocks, stats = [], donate }) => {
 
   return (
     <section className="section !pt-6 bg-white md:!pt-8">
-      <div className="container-site grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-16">
+      <div className="container-site grid gap-10 lg:grid-cols-[1fr_22.5rem] lg:gap-16">
         <article>
           <h2 className="h-section">{title}</h2>
           {subtitle && <p className="mt-3 text-lg font-semibold text-maroon">{subtitle}</p>}

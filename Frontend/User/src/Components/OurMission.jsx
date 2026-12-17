@@ -78,7 +78,7 @@ const Mission = () => {
             <DonateLink />
           </Reveal>
 
-          <div className="relative h-80 sm:h-[420px] lg:h-full lg:min-h-[560px]">
+          <div className="relative h-80 sm:h-[26.25rem] lg:h-full lg:min-h-[35rem]">
             {/* coral brush splash bleeding out from behind the photo's left edge */}
             <svg viewBox="0 0 300 300" className="pointer-events-none absolute top-[3%] -left-[30%] hidden w-[64%] lg:block" aria-hidden="true">
               <defs>

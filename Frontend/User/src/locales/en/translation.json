@@ -154,16 +154,15 @@
   },
   "visitorsGuide": {
     "title": "Visitors' guide",
-    "dailyActivity": "DAILY TEMPLE ACTIVITY",
+    "dailyActivity": "Temple timings",
     "morningAarti": "Morning aarti time :- 7 AM",
     "eveningAarti": "Evening aarti time :- 7 PM",
     "bhog": "Bhog :- 11 AM",
     "timings": "Temple open and close timings :- 7 AM TO 1 PM – 3 PM TO 10 PM",
     "traditions": "Initiated by the divine vision of Pujya Bharti Maiya, these traditions continue to guide the temple's spiritual life.",
     "howToReach": "HOW TO REACH",
-    "railway": "Nearest Railway station :- SURAT RAILWAY STATION (8 KM DISTANCE)",
-    "airport": "Nearest Airport :- Surat International Airport (9 KM DISTANCE)",
-    "mapLink": "Google Map link",
+    "railway": "Nearest railway station :- Surat Railway Station (8 km)",
+    "airport": "Nearest airport :- Surat International Airport (9 km)",
     "accommodation": "ACCOMMODATION",
     "accDetails": "Accommodation facilities are available for devotees visiting from outside the city. For booking details and further information, you may kindly contact us at:",
     "phone": "Phone: +91 261 2000905",
@@ -708,7 +707,7 @@
     }
   },
   "charitableGallery": {
-    "badge": "COMMUNITY SERVICE SHOWCASE",
+    "badge": "Community service showcase",
     "title": "Photos & Videos of Charitable Activities",
     "subtitle": "Explore glimpses of our compassionate seva in action across healthcare, senior citizen care, inclusive education, animal welfare, and community nourishment.",
     "tabAll": "All Activities",
@@ -779,6 +778,16 @@
     "closeMenu": "Close menu",
     "skipToContent": "Skip to content",
     "liveDarshan": "Live Darshan",
+    "live": "Live",
+    "livePage": {
+      "fullScreen": "Full screen",
+      "offline": "Live darshan is not available right now. Trying again...",
+      "play": "Play",
+      "sound": "Sound",
+      "share": "Share live darshan",
+      "linkCopied": "Link copied",
+      "connecting": "Connecting to live darshan..."
+    },
     "language": "Language",
     "followUs": "Follow us",
     "previous": "Previous",
@@ -796,6 +805,8 @@
     "templeSeva": "Temple Seva",
     "templeSevaDesc": "Daily aarti, bhog and the upkeep of the Ambika Niketan Temple on the banks of the River Tapi.",
     "templeBadge": "Devotion",
+    "donateAmount": "Enter amount",
+    "donateBandText": "Your support helps us care for elders, patients and children with dignity and compassion.",
     "donateEyebrow": "Give with purpose",
     "impactEyebrow": "Our impact",
     "impactTitle": "Seva that reaches thousands of lives",
@@ -887,8 +898,7 @@
       "line1": "Faith in Maa Ambika,",
       "line2": "Expressed through Seva",
       "check1": "Registered public charitable trust",
-      "check2": "Secure donations via Razorpay",
-      "statLabel": "Temple built"
+      "check2": "Secure donations via Razorpay"
     },
     "aboutHero": {
       "title": "Our story is built on faith, seva and a promise kept since 1969."

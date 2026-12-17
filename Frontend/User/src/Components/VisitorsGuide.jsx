@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Clock, MapPinned, BedDouble, Soup, ArrowUpRight, Phone, Mail } from "lucide-react";
+import { BedDouble, Soup, Phone, Mail, Navigation, TrainFront, Plane } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
 import { TRUST_INFO } from "../config/trustInfo";
 import Reveal from "./ui/Reveal";
@@ -27,21 +27,31 @@ const Contact = ({ phone, email }) => (
   </div>
 );
 
-const Row = ({ Icon, children, delay }) => (
-  <Reveal as="article" delay={delay} className="flex flex-col gap-4 rounded-[24px] border border-line bg-white p-5 sm:flex-row sm:gap-5 sm:p-7">
-    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blush text-brand-dark">
-      <Icon size={22} aria-hidden="true" />
-    </span>
-    <div className="min-w-0 flex-1 text-base leading-relaxed text-body">{children}</div>
-  </Reveal>
+const Info = ({ Icon, title, children, phone, email }) => (
+  <article className="flex flex-col p-5 text-base leading-relaxed text-body sm:p-8">
+    <div className="flex items-center gap-3">
+      <Icon size={24} className="shrink-0 text-brand-dark" aria-hidden="true" />
+      <Title>{title}</Title>
+    </div>
+    <div className="mt-3 mb-auto space-y-2">{children}</div>
+    <Contact phone={phone} email={email} />
+  </article>
 );
 
+// Where visitors arrive; picking one draws its route on the map.
+const STARTS = [
+  { key: "railway", Icon: TrainFront, place: "Surat+Railway+Station,+Surat,+Gujarat" },
+  { key: "airport", Icon: Plane, place: "Surat+International+Airport,+Surat,+Gujarat" },
+];
+
 const VisitorsGuide = () => {
-  const { t } = useTranslation();
-  const [openLabel, openValue] = split(t("visitorsGuide.timings"));
+  const { t, i18n } = useTranslation();
+  const [from, setFrom] = useState(""); // "" = just the temple, otherwise a STARTS place
+  const [, openValue] = split(t("visitorsGuide.timings"));
   const slots = openValue.split(/\s[–-]\s/); // "7 AM TO 1 PM – 3 PM TO 10 PM" → two sessions
   const schedule = ["morningAarti", "bhog", "eveningAarti"].map((k) => split(t(`visitorsGuide.${k}`)));
-  const travel = ["railway", "airport"].map((k) => split(t(`visitorsGuide.${k}`)));
+  const lang = (i18n.resolvedLanguage || i18n.language || "en").slice(0, 2);
+  const mapView = from ? `saddr=${from}&daddr=${TRUST_INFO.mapQuery}` : `${TRUST_INFO.mapUrl.split("?")[1]}&z=15`;
 
   return (
     <section className="section bg-canvas" aria-labelledby="visit-title">
@@ -49,68 +59,88 @@ const VisitorsGuide = () => {
         <SectionHeading eyebrow={t("ui.visitEyebrow")} title={<span id="visit-title">{t("visitorsGuide.title")}</span>} />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[5fr_7fr]">
-          {/* temple timings over the sanctum photo */}
-          <Reveal as="article" className="relative flex min-h-[540px] flex-col justify-end overflow-hidden rounded-[28px] bg-ink">
-            <img src="/photos/mandir/mandir-06-1280.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" aria-hidden="true" />
-            <div className="relative m-3 rounded-[22px] bg-white/95 p-6 backdrop-blur sm:m-4 sm:p-7">
-              <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white"><Clock size={20} aria-hidden="true" /></span>
-                <Title>{t("visitorsGuide.dailyActivity")}</Title>
-              </div>
-              <p className="mt-5 text-sm text-muted">{openLabel}</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {slots.map((slot) => (
-                  <span key={slot} className="rounded-xl bg-blush px-3.5 py-2 font-bold text-brand-dark">{slot}</span>
-                ))}
-              </div>
-              <dl className="mt-3 divide-y divide-line">
-                {schedule.map(([label, value]) => (
-                  <div key={label} className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="text-sm text-muted">{label}</dt>
-                    <dd className="shrink-0 font-bold text-ink">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-3 text-sm leading-relaxed text-muted italic">{t("visitorsGuide.traditions")}</p>
-            </div>
+          {/* temple timings on the sanctum photo: the sharp photo melts into a blurred copy of itself, which carries the text */}
+          <Reveal as="article" className="relative isolate flex min-h-[37.5rem] flex-col justify-end overflow-hidden rounded-[24px] bg-[#5c3420] p-5 text-white sm:p-8">
+            <img src="/photos/hero/sanctum-1920.webp" alt="" loading="lazy" className="absolute inset-x-0 -top-[12%] -z-10 h-[140%] w-full scale-x-125 object-cover blur-2xl brightness-[0.58] saturate-125" />
+            <img
+              src="/photos/hero/sanctum-1920.webp"
+              alt=""
+              loading="lazy"
+              className="absolute inset-x-0 -top-[18%] -z-10 h-[104%] w-full object-cover object-[49%_50%] [mask-image:linear-gradient(to_bottom,black_66%,transparent_82%)]"
+            />
+            <h3 className="text-3xl font-extrabold tracking-tight !text-white sm:text-4xl">{t("visitorsGuide.dailyActivity")}</h3>
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-lg font-bold whitespace-nowrap sm:text-xl">
+              {slots.map((slot) => (
+                <li key={slot}>{slot.replace(" TO ", " to ")}</li>
+              ))}
+            </ul>
+            <dl className="mt-5 grid grid-cols-3 gap-2 border-t sm:gap-4 border-white/25 pt-5">
+              {schedule.map(([label, value]) => (
+                <div key={label} className="flex flex-col-reverse justify-end">
+                  <dt className="text-sm text-white/85">{label}</dt>
+                  <dd className="text-[0.9375rem] font-bold whitespace-nowrap sm:text-lg">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
 
-          <div className="grid gap-6">
-            <Row Icon={MapPinned} delay={0.08}>
-              <Title>{t("visitorsGuide.howToReach")}</Title>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {travel.map(([label, value]) => (
-                  <div key={label} className="rounded-2xl bg-canvas p-4">
-                    <p className="text-sm text-muted">{label}</p>
-                    <p className="mt-1 font-bold text-ink lowercase first-letter:uppercase">{value}</p>
-                  </div>
-                ))}
+          {/* live Google map */}
+          <Reveal as="article" delay={0.08} className="flex flex-col overflow-hidden rounded-[24px] border border-line bg-white">
+            <iframe
+              key={mapView}
+              title={`Google Maps: ${t("contactPage.trustName")}`}
+              src={`https://maps.google.com/maps?${mapView}&hl=${lang}&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block min-h-[20rem] w-full flex-1 border-0 bg-line"
+            />
+            <div className="p-5 sm:p-8">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <Title>{t("visitorsGuide.howToReach")}</Title>
+                  <p className="mt-1 text-base text-muted">{t("contactPage.address")}</p>
+                </div>
+                <a href={`https://www.google.com/maps/dir/?api=1&destination=${TRUST_INFO.mapQuery}${from && `&origin=${from}`}`} target="_blank" rel="noopener noreferrer" className="btn btn-dark shrink-0">
+                  <Navigation size={18} aria-hidden="true" /> {t("ui.footer.getDirections")}
+                </a>
               </div>
-              <a href={TRUST_INFO.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-1 font-bold text-brand-dark hover:underline">
-                {t("visitorsGuide.mapLink")} <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            </Row>
-
-            <Row Icon={BedDouble} delay={0.16}>
-              <Title>{t("visitorsGuide.accommodation")}</Title>
-              <p className="mt-2">{t("visitorsGuide.accDetails")}</p>
-              <Contact phone={after(t("visitorsGuide.phone"))} email={after(t("visitorsGuide.email"))} />
-            </Row>
-
-            <Row Icon={Soup} delay={0.24}>
-              <Title>{t("visitorsGuide.prasad")}</Title>
-              <div className="mt-2 flex flex-wrap items-center gap-2">
-                <span>{t("visitorsGuide.heldOn")}</span>
-                <span className="rounded-full bg-maroon/10 px-3 py-1 text-sm font-bold text-maroon">{t("visitorsGuide.poonam")}</span>
-                <span className="rounded-full bg-maroon/10 px-3 py-1 text-sm font-bold text-maroon">{t("visitorsGuide.saalgiri")}</span>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {STARTS.map(({ key, Icon, place }) => {
+                  const [label, value] = split(t(`visitorsGuide.${key}`));
+                  const [name, distance] = value.replace(")", "").split(" (");
+                  const on = from === place;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setFrom(on ? "" : place)}
+                      className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition-colors ${on ? "border-ink bg-ink text-white" : "border-line text-ink hover:border-ink"}`}
+                    >
+                      <Icon size={22} className={`shrink-0 ${on ? "" : "text-brand-dark"}`} aria-hidden="true" />
+                      <span className="min-w-0 flex-1">
+                        <span className={`block text-sm ${on ? "text-white/80" : "text-muted"}`}>{label}</span>
+                        <span className="block leading-snug font-bold">{name}</span>
+                      </span>
+                      <span className="shrink-0 font-bold">{distance}</span>
+                    </button>
+                  );
+                })}
               </div>
-              <p className="mt-3">{t("visitorsGuide.invite")}</p>
-              <p className="mt-3 text-sm text-muted">{t("visitorsGuide.sponsor")}</p>
-              <Contact phone="+91 261 2000900" email="admin@santsurat.org" />
-            </Row>
-          </div>
+            </div>
+          </Reveal>
         </div>
+
+        <Reveal className="mt-6 grid divide-y divide-line rounded-[24px] border border-line bg-white lg:grid-cols-[5fr_7fr] lg:divide-x lg:divide-y-0">
+          <Info Icon={BedDouble} title={t("visitorsGuide.accommodation")} phone={after(t("visitorsGuide.phone"))} email={after(t("visitorsGuide.email"))}>
+            <p>{t("visitorsGuide.accDetails")}</p>
+          </Info>
+          <Info Icon={Soup} title={t("visitorsGuide.prasad")} phone="+91 261 2000900" email="admin@santsurat.org">
+            <p>{t("visitorsGuide.heldOn")} <strong className="text-ink">{t("visitorsGuide.poonam")}, {t("visitorsGuide.saalgiri")}</strong></p>
+            <p>{t("visitorsGuide.invite")}</p>
+            <p className="text-muted">{t("visitorsGuide.sponsor")}</p>
+          </Info>
+        </Reveal>
       </div>
     </section>
   );

@@ -34,7 +34,7 @@ const SevaPhotos = ({ photos, title }) => {
     <section className="section bg-white" aria-labelledby="seva-photos-title">
       <div className="container-site">
         <SectionHeading eyebrow={t("ui.seva.photos")} title={<span id="seva-photos-title">{t("ui.seva.galleryTitle")}</span>} lead={title} />
-        <ul className="mt-10 grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:grid-cols-4 md:gap-4 lg:auto-rows-[220px]">
+        <ul className="mt-10 grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12.5rem] md:grid-cols-4 md:gap-4 lg:auto-rows-[13.75rem]">
           {photos.map((p, i) => (
             <Reveal
               as="li"

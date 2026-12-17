@@ -156,7 +156,7 @@ const SevaDonationForm = ({
       <div className="container-site">
         <div className="grid overflow-hidden rounded-[24px] bg-white shadow-[var(--shadow-lift)] lg:grid-cols-[0.85fr_1.15fr]">
           {/* Left: photo + reassurance */}
-          <div className="relative isolate flex min-h-[320px] flex-col justify-end overflow-hidden bg-ink p-6 text-white sm:p-10">
+          <div className="relative isolate flex min-h-[20rem] flex-col justify-end overflow-hidden bg-ink p-6 text-white sm:p-10">
             {image && <img src={image} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-45" loading="lazy" />}
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/20" />
             <p className="eyebrow mb-3 !text-brand">{t("ui.donateEyebrow")}</p>
@@ -203,7 +203,7 @@ const SevaDonationForm = ({
                         aria-checked={active}
                         data-field={i === 0 ? "purpose" : undefined}
                         onClick={() => pickPreset(p)}
-                        className={`flex min-h-[64px] items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${active ? "border-ink bg-ink text-white" : errors.purpose ? "border-brand bg-blush/40" : "border-line bg-white hover:border-ink"}`}
+                        className={`flex min-h-[4rem] items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${active ? "border-ink bg-ink text-white" : errors.purpose ? "border-brand bg-blush/40" : "border-line bg-white hover:border-ink"}`}
                       >
                         <span className="text-sm leading-snug font-semibold">{p.label}</span>
                         <span className={`shrink-0 text-sm font-extrabold ${active ? "text-brand" : "text-ink"}`}>₹{p.amount.toLocaleString("en-IN")}</span>

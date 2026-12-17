@@ -66,7 +66,7 @@ const Timeline = () => {
       {/* Timeline Scrollable Area */}
       <div
         ref={containerRef}
-        className="relative w-full h-[500px] overflow-y-scroll no-scrollbar py-10 pr-10"
+        className="relative w-full h-[31.25rem] overflow-y-scroll no-scrollbar py-10 pr-10"
         onScroll={handleScroll}
       >
         <div className="relative flex flex-col space-y-20 z-10">

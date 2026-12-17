@@ -53,17 +53,18 @@ const Header = () => {
     };
   }, [menuOpen]);
 
-  // Desktop dropdown: close on outside click.
+  // Desktop dropdown: close on outside click. Not while the mobile drawer is open: its Seva list is outside sevaRef,
+  // so this would close the list before the tap lands, breaking both the toggle and the links.
   useEffect(() => {
-    if (!sevaOpen) return;
+    if (!sevaOpen || menuOpen) return;
     const onDown = (e) => sevaRef.current && !sevaRef.current.contains(e.target) && setSevaOpen(false);
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
-  }, [sevaOpen]);
+  }, [sevaOpen, menuOpen]);
 
   // One pill slides to the hovered item and settles back on the current page when the pointer leaves.
   const [hovered, setHovered] = useState(null);
-  const activeKey = isSevaActive ? "seva" : ["/contact", "/live", ...links.map((l) => l.path)].find((p) => location.pathname === p || (p !== "/" && location.pathname.startsWith(p)));
+  const activeKey = isSevaActive ? "seva" : ["/contact", ...links.map((l) => l.path)].find((p) => location.pathname === p || (p !== "/" && location.pathname.startsWith(p)));
   const pillKey = hovered ?? activeKey;
   const reduce = useReducedMotion();
   // a plain function, not a component, so the pill is not remounted on every render
@@ -90,8 +91,8 @@ const Header = () => {
       </a>
 
       {/* Announcement / compliance bar */}
-      <div className="bg-maroon text-[12px] text-white/80">
-        <div className="container-site flex h-9 items-center justify-center gap-4 md:justify-between">
+      <div className="bg-maroon text-[0.75rem] text-white/80">
+        <div className="container-wide flex h-9 items-center justify-center gap-4 md:justify-between">
           <div className="no-scrollbar flex min-w-0 items-center gap-4 overflow-x-auto whitespace-nowrap">
             <span>
               <span className="text-white/70">{t("footer.regNumber")}</span> <span className="font-semibold text-white">{TRUST_INFO.regNumber}</span>
@@ -103,7 +104,7 @@ const Header = () => {
               <span className="text-white/70">{t("header.charityId")}</span> <span className="font-semibold text-white">{TRUST_INFO.charityId}</span>
             </span>
             <a href={`mailto:${TRUST_INFO.officialEmail}`} className="hidden items-center gap-1.5 hover:text-white lg:inline-flex">
-              <Mail size={13} aria-hidden="true" /> {TRUST_INFO.officialEmail}
+              <Mail size="0.8125rem" aria-hidden="true" /> {TRUST_INFO.officialEmail}
             </a>
           </div>
           <div className="hidden shrink-0 items-center gap-4 md:flex">
@@ -111,7 +112,7 @@ const Header = () => {
             <span className="-mr-2 flex items-center">
               {SOCIALS.map(({ href, label, Icon }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid h-8 w-8 place-items-center hover:text-white">
-                  <Icon size={13} />
+                  <Icon size="0.8125rem" />
                 </a>
               ))}
             </span>
@@ -121,11 +122,11 @@ const Header = () => {
 
       {/* Main header */}
       <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-        <div className="container-site flex h-[72px] items-center justify-between gap-4">
-          <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={t("footer.trustName")}>
+        <div className="container-wide flex h-[4.5rem] items-center justify-between gap-4">
+          <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label={t("footer.trustName")}>
             <img src="/Ambikaniketanlogo.png" alt="" className="h-11 w-11 shrink-0 object-contain md:h-12 md:w-12" />
             <span className="min-w-0 leading-tight lg:hidden xl:block">
-              <span className="block truncate text-base font-extrabold tracking-tight text-ink sm:text-base">Shri Ambika Niketan Trust</span>
+              <span className="block text-[0.9375rem] leading-[1.15] font-extrabold tracking-tight text-balance text-ink max-[374px]:text-sm md:text-base md:leading-tight">Shri Ambika Niketan Trust</span>
               <span className="block text-xs font-semibold text-maroon">સૌનું કરો કલ્યાણ</span>
             </span>
           </Link>
@@ -138,8 +139,10 @@ const Header = () => {
             <div
               ref={sevaRef}
               className="relative"
-              onMouseEnter={() => { setSevaOpen(true); setHovered("seva"); }}
-              onMouseLeave={() => setSevaOpen(false)}
+              onMouseEnter={() => setHovered("seva")}
+              // mouse only: on touch, "enter" would open it and the same tap's click would close it again
+              onPointerEnter={(e) => e.pointerType === "mouse" && setSevaOpen(true)}
+              onPointerLeave={(e) => e.pointerType === "mouse" && setSevaOpen(false)}
             >
               <button
                 type="button"
@@ -151,7 +154,7 @@ const Header = () => {
               >
                 {pill("seva")}
                 {t("header.seva")}
-                <ChevronDown size={16} className={`transition-transform ${sevaOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                <ChevronDown size="1rem" className={`transition-transform ${sevaOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
               <div className={`absolute top-full left-1/2 w-64 -translate-x-1/2 pt-2 ${sevaOpen ? "block" : "hidden"}`}>
                 <ul id="seva-menu" className="card p-2" onMouseLeave={() => setSubHovered(null)} onBlur={() => setSubHovered(null)}>
@@ -174,19 +177,12 @@ const Header = () => {
               </div>
             </div>
             <NavLink to="/contact" className={navCls} {...navItem("/contact")}>{pill("/contact")}{t("header.contactUs")}</NavLink>
-            <NavLink to="/live" className={navCls} {...navItem("/live")}>
-              {pill("/live")}
-              <span className="inline-flex items-center gap-1.5">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
-                </span>
-                {t("ui.liveDarshan")}
-              </span>
-            </NavLink>
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
+            <Link to="/live" aria-label={t("ui.liveDarshan")} className="btn btn-outline btn-sm gap-1.5 px-3 hover:border-ink/30">
+              <Radio size="1rem" className="text-brand" aria-hidden="true" /> {t("ui.live")}
+            </Link>
             <LanguageMenu className="hidden sm:inline-flex" />
             <Link to="/donation" className="btn btn-primary btn-sm hidden sm:inline-flex">{t("ui.donateNow")}</Link>
             <button
@@ -218,7 +214,7 @@ const Header = () => {
           inert={menuOpen ? undefined : ""}
           className={`absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
         >
-          <div className="flex h-[72px] items-center justify-between border-b border-line px-5">
+          <div className="flex h-[4.5rem] items-center justify-between border-b border-line px-5">
             <span id="mobile-menu-title" className="text-base font-extrabold text-ink">Shri Ambika Niketan Trust</span>
             <button type="button" onClick={() => setMenuOpen(false)} aria-label={t("ui.closeMenu")} className="grid h-11 w-11 place-items-center rounded-full border border-line">
               <X size={22} />
@@ -234,22 +230,31 @@ const Header = () => {
               type="button"
               onClick={() => setSevaOpen((p) => !p)}
               aria-expanded={sevaOpen}
-              className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold ${isSevaActive ? "text-brand-dark" : "text-ink"}`}
+              aria-controls="mobile-seva"
+              className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition-colors ${sevaOpen ? "bg-ink/[0.04]" : ""} ${isSevaActive ? "text-brand-dark" : "text-ink"}`}
             >
               {t("header.seva")}
-              <ChevronDown size={18} className={`transition-transform ${sevaOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+              <ChevronDown size={18} className={`transition-transform duration-300 ${sevaOpen ? "rotate-180" : ""}`} aria-hidden="true" />
             </button>
-            {sevaOpen && (
-              <ul className="mb-2 ml-4 border-l-2 border-line pl-2">
-                {sevaItems.map((s) => (
-                  <li key={s.path}>
-                    <NavLink to={s.path} className={({ isActive }) => `block rounded-xl px-4 py-3 text-base font-medium ${isActive ? "bg-blush text-brand-dark" : "text-body"}`}>
-                      {s.name}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            )}
+            {/* 0fr → 1fr slides the list open; once open, scroll so no item hides behind the footer */}
+            <div
+              id="mobile-seva"
+              inert={sevaOpen ? undefined : ""}
+              onTransitionEnd={(e) => e.target === e.currentTarget && sevaOpen && e.currentTarget.scrollIntoView({ block: "nearest", behavior: "smooth" })}
+              className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${sevaOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+            >
+              <div className="overflow-hidden">
+                <ul className="my-2 ml-4 border-l-2 border-line pl-2">
+                  {sevaItems.map((s) => (
+                    <li key={s.path}>
+                      <NavLink to={s.path} className={({ isActive }) => `block rounded-xl px-4 py-3 text-base font-medium ${isActive ? "bg-blush text-brand-dark" : "text-body"}`}>
+                        {s.name}
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
             <NavLink to="/contact" className={({ isActive }) => `block rounded-xl px-4 py-3.5 text-base font-semibold ${isActive ? "bg-blush text-brand-dark" : "text-ink"}`}>
               {t("header.contactUs")}
             </NavLink>

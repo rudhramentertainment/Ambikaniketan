@@ -87,7 +87,7 @@ const AboutHero = () => {
       </div>
 
       {/* phones/tablets: a swipeable strip; desktop: the stepped five-photo row rising beside the text */}
-      <ul className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-6 lg:mx-auto lg:-mt-20 lg:grid lg:max-w-[1440px] lg:grid-cols-[1fr_1fr_1.2fr_1fr_1fr] lg:items-end lg:gap-4 lg:overflow-visible lg:px-8">
+      <ul className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-6 lg:mx-auto lg:-mt-20 lg:grid lg:max-w-[90rem] lg:grid-cols-[1fr_1fr_1.2fr_1fr_1fr] lg:items-end lg:gap-4 lg:overflow-visible lg:px-8">
         {CARDS.map((c, i) => (
           <motion.li
             key={c.src}

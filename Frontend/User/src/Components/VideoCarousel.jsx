@@ -192,23 +192,24 @@ const VideoCarousel = () => {
   const checks = [t("ui.hero.check1"), t("ui.hero.check2")];
 
   return (
-    <section className="bg-canvas px-2 pt-2 sm:px-3 sm:pt-3" aria-labelledby="hero-title">
-      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#6d1725] via-maroon to-brand px-3 pb-3 sm:px-6 sm:pb-6 lg:px-11 lg:pb-11">
+    <section className="bg-canvas px-2 pt-2 sm:px-3 sm:pt-3 lg:px-8" aria-labelledby="hero-title">
+      {/* Fills the screen like the navbar. Heading and photo grow with the width (vw), and above 1920px rem grows too (index.css). */}
+      <div className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#6d1725] via-maroon to-brand px-3 pb-3 sm:px-6 sm:pb-6 lg:px-8 lg:pb-8">
 
         {/* One white shape: its scalloped top is cut with a mask, so the mandalas run right up to the arch. */}
-        <div className="relative [--arch-h:110px] sm:[--arch-h:130px] md:[--arch-h:150px]">
-          <div className="relative overflow-hidden rounded-b-[22px] bg-white" style={ARCH_MASK}>
-            <Mandala className="-bottom-48 -left-40 hidden h-[420px] w-[420px] lg:block" />
+        <div className="relative [--arch-h:110px] sm:[--arch-h:130px] md:[--arch-h:9.375rem]">
+          <div className="relative overflow-hidden rounded-b-[1.375rem] bg-white" style={ARCH_MASK}>
+            <Mandala className="-bottom-48 -left-40 hidden h-[26.25rem] w-[26.25rem] lg:block" />
 
-            <div className="relative grid items-center gap-10 px-5 pt-[calc(var(--arch-h)+0.5rem)] pb-10 sm:px-10 md:pb-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-8 lg:px-14 lg:pb-16 xl:px-20">
+            <div className="relative grid items-center gap-10 px-5 pt-[calc(var(--arch-h)+0.5rem)] pb-10 sm:px-10 md:pb-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-8 lg:px-12 lg:pb-16 2xl:grid-cols-[1.15fr_0.85fr] 2xl:px-16">
             <div>
               <motion.p {...item(0)} lang="gu" className="text-lg font-bold text-brand-dark md:text-xl">|| સૌનું કરો કલ્યાણ ||</motion.p>
               <motion.p {...item(0)} className="mt-1.5 text-sm font-medium text-muted">{t("ui.heroEyebrow")}</motion.p>
-              <motion.h1 {...item(1)} id="hero-title" className="mt-4 text-[2.2rem] leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-5xl xl:text-[3.5rem]">
+              <motion.h1 {...item(1)} id="hero-title" className="mt-4 text-[2.2rem] leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:text-5xl xl:text-[clamp(3.5rem,4vw,5rem)]">
                 <span className="block text-ink">{t("ui.hero.line1")}</span>
                 <span className="block text-brand">{t("ui.hero.line2")}</span>
               </motion.h1>
-              <motion.p {...item(2)} className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+              <motion.p {...item(2)} className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg 2xl:max-w-2xl 2xl:text-xl 2xl:leading-relaxed">
                 {t("ui.heroText")}
               </motion.p>
               <motion.div {...item(3)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -216,42 +217,38 @@ const VideoCarousel = () => {
                   {t("ui.donateNow")}
                 </Link>
                 <a href="#seva" className="btn btn-outline h-14 w-full rounded-xl px-8 text-base sm:w-auto">
-                  {t("ui.exploreSeva")} <ArrowRight size={18} aria-hidden="true" />
+                  {t("ui.exploreSeva")} <ArrowRight size="1.125rem" aria-hidden="true" />
                 </a>
               </motion.div>
               <motion.ul {...item(4)} className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-base text-body">
                 {checks.map((c) => (
                   <li key={c} className="flex items-center gap-2">
-                    <Check size={18} className="shrink-0 text-brand" aria-hidden="true" /> {c}
+                    <Check size="1.125rem" className="shrink-0 text-brand" aria-hidden="true" /> {c}
                   </li>
                 ))}
               </motion.ul>
             </div>
 
-            {/* temple-arch photo with floating badge */}
+            {/* temple-arch photo; on phones it comes before the text */}
             <motion.div
-              className="relative mx-auto mt-4 w-full max-w-[260px] sm:max-w-[340px] lg:mt-0 lg:max-w-[290px] xl:max-w-[310px]"
+              className="relative mx-auto mt-4 w-full max-w-[260px] max-md:order-first sm:max-w-[340px] lg:mt-0 lg:max-w-[290px] xl:max-w-[clamp(19.375rem,min(22vw,42vh),26.25rem)]"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
             >
               {/* zero-size anchor at the photo's centre keeps the mandala centred on it */}
-              <div className="absolute top-1/2 left-1/2" aria-hidden="true">
-                <Mandala className="-top-[280px] -left-[280px] h-[560px] w-[560px] lg:-top-[300px] lg:-left-[300px] lg:h-[600px] lg:w-[600px]" />
+              <div className="absolute top-1/2 left-1/2 [--m:560px] lg:[--m:600px] 2xl:[--m:48rem]" aria-hidden="true">
+                <Mandala className="-top-[calc(var(--m)/2)] -left-[calc(var(--m)/2)] h-[var(--m)] w-[var(--m)]" />
               </div>
               <div className="absolute -inset-3 rounded-t-full rounded-b-[24px] border-[1.5px] border-gold sm:-inset-5" aria-hidden="true" />
               <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[20px] bg-ink">
                 <img
                   src="/photos/hero/maa-ambika-1080.webp"
                   srcSet="/photos/hero/maa-ambika-1080.webp 1080w, /photos/hero/maa-ambika-1920.webp 1920w"
-                  sizes="(min-width: 1024px) 370px, 90vw"
+                  sizes="(min-width: 1280px) 26vw, (min-width: 1024px) 370px, 90vw"
                   alt="Maa Ambika at Shri Ambika Niketan Temple"
                   className="h-full w-full object-cover object-[50%_30%]"
                 />
-              </div>
-              <div className="absolute bottom-[12%] -left-4 rounded-2xl bg-white px-5 py-3 text-center shadow-[var(--shadow-lift)] sm:-left-12">
-                <p className="text-3xl font-extrabold text-ink">1969</p>
-                <p className="text-xs font-medium text-muted">{t("ui.hero.statLabel")}</p>
               </div>
             </motion.div>
             </div>

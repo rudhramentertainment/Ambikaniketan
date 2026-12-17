@@ -6,7 +6,7 @@ import SectionHeading from "./ui/SectionHeading";
 import Select from "./Select";
 import { useLoader } from "../context/LoaderContext";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { goToDonationSuccess, goToDonationFailed } from "../utils/donationResult.js";
 import { motion, AnimatePresence } from "motion/react";
 import { PHOTOS } from "../config/photos";
@@ -17,8 +17,11 @@ import { physioPresets } from "./PhysioDonationForm";
 
 const HelpUs = ({ showHeading = true }) => {
   const { t } = useTranslation();
-  const [selectedAmount, setSelectedAmount] = useState("");
-  const [customAmount, setCustomAmount] = useState("");
+  const amounts = ["101", "201", "501", "1001", "5001"];
+  // amount typed in the homepage donate band, if the donor came from there
+  const startAmount = String(useLocation().state?.amount || "");
+  const [selectedAmount, setSelectedAmount] = useState(amounts.includes(startAmount) ? startAmount : "");
+  const [customAmount, setCustomAmount] = useState(amounts.includes(startAmount) ? "" : startAmount);
 
   const sevaList = [
     {
@@ -78,7 +81,6 @@ const HelpUs = ({ showHeading = true }) => {
   const [showPopup, setShowPopup] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const amounts = ["101", "201", "501", "1001", "5001"];
   const { showLoader, hideLoader } = useLoader();
   const navigate = useNavigate();
 
@@ -197,7 +199,7 @@ const HelpUs = ({ showHeading = true }) => {
 
         <div className={`${showHeading ? "mt-12" : ""} grid overflow-hidden rounded-[24px] shadow-[var(--shadow-lift)] lg:grid-cols-[1fr_1.05fr]`}>
           {/* LEFT: photo of the chosen seva (changes with "Donate For") */}
-          <div className="relative isolate flex min-h-[360px] flex-col justify-end overflow-hidden bg-ink p-6 text-white sm:min-h-[440px] sm:p-10">
+          <div className="relative isolate flex min-h-[22.5rem] flex-col justify-end overflow-hidden bg-ink p-6 text-white sm:min-h-[27.5rem] sm:p-10">
             <AnimatePresence initial={false}>
               <motion.img
                 key={formData.purpose}

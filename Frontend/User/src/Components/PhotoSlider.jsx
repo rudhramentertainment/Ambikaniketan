@@ -15,7 +15,7 @@ const PhotoSlider = ({ heading, slides, className = "bg-paper-2 py-16 md:py-24" 
 
   return (
     <section className={`${className} overflow-hidden`}>
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-16">
+      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-16">
         <div className={`${heading ? "mb-10" : "mb-6"} flex items-end justify-between gap-6`}>
           <div className="min-w-0">{heading}</div>
           <div className="flex shrink-0 gap-2">

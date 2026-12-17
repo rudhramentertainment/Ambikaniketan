@@ -17,8 +17,9 @@ const Home = () => {
                 <VideoCarousel />
                 <Seva />
                 <ImpactBar />
-                <DonateBand />
                 <ImageCarousel />
+                {/* kept a full section away from the red policy card in Seva and the subscribe card above the footer */}
+                <DonateBand />
                 <Events />
                 <VisitorsGuide />
             </main>

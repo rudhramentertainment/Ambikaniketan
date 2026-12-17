@@ -236,7 +236,7 @@ const CharitableMediaGallery = () => {
   });
 
   return (
-    <section className="section bg-white">
+    <section id="gallery-media" className="section bg-white">
       <div className="container-site">
         {/* Filter tabs: one scrollable row on phones */}
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" role="tablist">

@@ -12,6 +12,7 @@ export const TRUST_INFO = {
   phoneSecondary: "+91 6356211188",
   address: "Parle Point, Athwalines, Dumas Road, Surat-395007, Gujarat, India",
   mapUrl: "https://www.google.com/maps?cid=11856937485652541577",
+  mapQuery: "Shri+Ambika+Niketan+Mandir,+Parle+Point,+Athwalines,+Surat,+Gujarat", // route destination
   whatsapp: "916356211188", // same number as phoneSecondary, digits only for wa.me links
   // DPDP S.8(9)/(10): published Grievance Officer. TODO: fill in the appointed person's name.
   grievanceOfficer: {

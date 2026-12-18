@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import { goToDonationSuccess, goToDonationFailed } from "../utils/donationResult.js";
 import { motion, AnimatePresence } from "motion/react";
-import { PHOTOS } from "../config/photos";
+import { PHOTOS, HERO_SLIDES } from "../config/photos";
 import { eyePresets } from "./EyeHospitalDonationForm";
 import { gaushalaPresets } from "./GaushalaDonationForm";
 import { oldAgePresets } from "./OldAgeDonationForm";
@@ -28,7 +28,7 @@ const HelpUs = ({ showHeading = true }) => {
       value: "Temple Donation",
       title: t("helpUs.templeSeva"),
       desc: t("helpUs.templeDesc"),
-      photo: PHOTOS.mandir[0],
+      photo: HERO_SLIDES[0], // Maa Ambika close-up
       // temple has no fixed amounts; these are the activities named in ui.templeSevaDesc
       services: ["aarti", "bhog", "upkeep"].map((k) => ({ key: k === "aarti" ? "Daily Aarti" : k === "bhog" ? "Bhog" : "Temple Upkeep", label: t(`ui.templeServices.${k}`) })),
     },
@@ -36,28 +36,28 @@ const HelpUs = ({ showHeading = true }) => {
       value: "Old Age Home",
       title: t("helpUs.oldAgeHome"),
       desc: t("helpUs.oldAgeDesc"),
-      photo: PHOTOS.oldage[1],
+      photo: HERO_SLIDES[5], // elders at Ananddham
       services: oldAgePresets(t),
     },
     {
       value: "Healthcare",
       title: t("helpUs.eyeHospital"),
       desc: t("helpUs.eyeDesc"),
-      photo: PHOTOS.eye[2],
+      photo: { ...HERO_SLIDES[4], pos: "60% center" }, // surgeon at the microscope
       services: eyePresets(t),
     },
     {
       value: "Gaushala",
       title: t("helpUs.gaushala"),
       desc: t("helpUs.gaushalaDesc"),
-      photo: PHOTOS.gaushala[0],
+      photo: PHOTOS.gaushala[2], // Gir cow, face close up
       services: gaushalaPresets(t),
     },
     {
       value: "Physiotherapy",
       title: t("helpUs.physiotherapy"),
       desc: t("helpUs.physioDesc"),
-      photo: PHOTOS.physio[0],
+      photo: HERO_SLIDES[6], // therapist with a child
       services: physioPresets(t),
     },
   ];
@@ -178,8 +178,8 @@ const HelpUs = ({ showHeading = true }) => {
   };
 
   const purposeTitle = activeSeva?.title || t("helpUs.generalSeva");
-  // "General Seva" (dropdown only) has no card, so it shows the temple photo
-  const photo = activeSeva?.photo || PHOTOS.mandir[1];
+  // "General Seva" (dropdown only) has no entry above, so it shows the sanctum
+  const photo = activeSeva?.photo || HERO_SLIDES[2];
   const total = customAmount || selectedAmount;
 
   return (
@@ -198,8 +198,8 @@ const HelpUs = ({ showHeading = true }) => {
         {showHeading && <SectionHeading eyebrow={t("ui.donateEyebrow")} title={<span id="donate-title">{t("helpUs.heading")}</span>} lead={t("helpUs.subText")} />}
 
         <div className={`${showHeading ? "mt-12" : ""} grid overflow-hidden rounded-[24px] shadow-[var(--shadow-lift)] lg:grid-cols-[1fr_1.05fr]`}>
-          {/* LEFT: photo of the chosen seva (changes with "Donate For") */}
-          <div className="relative isolate flex min-h-[22.5rem] flex-col justify-end overflow-hidden bg-ink p-6 text-white sm:min-h-[27.5rem] sm:p-10">
+          {/* LEFT: full photo of the chosen seva (changes with "Donate For"), text over a fade at the foot */}
+          <div className="relative isolate flex min-h-[33rem] flex-col justify-end overflow-hidden bg-ink p-6 text-white sm:min-h-[34rem] sm:p-10">
             <AnimatePresence initial={false}>
               <motion.img
                 key={formData.purpose}
@@ -207,19 +207,20 @@ const HelpUs = ({ showHeading = true }) => {
                 srcSet={photo.srcSet}
                 sizes="(min-width: 1024px) 600px, 100vw"
                 alt={photo.alt}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                initial={{ opacity: 0, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                style={{ objectPosition: photo.pos || "center" }}
                 className="absolute inset-0 -z-20 h-full w-full object-cover"
               />
             </AnimatePresence>
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
-            <p className="text-sm font-semibold !text-brand">{t("helpUs.donatingFor")}</p>
-            <p className="mt-1 text-2xl font-extrabold tracking-tight !text-white sm:text-3xl">{purposeTitle}</p>
-            {activeSeva?.desc && <p className="mt-2 max-w-md text-sm leading-relaxed text-white/75">{activeSeva.desc}</p>}
-            <div className="mt-6 flex items-start gap-3 rounded-2xl bg-ink/60 p-4 text-sm text-white/75 backdrop-blur-sm">
-              <ShieldCheck size={20} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+            <div className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-ink/95 via-ink/60 to-transparent" aria-hidden="true" />
+            <p className="text-sm font-semibold text-white/75">{t("helpUs.donatingFor")}</p>
+            <p className="mt-1 text-2xl font-extrabold tracking-tight !text-white sm:text-[2rem]">{purposeTitle}</p>
+            {activeSeva?.desc && <p className="mt-2 max-w-md text-sm leading-relaxed text-white/80 sm:text-base">{activeSeva.desc}</p>}
+            <div className="mt-6 flex items-start gap-3 border-t border-white/20 pt-5 text-sm text-white/75">
+              <ShieldCheck size={20} className="mt-0.5 shrink-0 text-white" aria-hidden="true" />
               <p>
                 <strong className="text-white">{t("ui.form.secureTitle")}.</strong> {t("ui.form.secureText")}
               </p>

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight, ArrowUpRight, Play, HeartHandshake, Eye, Activity, Leaf, GraduationCap, Stethoscope,
-  Landmark, Users, ScrollText, BadgeCheck,
+  Users,
 } from "lucide-react";
 import { gsap } from "gsap";
 import { motion } from "motion/react";
@@ -337,29 +337,29 @@ const Trust = () => {
   const { t } = useTranslation();
   const label = (k) => t(k).replace(/:\s*$/, "");
   const facts = [
-    [ScrollText, label("footer.regNumber"), TRUST_INFO.regNumber],
-    [BadgeCheck, label("header.panNumber"), TRUST_INFO.panNumber],
-    [Landmark, label("header.charityId"), TRUST_INFO.charityId],
+    [label("footer.regNumber"), TRUST_INFO.regNumber],
+    [label("header.panNumber"), TRUST_INFO.panNumber],
+    [label("header.charityId"), TRUST_INFO.charityId],
   ];
   return (
     <section className="section bg-white" aria-labelledby="trust-title">
-      <div className="container-site grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div className="container-site grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
         <Reveal className="lg:sticky lg:top-28">
-          <img src="/trustee1.jpg" alt={t("management.title")} loading="lazy" className="aspect-[4/3] w-full rounded-[24px] object-cover shadow-[var(--shadow-lift)] lg:max-h-[calc(100vh-23rem)] lg:min-h-[14rem]" />
-          <dl className="mt-5 grid gap-4 rounded-[20px] bg-cream p-5 sm:grid-cols-3 sm:p-6">
-            {facts.map(([Icon, k, v]) => (
-              <div key={k} className="flex items-center gap-3 sm:block">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-maroon shadow-[var(--shadow-card)]">
-                  <Icon size={18} aria-hidden="true" />
-                </span>
-                <div className="sm:mt-3">
-                  <dt className="text-xs font-semibold text-muted">{k}</dt>
-                  <dd className="text-[15px] font-bold text-ink">{v}</dd>
+          {/* team photo, tall on desktop (fills the window beside the text). As on the temple-timings card,
+              the sharp photo melts into a blurred, darkened copy of itself, which carries the details */}
+          <div className="relative isolate aspect-[5/4] overflow-hidden rounded-[24px] bg-[#2f3a36] shadow-[var(--shadow-lift)] sm:aspect-[4/3] lg:aspect-auto lg:h-[min(calc(100vh-9rem),42rem)] lg:min-h-[28rem]">
+            <img src="/trustee1.jpg" alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-10 h-full w-full scale-125 object-cover object-bottom blur-2xl brightness-[0.4] saturate-150" />
+            <img src="/trustee1.jpg" alt={t("management.title")} loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover [mask-image:linear-gradient(to_bottom,black_58%,transparent_80%)]" />
+            <dl className="absolute inset-x-0 bottom-0 grid grid-cols-3 gap-3 p-4 text-white sm:gap-4 sm:p-6">
+              {facts.map(([k, v]) => (
+                <div key={k} className="min-w-0">
+                  <dt className="text-[11px] font-semibold text-white/75 sm:text-xs">{k}</dt>
+                  <dd className="text-xs font-bold break-all sm:text-[15px] sm:break-normal">{v}</dd>
                 </div>
-              </div>
-            ))}
-            <p className="text-xs leading-relaxed text-muted sm:col-span-3">{TRUST_INFO.regAct}</p>
-          </dl>
+              ))}
+              <p className="col-span-3 border-t border-white/20 pt-2.5 text-[11px] leading-snug text-white/75 sm:text-xs">{TRUST_INFO.regAct}</p>
+            </dl>
+          </div>
         </Reveal>
 
         <Reveal delay={0.1}>

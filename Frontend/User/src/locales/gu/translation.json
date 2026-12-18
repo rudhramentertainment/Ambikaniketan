@@ -910,6 +910,11 @@
       "aarti": "દૈનિક આરતી",
       "bhog": "ભોગ અર્પણ",
       "upkeep": "મંદિરની જાળવણી"
+    },
+    "aboutPage": {
+      "philosophyHeading": "સર્વે ભવન્તુ સુખિનઃ",
+      "philosophyTab": "અમારું દર્શન",
+      "guideTabs": "દ્રષ્ટિ, મિશન અને દર્શન"
     }
   }
 }

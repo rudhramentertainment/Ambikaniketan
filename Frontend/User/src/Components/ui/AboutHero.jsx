@@ -78,27 +78,28 @@ const AboutHero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE }}
         >
-          <p className="text-lg font-semibold text-ink md:text-xl">{t("header.aboutUs")}</p>
-          <h1 id="about-hero-title" className="mt-3 text-[1.7rem] leading-[1.2] font-bold tracking-tight sm:text-4xl lg:text-[2.75rem]">
+          <p className="eyebrow md:text-base">{t("header.aboutUs")}</p>
+          <h1 id="about-hero-title" className="mt-3 text-[1.75rem] leading-[1.2] font-bold tracking-tight sm:text-4xl lg:text-[2.75rem]">
             {t("ui.aboutHero.title")}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg">{t("footer.tagline")}</p>
         </motion.div>
       </div>
 
-      {/* phones/tablets: a swipeable strip; desktop: the stepped five-photo row rising beside the text */}
-      <ul className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-6 lg:mx-auto lg:-mt-20 lg:grid lg:max-w-[90rem] lg:grid-cols-[1fr_1fr_1.2fr_1fr_1fr] lg:items-end lg:gap-4 lg:overflow-visible lg:px-8">
+      {/* phones: the school photo wide on top, the other four in a 2×2 grid; tablets: the school photo
+          beside that grid; desktop: the stepped five-photo row rising beside the text */}
+      <ul className="container-site mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-4 lg:-mt-20 lg:max-w-[90rem] lg:grid-cols-[1fr_1fr_1.2fr_1fr_1fr] lg:items-end lg:gap-4 lg:px-8">
         {CARDS.map((c, i) => (
           <motion.li
             key={c.src}
-            className={`w-[72%] shrink-0 snap-center sm:w-[44%] lg:w-auto ${c.tab ? "" : "lg:mb-10"}`}
+            className={c.tab ? "" : "order-first col-span-2 sm:row-span-2 lg:order-none lg:col-span-1 lg:row-span-1 lg:mb-10"}
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.25 + Math.abs(i - 2) * 0.12 }}
           >
             {/* class names can't be built dynamically for Tailwind, so the per-card clip path and aspect go through CSS variables */}
             <div
-              className={`aspect-[4/5] overflow-hidden rounded-[22px] bg-line lg:aspect-[var(--card-aspect)] ${c.tab ? "lg:rounded-none lg:[clip-path:var(--card-clip)]" : "lg:rounded-[24px]"}`}
+              className={`overflow-hidden rounded-[18px] bg-line sm:rounded-[22px] lg:h-auto lg:aspect-[var(--card-aspect)] ${c.tab ? "aspect-[4/3] lg:rounded-none lg:[clip-path:var(--card-clip)]" : "aspect-[16/10] sm:aspect-auto sm:h-full lg:rounded-[24px]"}`}
               style={{ "--card-aspect": c.aspect, "--card-clip": c.tab ? `url(#about-tab-${i})` : "none" }}
             >
               <img src={c.src} alt={c.alt} loading={i === 2 ? "eager" : "lazy"} className="h-full w-full object-cover" />

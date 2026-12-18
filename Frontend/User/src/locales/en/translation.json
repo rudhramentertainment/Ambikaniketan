@@ -910,6 +910,11 @@
       "aarti": "Daily aarti",
       "bhog": "Bhog offering",
       "upkeep": "Temple upkeep"
+    },
+    "aboutPage": {
+      "philosophyHeading": "May all beings be happy",
+      "philosophyTab": "Our Philosophy",
+      "guideTabs": "Vision, mission and philosophy"
     }
   }
 }

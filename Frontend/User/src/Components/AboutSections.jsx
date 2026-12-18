@@ -37,8 +37,6 @@ const SEVA_ICONS = {
   nursing: [Stethoscope, "bg-[#E1F3F5] text-[#1C6F7A]"],
 };
 
-const MANDALA_MASK = { maskImage: "url('/decoration 1.png')", WebkitMaskImage: "url('/decoration 1.png')", maskSize: "100% 100%", WebkitMaskSize: "100% 100%" };
-
 // One seva card. On hover or keyboard focus a GSAP timeline lifts the card, washes it in the seva's
 // tint from the icon outwards, tips the icon and fills the arrow; leaving plays it back.
 // Only on devices that hover and when reduced motion is off.
@@ -75,14 +73,10 @@ const SevaTile = ({ item }) => {
 
   return (
     // phones: icon beside the text; from sm: icon on top, arrow at the foot
-    <div ref={root} className="card relative isolate flex h-full gap-4 overflow-hidden p-5 sm:flex-col sm:gap-0 sm:p-6">
+    <div ref={root} className="card relative isolate flex h-full gap-4 overflow-hidden p-5 sm:flex-col sm:gap-0 sm:p-6 sm:pb-[52%]">
       <span data-wash className={`pointer-events-none absolute top-5 left-5 -z-10 size-12 rounded-full opacity-0 sm:top-6 sm:left-6 ${tint}`} aria-hidden="true" />
-      {/* the quote card's half mandala, turned so its straight edge sits on the card's bottom: a dome
-          across the full width. A mask lets it take this seva's colour. The inner box is the image's
-          size before the quarter turn (179x355), so after turning it fills the dome box exactly. */}
-      <span className={`pointer-events-none absolute inset-x-0 bottom-0 -z-10 aspect-[355/179] translate-y-[30%] opacity-[0.12] ${tint.split(" ")[1]}`} aria-hidden="true">
-        <span className="absolute top-1/2 left-1/2 h-[198.3%] w-[50.42%] -translate-x-1/2 -translate-y-1/2 rotate-90 bg-current" style={MANDALA_MASK} />
-      </span>
+      {/* pastel line drawing of this seva along the card's foot (from sm up; phone cards are short rows) */}
+      <img src={`/illustrations/seva/${item.id}.webp`} alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden aspect-[512/370] w-full [mask-image:linear-gradient(to_bottom,transparent,black_28%)] sm:block" />
       <span data-icon className={`grid size-12 shrink-0 place-items-center rounded-full ${tint}`}>
         <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
       </span>
@@ -94,7 +88,7 @@ const SevaTile = ({ item }) => {
       </div>
       {/* its own link (same page) above the card-wide link, so it can react to its own hover; the
           card link already takes keyboard focus, so this one is skipped by Tab and screen readers */}
-      <Link data-arrow to={item.link} tabIndex={-1} aria-hidden="true" className="group/arrow relative z-10 mt-auto ml-auto hidden size-9 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-full border border-line text-ink sm:grid">
+      <Link data-arrow to={item.link} tabIndex={-1} aria-hidden="true" className="group/arrow absolute right-5 bottom-5 z-10 hidden size-9 cursor-pointer place-items-center overflow-hidden rounded-full border border-line bg-white text-ink sm:grid">
         {/* slide-through: this arrow leaves on the right while a second one slides in from the left */}
         <ArrowRight size={17} className="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/arrow:translate-x-[190%]" />
         <ArrowRight size={17} className="absolute -translate-x-[190%] transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/arrow:translate-x-0" />

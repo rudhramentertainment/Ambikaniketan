@@ -52,7 +52,7 @@ const SevaTile = ({ item }) => {
     mm.add("(hover: hover) and (prefers-reduced-motion: no-preference)", () => {
       const tl = gsap
         .timeline({ paused: true, defaults: { duration: 0.55, ease: "power3.out" } })
-        .to(el, { y: -8, boxShadow: "0 2px 6px rgba(25,25,25,0.05), 0 24px 48px rgba(25,25,25,0.13)" }, 0)
+        .to(el, { y: -8 }, 0)
         .fromTo(q("[data-wash]"), { scale: 0.6, opacity: 0 }, { scale: 22, opacity: 0.6, duration: 0.8, ease: "power2.out" }, 0) // grows from the icon to cover the card
         .to(q("[data-icon]"), { scale: 1.12, rotation: -10, backgroundColor: "#ffffff", ease: "back.out(2.2)" }, 0)
         .to(q("[data-title]"), { color: "#C9283A", duration: 0.3 }, 0)
@@ -92,9 +92,13 @@ const SevaTile = ({ item }) => {
         </h3>
         <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted sm:mt-2 sm:line-clamp-3">{item.desc}</p>
       </div>
-      <span data-arrow className="mt-auto ml-auto hidden size-9 shrink-0 place-items-center rounded-full border border-line text-ink sm:grid" aria-hidden="true">
-        <ArrowRight size={17} />
-      </span>
+      {/* its own link (same page) above the card-wide link, so it can react to its own hover; the
+          card link already takes keyboard focus, so this one is skipped by Tab and screen readers */}
+      <Link data-arrow to={item.link} tabIndex={-1} aria-hidden="true" className="group/arrow relative z-10 mt-auto ml-auto hidden size-9 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-full border border-line text-ink sm:grid">
+        {/* slide-through: this arrow leaves on the right while a second one slides in from the left */}
+        <ArrowRight size={17} className="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/arrow:translate-x-[190%]" />
+        <ArrowRight size={17} className="absolute -translate-x-[190%] transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/arrow:translate-x-0" />
+      </Link>
     </div>
   );
 };
